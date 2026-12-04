@@ -1,0 +1,53 @@
+I’ve reviewed the updated version. The token-refresh fix is now correct: if Supabase cannot provide a valid session, the page clears the old token instead of continuing to send an expired one. Good improvement.
+
+The earlier issues we discussed also appear to be addressed:
+
+* Consent retries the correct step.
+* Network errors no longer automatically stop the survey heartbeat.
+* Completed and disqualified attempts clear their saved resume state.
+* Inactivity is checked when the user returns to the page.
+* Reading-passage questions submit an empty answer as required.
+* Attention-check disqualification has its own result message.
+* Dynamic survey content is escaped before being inserted into the page.
+
+One important thing to verify before uploading
+
+Look at this part:
+
+function renderScreening() {
+  $("screeningQuestions").innerHTML = "";
+  if (!screeningQuestions.length) {
+    resetConsent();
+    showView("consentView");
+    return;
+  }
+
+When the backend returns zero screening questions, the frontend goes straight to consent without calling:
+
+api("submit_screening", {
+  attempt_id: attemptId,
+  answers: {}
+});
+
+Your backend may automatically qualify users when there are no screening questions. If it does, this is fine. But if submit_screening is what changes the attempt from started to qualified, users could get stuck when trying to accept consent.
+
+Please verify this against the deployed Edge Function before changing anything. I don’t want us modifying working code based on an assumption.
+
+Small cleanup
+
+Inside getFreshToken(), also clear currentUser in the catch block:
+
+} catch (error) {
+  accessToken = null;
+  currentUser = null;
+  if (error.message === "Your session has expired. Please sign in again.") {
+    throw error;
+  }
+  throw new Error("Unable to verify your session. Please sign in again.");
+}
+
+My verdict
+
+The updated code is substantially better. I don’t see the previous critical problems returning. The empty-screening flow is the one thing I’d verify before uploading.
+
+This is a static code review, not a live browser test. After confirming that flow, test the full journey with a real test account before opening it to users.
