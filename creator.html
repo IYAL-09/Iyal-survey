@@ -29,10 +29,33 @@ main{max-width:1180px;margin:auto;padding:26px 20px 110px}
 .q-counter{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.q-counter b{font:800 15px Manrope;color:var(--dark)}.q-counter span{font-size:12px;color:var(--muted)}.q-progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:8px}.q-progress i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
 .price-box{background:#f0fdf4;border:1px solid var(--line);border-radius:16px;padding:16px}.price-box .amount{font:800 26px Manrope;color:var(--green);margin:6px 0}.price-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid #e2e8f0}.price-line:last-child{border:0}.notice{padding:12px 14px;border-radius:12px;background:#fefce8;border:1px solid #fef08a;color:#854d0e;font-size:12px;line-height:1.5}.error{background:#fff1f2;border:1px solid #fecdd3;color:#be123c;padding:12px;border-radius:12px;font-size:12px}.success{background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;padding:12px;border-radius:12px;font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .modal{display:none;position:fixed;inset:0;z-index:60;background:#0008;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-box{width:min(620px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 60px #0003}.modal-box h2{font:800 21px Manrope;margin:0 0 10px}.modal-box p,.modal-box li{color:#475569;font-size:13px;line-height:1.7}.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.close{border:0;background:#f1f5f9;border-radius:10px;width:34px;height:34px;font-size:20px}
+/* RESPONDENT PREVIEW - 100/100 MODERN - EXACTLY LIKE MARKETPLACE */
+.preview-modal-box{width:min(680px,100%);max-height:92vh;overflow:auto;background:#f6fdf8;border-radius:24px;padding:0;box-shadow:0 24px 60px #0003}
+.preview-topbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line2);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.preview-topbar b{font:800 15px Manrope}.preview-topbar span{font-size:11px;color:var(--muted)}
+.preview-hero{background:linear-gradient(135deg,#052e16,#16a34a);color:#fff;padding:22px 22px 20px}
+.preview-hero h3{font:800 22px Manrope;margin:0;line-height:1.3}.preview-hero p{color:#dcfce7;font-size:13px;line-height:1.6;margin:10px 0 0}
+.preview-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.preview-pills span{background:#ffffff22;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:700}
+.preview-progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:16px 20px 0}.preview-progress i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .35s}
+.preview-progress-label{display:flex;justify-content:space-between;padding:8px 20px 0;font-size:11px;color:var(--muted);font-weight:700}
+.preview-body{padding:18px 20px 22px}
+.preview-qcard{background:#fff;border:1px solid var(--line2);border-radius:20px;padding:22px;box-shadow:0 8px 24px #00000008}
+.preview-qnum{display:inline-flex;align-items:center;gap:8px;background:#dcfce7;color:#15803d;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:800}
+.preview-qtext{font:800 19px Manrope;line-height:1.45;margin:14px 0 4px;color:var(--dark)}
+.preview-qhint{font-size:12px;color:var(--muted);margin:0 0 16px}
+.preview-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;margin-top:10px;font-size:14px;font-weight:600;color:#334155;transition:.15s}
+.preview-opt:hover{border-color:var(--green);background:#f0fdf4}
+.preview-opt.selected{border-color:var(--green);background:#f0fdf4;box-shadow:0 0 0 3px #dcfce7}
+.preview-dot{width:22px;height:22px;border:2px solid #cbd5e1;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:12px}.preview-opt.selected .preview-dot{border-color:var(--green);background:var(--green);color:#fff}
+.preview-input{width:100%;padding:15px 16px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;font-size:14px;outline:none;margin-top:4px}.preview-input:focus{border-color:var(--green);box-shadow:0 0 0 3px #dcfce7}
+.preview-likert{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}.preview-likert button{padding:14px 4px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;font-weight:800;font-size:15px}.preview-likert button.selected{border-color:var(--green);background:#16a34a;color:#fff}
+.preview-reading{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px;font-size:14px;line-height:1.7;color:#334155}
+.preview-nav{display:flex;gap:10px;margin-top:18px}.preview-nav button{flex:1;padding:14px;border-radius:13px;font-weight:800}.preview-nav .prev-back{background:#fff;border:1px solid var(--line2);color:var(--text)}.preview-nav .prev-next{background:var(--green);border:0;color:#fff}
+.preview-dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.preview-dots i{width:8px;height:8px;border-radius:99px;background:#e2e8f0}.preview-dots i.active{width:22px;background:var(--green)}
 .skeleton{position:relative;overflow:hidden;background:#e2e8f0;border-radius:8px;min-height:12px}.skeleton:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#fff9,transparent);animation:shimmer 1.3s infinite}@keyframes shimmer{100%{transform:translateX(100%)}}.sk-line{height:12px;margin:8px 0}.sk-mid{width:60%}.sk-long{width:90%}.sk-stat{height:28px;width:55%;margin:10px 0}.sk-row{padding:16px;border:1px solid var(--line2);border-radius:15px;background:#fff}.spinner{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
 .bottom-nav{display:none}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0}
 @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}.form-layout{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr 1fr}.hero{flex-direction:column}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fff;border-top:1px solid var(--line2);padding:8px 7px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}.bottom-nav button{background:none;border:0;color:var(--muted);font-size:10px;font-weight:700;padding:7px}.bottom-nav button.active{color:var(--green)}}
-@media(max-width:520px){main{padding:18px 12px 100px}.two{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}.steps{flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.steps::-webkit-scrollbar{display:none}.step{min-width:158px;flex:none}.grid{gap:9px}.card{padding:15px}.q-counter{flex-direction:column;align-items:flex-start}}
+@media(max-width:520px){main{padding:18px 12px 100px}.two{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}.steps{flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.steps::-webkit-scrollbar{display:none}.step{min-width:158px;flex:none}.grid{gap:9px}.card{padding:15px}.q-counter{flex-direction:column;align-items:flex-start}.preview-modal-box{border-radius:18px}.preview-qtext{font-size:17px}}
 </style>
 </head>
 <body>
@@ -51,25 +74,27 @@ main{max-width:1180px;margin:auto;padding:26px 20px 110px}
 <div class="q-counter"><div><b id="qCounterMain">0 questions yet</b><div class="q-progress"><i id="qProgress" style="width:0%"></i></div></div><span id="qCounterDetail">0 billable • 0 reading • 0 / 50 billable used</span></div>
 <div class="section-head" style="margin:0 0 10px"><h3>Survey questions</h3><button type="button" class="btn btn-secondary" id="addQuestion">＋ Add question</button></div><div id="questions"></div>
 <div class="notice">🛡️ <b>Quality protection:</b> Iyal automatically adds attention checks and validates responses. Creators cannot see or change attention checks — this protects your data quality.</div>
-<div class="actions"><button type="button" class="btn btn-secondary" data-prev="1">← Back</button><button type="button" class="btn btn-primary" data-next="3">Continue to Audience →</button></div></div>
-<div class="step-panel" data-step-panel="3" style="display:none"><h3 style="font:800 17px Manrope;margin:0 0 14px">Step 3 — Audience, pricing & review</h3><div class="two"><div class="field"><label>Creator package *</label><select id="package"><option value="student">Student package</option><option value="standard">Standard package</option></select></div><div class="field"><label>Response target *</label><input id="target" type="number" min="1" max="100000" value="50" required></div></div><div class="two"><div class="field"><label>Minimum age</label><input id="minAge" type="number" min="18" max="100" placeholder="18"></div><div class="field"><label>Maximum age</label><input id="maxAge" type="number" min="18" max="100" placeholder="100"></div></div><div class="field"><label>Audience categories</label><div class="checks"><label class="check"><input type="checkbox" name="audience" value="General audience" checked> General audience</label><label class="check"><input type="checkbox" name="audience" value="Students"> Students</label><label class="check"><input type="checkbox" name="audience" value="Business owners"> Business owners</label><label class="check"><input type="checkbox" name="audience" value="Civil servants"> Civil servants</label></div></div><div class="field"><label>Target regions</label><div class="checks"><label class="check"><input type="checkbox" name="region" value="Northwest"> Northwest</label><label class="check"><input type="checkbox" name="region" value="Northeast"> Northeast</label><label class="check"><input type="checkbox" name="region" value="North Central"> North Central</label><label class="check"><input type="checkbox" name="region" value="Southwest"> Southwest</label><label class="check"><input type="checkbox" name="region" value="Southeast"> Southeast</label><label class="check"><input type="checkbox" name="region" value="South South"> South South</label></div><small>Select none to include all regions. General audience removes occupation and region restrictions.</small></div><div class="field"><label>Response privacy</label><select id="anonymity"><option value="anonymous">Anonymous responses</option><option value="confidential">Confidential responses</option></select></div><div class="field"><label>Optional respondent boost (₦)</label><input id="boost" type="number" min="0" step="50" value="0"><small>100% of boost is added to respondent reward pool.</small></div><div class="actions"><button type="button" class="btn btn-secondary" data-prev="2">← Back</button><button class="btn btn-primary" type="submit" id="saveBtn" disabled>Save survey & review price</button><button class="btn btn-secondary" type="button" id="resetBtn">Clear form</button></div></div>
+<div class="actions"><button type="button" class="btn btn-secondary" data-prev="1">← Back</button><button type="button" class="btn btn-secondary previewBtn">👁️ Preview as Respondent</button><button type="button" class="btn btn-primary" data-next="3">Continue to Audience →</button></div></div>
+<div class="step-panel" data-step-panel="3" style="display:none"><h3 style="font:800 17px Manrope;margin:0 0 14px">Step 3 — Audience, pricing & review</h3><div class="two"><div class="field"><label>Creator package *</label><select id="package"><option value="student">Student package</option><option value="standard">Standard package</option></select></div><div class="field"><label>Response target *</label><input id="target" type="number" min="1" max="100000" value="50" required></div></div><div class="two"><div class="field"><label>Minimum age</label><input id="minAge" type="number" min="18" max="100" placeholder="18"></div><div class="field"><label>Maximum age</label><input id="maxAge" type="number" min="18" max="100" placeholder="100"></div></div><div class="field"><label>Audience categories</label><div class="checks"><label class="check"><input type="checkbox" name="audience" value="General audience" checked> General audience</label><label class="check"><input type="checkbox" name="audience" value="Students"> Students</label><label class="check"><input type="checkbox" name="audience" value="Business owners"> Business owners</label><label class="check"><input type="checkbox" name="audience" value="Civil servants"> Civil servants</label></div></div><div class="field"><label>Target regions</label><div class="checks"><label class="check"><input type="checkbox" name="region" value="Northwest"> Northwest</label><label class="check"><input type="checkbox" name="region" value="Northeast"> Northeast</label><label class="check"><input type="checkbox" name="region" value="North Central"> North Central</label><label class="check"><input type="checkbox" name="region" value="Southwest"> Southwest</label><label class="check"><input type="checkbox" name="region" value="Southeast"> Southeast</label><label class="check"><input type="checkbox" name="region" value="South South"> South South</label></div><small>Select none to include all regions. General audience removes occupation and region restrictions.</small></div><div class="field"><label>Response privacy</label><select id="anonymity"><option value="anonymous">Anonymous responses</option><option value="confidential">Confidential responses</option></select></div><div class="field"><label>Optional respondent boost (₦)</label><input id="boost" type="number" min="0" step="50" value="0"><small>100% of boost is added to respondent reward pool.</small></div><div class="actions"><button type="button" class="btn btn-secondary" data-prev="2">← Back</button><button type="button" class="btn btn-secondary previewBtn">👁️ Preview as Respondent</button><button class="btn btn-primary" type="submit" id="saveBtn" disabled>Save survey & review price</button><button class="btn btn-secondary" type="button" id="resetBtn">Clear form</button></div></div>
 </form></div><aside><div class="card"><h3 style="font:800 17px Manrope;margin:0 0 12px">Estimated price</h3><div class="price-box"><div class="stat-label">Estimated creator payment</div><div class="amount" id="priceTotal">—</div><div style="font-size:11px;color:var(--muted)">Final amount confirmed by server before checkout.</div></div><div class="price-line"><span>Base package</span><strong id="priceBase">—</strong></div><div class="price-line"><span>Respondent reward each</span><strong id="priceReward">—</strong></div><div class="price-line"><span>Respondent budget</span><strong id="priceBudget">—</strong></div><div class="price-line"><span>Iyal platform share</span><strong id="priceProfit">—</strong></div><div class="price-line"><span>Boost</span><strong id="priceBoost">—</strong></div></div><div class="card"><h3 style="font:800 17px Manrope;margin:0 0 10px">Before you publish</h3><ul style="font-size:12px;line-height:1.8;color:var(--muted);padding-left:18px"><li>Use clear, neutral questions.</li><li>Do not request passwords or financial details.</li><li>Only collect what you need.</li><li>All surveys are subject to review.</li></ul></div></aside></div></section>
 <section class="panel" id="results"><div class="section-head"><div><h3>Survey results</h3><p style="color:var(--muted);font-size:12px;margin:6px 0 0">Choose one of your surveys to view results.</p></div></div><div class="card"><div class="field" style="margin:0"><label>Choose survey</label><select id="resultSurvey"><option value="">Select a survey</option></select></div></div><div id="resultsContent" style="margin-top:14px"><div class="empty">Select a survey to view its results.</div></div></section>
 </main><footer>© 2026 Iyal Surveys • Market Research, Made Simple • <a href="support.html" style="color:var(--green)">Support</a></footer>
 <nav class="bottom-nav"><button class="active" data-tab="overview">⌂<br>Overview</button><button data-tab="surveys">▤<br>Surveys</button><button data-tab="create">＋<br>Create</button><button data-tab="results">▥<br>Results</button></nav>
-<div class="modal" id="howModal"><div class="modal-box"><div class="modal-head"><h2>How the creator marketplace works</h2><button class="close" data-close="howModal">×</button></div><ol><li>Check price with the top calculator.</li><li>Create survey and add questions.</li><li>Choose audience and response target.</li><li>Review price calculated by Iyal.</li><li>Accept terms and pay securely via Paystack.</li><li>Your survey goes for review, then respondents can participate.</li><li>Track responses and export results.</li></ol><button class="btn btn-primary" data-close="howModal">Got it</button></div></div>
+<div class="modal" id="howModal"><div class="modal-box"><div class="modal-head"><h2>How the creator marketplace works</h2><button class="close" data-close="howModal">×</button></div><ol><li>Check price with the top calculator.</li><li>Create survey and add questions.</li><li>Choose audience and response target.</li><li>Preview as respondent — one question at a time, like real survey.</li><li>Review price calculated by Iyal.</li><li>Accept terms and pay securely via Paystack.</li><li>Your survey goes for review, then respondents can participate.</li><li>Track responses and export results.</li></ol><button class="btn btn-primary" data-close="howModal">Got it</button></div></div>
 <div class="modal" id="termsModal"><div class="modal-box"><div class="modal-head"><h2>Marketplace creator terms</h2><button class="close" data-close="termsModal">×</button></div><p>By submitting, you confirm you are authorised to conduct the research and information provided is accurate. Prohibited: scams, harassment, discrimination, unlawful activity, passwords, PINs, banking credentials. Iyal may reject surveys that breach rules. Payment via Paystack. Results become available as valid responses are recorded.</p><p><a href="terms.html" style="color:var(--green)">Read official Terms</a> • <a href="privacy.html" style="color:var(--green)">Privacy</a></p></div></div>
-<div class="modal" id="reviewModal"><div class="modal-box"><div class="modal-head"><h2>Review and payment</h2><button class="close" data-close="reviewModal">×</button></div><div id="reviewSummary"></div><div style="height:1px;background:var(--line2);margin:16px 0"></div><label class="check" style="align-items:flex-start"><input type="checkbox" id="agreeTerms"><span>I have read and agree to Marketplace Creator Terms.</span></label><p><button class="btn btn-secondary" id="readTerms" type="button">Read full terms</button></p><div id="paymentMessage"></div><div class="actions"><button class="btn btn-primary" id="payBtn" disabled>Continue to secure payment</button><button class="btn btn-secondary" data-close="reviewModal">Not now</button></div></div></div>
+<div class="modal" id="previewModal"><div class="modal-box preview-modal-box"><div class="preview-topbar"><div><b>👁️ Respondent Preview</b><br><span>Exactly how respondents will see it • No answers saved</span></div><button class="close" data-close="previewModal">×</button></div><div id="previewContent"></div></div></div>
+<div class="modal" id="reviewModal"><div class="modal-box"><div class="modal-head"><h2>Review and payment</h2><button class="close" data-close="reviewModal">×</button></div><div id="reviewSummary"></div><div style="height:1px;background:var(--line2);margin:16px 0"></div><label class="check" style="align-items:flex-start"><input type="checkbox" id="agreeTerms"><span>I have read and agree to Marketplace Creator Terms.</span></label><p><button class="btn btn-secondary" id="readTerms" type="button">Read full terms</button></p><div id="paymentMessage"></div><div class="actions"><button class="btn btn-secondary previewBtn" type="button">👁️ Preview again</button><button class="btn btn-primary" id="payBtn" disabled>Continue to secure payment</button><button class="btn btn-secondary" data-close="reviewModal">Not now</button></div></div></div>
 <div class="modal" id="noticeModal"><div class="modal-box"><div class="modal-head"><h2 id="noticeTitle">Notice</h2><button class="close" data-close="noticeModal">×</button></div><div id="noticeBody"></div><div class="actions"><button class="btn btn-primary" data-close="noticeModal">Close</button></div></div></div>
 <script>
 (()=>{'use strict';
-// SECURITY: publishable key is safe for frontend. Real protection is RLS in Supabase Dashboard -> Policies. Turn ON RLS for ALL tables. Webhook still works because Edge Function uses service_role which bypasses RLS.
+// FRONTEND ONLY. Edge Function NOT touched. Preview is 100% local, no server call, no answers saved.
 const SUPABASE_URL='https://xkshzlfducmnglxfnxzk.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg';
 const CREATOR_ENDPOINT=SUPABASE_URL+'/functions/v1/creator';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);
 let session=null,surveys=[],questions=[],priceData=null,priceFingerprint="",pendingSurveyId=null,priceTimer=null,priceRequestId=0,calcTimer=null,calcRequestId=0,resultsRequestId=0,busy=false,currentStep=1;
+let previewQs=[],previewIndex=0,previewAnswers={},previewTitle='',previewDesc='';
 const money=v=>'₦'+Number(v||0).toLocaleString('en-NG',{maximumFractionDigits:2});
 const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draftKey(){const uid=session?.user?.id||'guest';return 'iyal_creator_draft_'+uid;}
@@ -97,46 +122,8 @@ function listSkeleton(n=3){return Array.from({length:n},()=>'<div class="sk-row"
 function surveyCard(s){const t=escapeHTML(s.title||'Untitled survey'),st=String(s.status||'draft').replaceAll('_',' ');const isDraft=String(s.status||'draft').toLowerCase()==='draft';return `<article class="survey-row" data-survey-id="${escapeHTML(s.id||'')}"><div><h4>${t} ${isDraft?'<span style="font-size:11px;color:var(--green)">• Click to edit</span>':'<span style="font-size:11px;color:var(--muted)">• View only</span>'}</h4><p>${Number(s.successful_responses||0)} / ${Number(s.target_responses||0)} responses • ${escapeHTML(new Date(s.created_at||Date.now()).toLocaleDateString())}</p></div><span class="status ${['active','completed','rejected'].includes(String(s.status).toLowerCase())?String(s.status).toLowerCase():''}">${escapeHTML(st)}</span></article>`;}
 async function loadSurveys(){$('surveyList').innerHTML=listSkeleton(3);$('recentList').innerHTML=listSkeleton(2);['statTotal','statActive','statResponses','statPending'].forEach(id=>$(id).innerHTML='<span class="skeleton sk-stat"></span>');try{const d=await api('get_surveys');surveys=extractRows(d);renderSurveys();}catch(e){$('surveyList').innerHTML=`<div class="error">${escapeHTML(e.message)} <button class="btn btn-secondary" id="retrySurveys">Retry</button></div>`;$('recentList').innerHTML=`<div class="error">Unable to load recent surveys.</div>`;['statTotal','statActive','statResponses','statPending'].forEach(id=>$(id).textContent='—');$('retrySurveys')?.addEventListener('click',loadSurveys);}}
 function renderSurveys(){$('statTotal').textContent=surveys.length;$('statActive').textContent=surveys.filter(s=>s.status==='active').length;$('statResponses').textContent=surveys.reduce((n,s)=>n+Number(s.successful_responses||0),0).toLocaleString();$('statPending').textContent=surveys.filter(s=>['pending_payment','pending_approval'].includes(s.status)).length;$('surveyList').innerHTML=surveys.length?surveys.map(surveyCard).join(''):'<div class="empty"><strong>No surveys yet</strong>Create your first survey.</div>';$('recentList').innerHTML=surveys.length?surveys.slice(0,4).map(surveyCard).join(''):'<div class="empty"><strong>Your creator space is ready</strong>Start by creating your first survey.</div>';document.querySelectorAll('.survey-row').forEach(el=>el.addEventListener('click',()=>loadSurveyForEdit(el.dataset.surveyId)));fillResultSelect();}
-// FRONTEND-ONLY FIX: Use preview_survey (already exists in Edge Function). Do NOT call get_survey - it does not exist. Do NOT touch Edge Function.
-async function loadSurveyForEdit(id){
-  const found=surveys.find(x=>String(x.id)===String(id));
-  if(!found){showNotice('Not found','Survey not found. Refresh list.');return;}
-  // FRONTEND-ONLY GUARD: backend update_survey only allows status = "draft". Block non-draft early so Save won't fail.
-  if(found.status && String(found.status).toLowerCase()!=='draft'){
-    showNotice('Cannot edit',`<p>This survey is already <b>${escapeHTML(found.status)}</b>.</p><p>Only draft surveys can be edited. Create a new survey if you want changes.</p>`);
-    return;
-  }
-  let full=found;
-  try{
-    const d=await api('preview_survey',{survey_id:id});
-    full=d.survey||d.data?.survey||d.data||found;
-  }catch{}
-  localStorage.removeItem(draftKey());
-  $('editingSurveyId').value=full.id||id;
-  $('title').value=full.title||'';
-  $('description').value=full.description||'';
-  $('purpose').value=full.purpose||'';
-  $('dataUsage').value=full.data_usage||full.dataUsage||'';
-  $('package').value=full.package_type||full.package||'student';
-  $('target').value=full.target_responses||full.target||50;
-  $('minAge').value=full.min_age||full.minAge||'';
-  $('maxAge').value=full.max_age||full.maxAge||'';
-  $('boost').value=full.boost_amount||full.boost||0;
-  $('anonymity').value=full.anonymity_status||full.anonymity||'anonymous';
-  $('titleCount').textContent=($('title').value.length)+' / 120';
-  const aud=full.audience_categories||full.audience||['General audience'];
-  document.querySelectorAll('input[name="audience"]').forEach(x=>x.checked=aud.includes(x.value));
-  const regs=full.target_regions||full.regions||[];
-  document.querySelectorAll('input[name="region"]').forEach(x=>x.checked=regs.includes(x.value));
-  let qs=full.questions||[];
-  if(typeof qs==='string'){try{qs=JSON.parse(qs);}catch{qs=[];}}
-  questions=Array.isArray(qs)?qs.map(q=>({type:q.type||'short_text',prompt:q.prompt||q.content||'',options:q.options||undefined,content:q.content||undefined})):[];
-  if(!questions.length)questions=[{type:'short_text',prompt:''}];
-  $('draftBanner').style.display='none';
-  const eb=$('editingBanner');eb.style.display='block';eb.textContent='✏️ Editing: '+ (full.title||'Untitled') +' — Save to update this survey.';
-  renderQuestions();switchTab('create');goStep(1);schedulePrice();updateQCounter();
-  showNotice('Editing survey','Loaded "'+escapeHTML(full.title||'Untitled')+'" for editing. Change anything and Save to update.');
-}
+async function loadSurveyForEdit(id){const found=surveys.find(x=>String(x.id)===String(id));if(!found){showNotice('Not found','Survey not found. Refresh list.');return;}if(found.status && String(found.status).toLowerCase()!=='draft'){showNotice('Cannot edit',`<p>This survey is already <b>${escapeHTML(found.status)}</b>.</p><p>Only draft surveys can be edited. Create a new survey if you want changes.</p>`);return;}let full=found;try{const d=await api('preview_survey',{survey_id:id});full=d.survey||d.data?.survey||d.data||found;}catch{}localStorage.removeItem(draftKey());$('editingSurveyId').value=full.id||id;$('title').value=full.title||'';$('description').value=full.description||'';$('purpose').value=full.purpose||'';$('dataUsage').value=full.data_usage||full.dataUsage||'';$('package').value=full.package_type||full.package||'student';$('target').value=full.target_responses||full.target||50;$('minAge').value=full.min_age||full.minAge||'';$('maxAge').value=full.max_age||full.maxAge||'';$('boost').value=full.boost_amount||full.boost||0;$('anonymity').value=full.anonymity_status||full.anonymity||'anonymous';$('titleCount').textContent=($('title').value.length)+' / 120';const aud=full.audience_categories||full.audience||['General audience'];document.querySelectorAll('input[name="audience"]').forEach(x=>x.checked=aud.includes(x.value));const regs=full.target_regions||full.regions||[];document.querySelectorAll('input[name="region"]').forEach(x=>x.checked=regs.includes(x.value));let qs=full.questions||[];if(typeof qs==='string'){try{qs=JSON.parse(qs);}catch{qs=[];}}questions=Array.isArray(qs)?qs.map(q=>({type:q.type||'short_text',prompt:q.prompt||q.content||'',options:q.options||undefined,content:q.content||undefined})):[];
+if(!questions.length)questions=[{type:'short_text',prompt:''}];$('draftBanner').style.display='none';const eb=$('editingBanner');eb.style.display='block';eb.textContent='✏️ Editing: '+ (full.title||'Untitled') +' — Save to update this survey.';renderQuestions();switchTab('create');goStep(1);schedulePrice();updateQCounter();showNotice('Editing survey','Loaded "'+escapeHTML(full.title||'Untitled')+'" for editing. Change anything and Save to update.');}
 function collectQuestions(){return [...$('questions').querySelectorAll('.question')].map(el=>{const type=el.querySelector('.q-type').value,prompt=el.querySelector('.q-prompt').value.trim(),options=['single_choice','multiple_choice','dropdown'].includes(type)?el.querySelector('.q-options').value.split('\n').map(x=>x.trim()).filter(Boolean):undefined;const q={type,prompt,...(options?{options}:{})};if(type==='reading_passage'){q.content=prompt;}return q;});}
 function syncQuestions(){questions=collectQuestions();}
 function billableCount(qs){return qs.filter(q=>q.type!=='reading_passage').length;}
@@ -147,6 +134,86 @@ function renderQuestions(){const total=questions.length;$('questions').innerHTML
 function addQuestion(q={}){syncQuestions();const cur=collectQuestions();if(cur.length>=60||(q.type!=='reading_passage'&&billableCount(cur)>=50)){showNotice('Question limit','Up to 50 billable questions. Reading passages are extra and free.');return;}questions.push(q);renderQuestions();autoSaveDraft();updateQCounter();}
 $('addQuestion').addEventListener('click',()=>addQuestion());
 $('questions').addEventListener('input',()=>{schedulePrice();autoSaveDraft();updateQCounter();});
+// ===== RESPONDENT PREVIEW - EXACTLY LIKE MARKETPLACE - ONE QUESTION AT A TIME =====
+function startPreview(){
+  syncQuestions();
+  previewQs=collectQuestions();
+  previewTitle=$('title').value.trim()||'Untitled survey';
+  previewDesc=$('description').value.trim();
+  if(!previewQs.length){showNotice('No questions','Add at least one question to preview.');return;}
+  previewIndex=0; previewAnswers={};
+  $('previewModal').classList.add('show');
+  renderPreviewStep();
+}
+function renderPreviewStep(){
+  const total=previewQs.length;
+  const q=previewQs[previewIndex];
+  const pct=Math.round(((previewIndex+1)/total)*100);
+  const isLast=previewIndex===total-1;
+  let answerHTML='';
+  const saved=previewAnswers[previewIndex];
+  if(q.type==='reading_passage'){
+    answerHTML=`<div class="preview-reading">📖 ${escapeHTML(q.prompt||q.content||'')}<br><br><span style="color:#15803d;font-weight:700;font-size:12px">Reading passage • Free • Take your time to read</span></div>`;
+  } else if(q.type==='short_text'){
+    answerHTML=`<textarea class="preview-input" id="prevInput" rows="3" placeholder="Type your answer here...">${escapeHTML(saved||'')}</textarea><p style="font-size:11px;color:#94a3b8;margin-top:8px">Respondent will type freely. Be clear and specific.</p>`;
+  } else if(q.type==='single_choice'||q.type==='multiple_choice'){
+    const opts=(q.options&&q.options.length)?q.options:['Option 1','Option 2'];
+    const sel=Array.isArray(saved)?saved:(saved?[saved]:[]);
+    answerHTML=opts.map((o,oi)=>{
+      const isSel=sel.includes(o);
+      return `<button type="button" class="preview-opt ${isSel?'selected':''}" data-opt="${oi}"><span class="preview-dot">${isSel?'✓':''}</span><span>${escapeHTML(o)}</span></button>`;
+    }).join('');
+    answerHTML+=`<p style="font-size:11px;color:#94a3b8;margin:10px 0 0">${q.type==='multiple_choice'?'You can select more than one':'Select one option'}</p>`;
+  } else if(q.type==='dropdown'){
+    const opts=(q.options&&q.options.length)?q.options:['Option 1','Option 2'];
+    answerHTML=`<select class="preview-input" id="prevInput"><option value="">Select an option...</option>${opts.map(o=>`<option ${saved===o?'selected':''}>${escapeHTML(o)}</option>`).join('')}</select>`;
+  } else if(q.type==='likert'){
+    answerHTML=`<div class="preview-likert">${[1,2,3,4,5].map(n=>`<button type="button" data-likert="${n}" class="${saved==n?'selected':''}">${n}</button>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:8px"><span>Strongly Disagree</span><span>Strongly Agree</span></div>`;
+  }
+  $('previewContent').innerHTML=`
+    <div class="preview-hero"><h3>${escapeHTML(previewTitle)}</h3>${previewDesc?`<p>${escapeHTML(previewDesc)}</p>`:''}<div class="preview-pills"><span>🔒 Anonymous</span><span>⏱ ~${Math.max(1,Math.round(total*0.5))} min</span><span>💰 Earn reward on submit</span><span style="background:#fff;color:#052e16">PREVIEW MODE</span></div></div>
+    <div class="preview-progress"><i style="width:${pct}%"></i></div>
+    <div class="preview-progress-label"><span>Question ${previewIndex+1} of ${total}</span><span>${pct}% complete</span></div>
+    <div class="preview-body"><div class="preview-qcard">
+      <span class="preview-qnum">${q.type==='reading_passage'?'📖 READING PASSAGE':'QUESTION '+(previewIndex+1)+' OF '+total}</span>
+      <div class="preview-qtext">${escapeHTML(q.prompt||q.content||'(Empty question)')}</div>
+      <p class="preview-qhint">${q.type==='reading_passage'?'Read carefully, next questions may be about this passage.':'This question is required. Your answer is anonymous.'}</p>
+      ${answerHTML}
+      <div class="preview-nav">
+        <button type="button" class="prev-back" id="prevBack" ${previewIndex===0?'disabled':''}>← Back</button>
+        <button type="button" class="prev-next" id="prevNext">${isLast?'Submit Survey →':'Continue →'}</button>
+      </div>
+      <div class="preview-dots">${previewQs.map((_,di)=>`<i class="${di===previewIndex?'active':''}"></i>`).join('')}</div>
+      <p style="text-align:center;font-size:11px;color:#94a3b8;margin:12px 0 0">Preview only — no answers are saved. Attention checks are hidden, just like for real respondents.</p>
+    </div></div>`;
+  // Wire interactions - exactly like respondent flow
+  document.querySelectorAll('#previewContent .preview-opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const o=previewQs[previewIndex].options[Number(btn.dataset.opt)]||btn.textContent.trim();
+      if(previewQs[previewIndex].type==='multiple_choice'){
+        let cur=Array.isArray(previewAnswers[previewIndex])?[...previewAnswers[previewIndex]]:[];
+        cur=cur.includes(o)?cur.filter(x=>x!==o):[...cur,o];
+        previewAnswers[previewIndex]=cur;
+      } else { previewAnswers[previewIndex]=o; }
+      renderPreviewStep();
+    });
+  });
+  document.querySelectorAll('#previewContent [data-likert]').forEach(btn=>{
+    btn.addEventListener('click',()=>{ previewAnswers[previewIndex]=Number(btn.dataset.likert); renderPreviewStep(); });
+  });
+  const inp=$('prevInput');
+  if(inp) inp.addEventListener('input',()=>{ previewAnswers[previewIndex]=inp.value; });
+  $('prevBack')?.addEventListener('click',()=>{ if(previewIndex>0){ previewIndex--; renderPreviewStep(); } });
+  $('prevNext')?.addEventListener('click',()=>{
+    if(previewIndex < previewQs.length-1){ previewIndex++; renderPreviewStep(); }
+    else {
+      $('previewContent').innerHTML=`<div style="padding:32px 20px;text-align:center"><div style="font-size:48px">🎉</div><h3 style="font:800 22px Manrope;margin:12px 0 6px">Preview Complete!</h3><p style="color:#64748b;font-size:14px;line-height:1.6">This is exactly what respondents will see after they submit.<br>In the real survey, they will earn their reward here.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:20px"><button class="btn btn-secondary" id="prevRestart">↺ Restart Preview</button><button class="btn btn-primary" data-close="previewModal">Looks Good — Continue</button></div></div>`;
+      document.querySelectorAll('#previewContent [data-close]').forEach(b=>b.addEventListener('click',()=>$('previewModal').classList.remove('show')));
+      $('prevRestart')?.addEventListener('click',()=>{ previewIndex=0; previewAnswers={}; renderPreviewStep(); });
+    }
+  });
+}
+document.querySelectorAll('.previewBtn').forEach(b=>b.addEventListener('click',startPreview));
 function priceKey(){const qs=collectQuestions();return JSON.stringify({package_type:$('package').value,target_responses:Number($('target').value),billable_questions:billableCount(qs),boost_amount:Number($('boost').value)||0});}
 function priceReady(ready){const s=$('saveBtn');if(s)s.disabled=busy||!ready;}
 function schedulePrice(){clearTimeout(priceTimer);priceReady(false);if(billableCount(collectQuestions())<1){$('priceTotal').textContent='Add question first';return;}priceTimer=setTimeout(()=>updatePrice(),450);}
