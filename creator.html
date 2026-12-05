@@ -303,6 +303,31 @@ async function verifyReturn(){
 }
 function fillResultSelect(){ const sel = $('resultSurvey'); const old = sel.value; sel.innerHTML = '<option value="">Select a survey</option>' + surveys.map(s => `<option value="${escapeHTML(s.id)}">${escapeHTML(s.title || 'Untitled survey')}</option>`).join(''); if(surveys.some(s => String(s.id) === String(old))) sel.value = old; }
 $('resultSurvey').addEventListener('change', loadResults);
+const LIKERT_LABELS = {
+ '1': '1 - Very Uncomfortable',
+ '2': '2 - Uncomfortable',
+ '3': '3 - Neutral',
+ '4': '4 - Comfortable',
+ '5': '5 - Very Comfortable'
+};
+const BLOCKED_PERSONAL_COLUMNS = new Set([
+ 'email', 'name', 'full_name', 'phone', 'phone_number', 'user_id',
+ 'respondent_id', 'respondent_email', 'ip', 'ip_address', 'device_id',
+ 'auth_id', 'user_uuid', 'auth_user_id',
+ 'email_address', 'user_email', 'respondent_name', 'phone_no'
+]);
+function isBlockedColumn(name){
+ const norm = String(name ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+ if(BLOCKED_PERSONAL_COLUMNS.has(norm)) return true;
+ const bad = ['email','phone','full_name','first_name','last_name','user_id','auth_id','respondent','ip_','device','contact','whatsapp','telegram','address'];
+ return bad.some(w => norm.includes(w));
+}
+function formatLikertLabel(v){
+ const raw = String(v ?? '').trim();
+ if(!raw) return '';
+ if(/^\d+\s*-\s*\S/.test(raw)) return raw;
+ return LIKERT_LABELS[raw] || raw;
+}
 function getResponseAnswer(r, qIdx, q){
  if(!r || !currentResults) return null;
  if(q?.type === 'reading_passage') return null;
@@ -314,15 +339,34 @@ function getResponseAnswer(r, qIdx, q){
  if(q?.id != null && r[q.id] !== undefined) return parseMaybeJson(r[q.id]);
  return null;
 }
-function normalizeAnswer(v){ if(v == null) return []; if(Array.isArray(v)) return v; return [String(v)]; }
-function friendlyValue(v){ if(Array.isArray(v)) return v.map(x => String(x)).join('; '); return v ?? ''; }
+function normalizeAnswer(v){
+ if(v === null || v === undefined) return [];
+ if(Array.isArray(v)) return v.filter(x => x !== null && x !== undefined && String(x).trim() !== '');
+ const s = String(v);
+ if(s.trim() === '' || s === 'null' || s === 'undefined') return [];
+ return [s];
+}
+function friendlyValue(v, qType){
+ if(v === null || v === undefined) return '';
+ if(Array.isArray(v)){
+ const clean = v.filter(x => x !== null && x !== undefined && String(x).trim() !== '' && String(x) !== 'null' && String(x) !== 'undefined')
+ .map(x => qType === 'likert' ? formatLikertLabel(x) : String(x));
+ return clean.join('; ');
+ }
+ const s = String(v);
+ if(s.trim() === '' || s === 'null' || s === 'undefined') return '';
+ return qType === 'likert' ? formatLikertLabel(s) : s;
+}
 async function loadResults(){
  const id = $('resultSurvey').value; if(!id){ $('resultsContent').innerHTML = '<div class="empty">Select a survey to view its results.</div>'; currentResults = null; return; }
  $('resultsContent').innerHTML = '<div class="empty"><span class="spinner"></span>Loading results…</div>';
  try{
- const d = await api('get_results', {survey_id: id}); const data = d.survey || {}; const total = Number(data.successful_responses ?? 0); const remaining = Number(data.remaining_responses ?? 0); const target = Number(data.target_responses ?? 0); const rows = Array.isArray(d.responses) ? d.responses: [];
+ const d = await api('get_results', {survey_id: id}); const data = d.survey || {}; const total = Number(data.successful_responses ?? 0); const remaining = Number(data.remaining_responses ?? 0); const target = Number(data.target_responses ?? 0); const allRows = Array.isArray(d.responses) ? d.responses: [];
+ const truncated = allRows.length > 1000;
+ const rows = truncated ? allRows.slice(0, 1000) : allRows;
  const survey = surveys.find(s => String(s.id) === String(id)); const qs = Array.isArray(survey?.questions) ? survey.questions: (Array.isArray(data.questions) ? data.questions: []);
- currentResults = {surveyId: id, surveyTitle: survey?.title || 'Survey', questions: qs, rows};
+ const anonymity = String(survey?.anonymity_status || data.anonymity_status || $('anonymity')?.value || 'anonymous').toLowerCase() === 'confidential' ? 'Confidential' : 'Anonymous';
+ currentResults = {surveyId: id, surveyTitle: survey?.title || data.title || 'Survey', questions: qs, rows, returnedCount: allRows.length, truncated, total, remaining, target, anonymity};
  const pct = target ? Math.min(100, Math.round(total/target*100)): 0;
  let breakdown = '';
  if(!qs.length){ breakdown = '<div class="empty">Question breakdown is not available — backend did not return question list for this survey. Use Download All Responses below for raw records.</div>'; }
@@ -331,44 +375,118 @@ async function loadResults(){
  if(q.type === 'reading_passage') return `<div class="card" style="margin-top:12px"><strong>Q${qi+1} · Reading passage</strong><p class="muted" style="font-size:13px">${escapeHTML(q.prompt || '')}</p><p class="muted" style="font-size:12px">Reading passages are not counted as answers. No CSV column.</p></div>`;
  if(['single_choice','multiple_choice','dropdown','likert'].includes(q.type)){
  const counts = {}; let answered = 0;
- rows.forEach(r => { const vals = normalizeAnswer(getResponseAnswer(r,qi,q)).filter(x => x !== '' && x != null); if(vals.length) answered++; vals.forEach(v => { counts[String(v)] = (counts[String(v)] || 0) + 1; }); });
- const opts = Array.isArray(q.options) && q.options.length ? q.options: Object.keys(counts);
- const max = Math.max(1,...Object.values(counts));
- const note = q.type === 'multiple_choice' ? '<p class="muted" style="font-size:11px;margin:4px 0">Multiple-choice: one respondent can pick more than one option, so percentages can add up to more than 100%. Percentages are of respondents who answered this question.</p>': '<p class="muted" style="font-size:11px;margin:4px 0">Percentages are of respondents who answered this question.</p>';
- const rowsHtml = opts.map(opt => { const c = counts[String(opt)] || 0; const p = answered ? Math.round(c/answered*100): 0; return `<div class="bar-row"><span>${escapeHTML(opt)}</span><div class="bar-track"><div style="width:${Math.round(c/max*100)}%"></div></div><span style="min-width:70px;text-align:right">${c} · ${p}%</span></div>`; }).join('');
- return `<div class="card" style="margin-top:12px"><strong>Q${qi+1} · ${escapeHTML(q.prompt || '')}</strong><p class="muted" style="font-size:12px;margin:6px 0">Answered: ${answered} of ${rows.length} returned records.</p>${note}${rowsHtml || '<p class="muted">No answers returned for this question.</p>'}</div>`;
+ rows.forEach(r => {
+ const vals = normalizeAnswer(getResponseAnswer(r,qi,q));
+ if(vals.length){
+ answered++;
+ vals.forEach(v => {
+ const label = q.type === 'likert' ? formatLikertLabel(v) : String(v);
+ counts[label] = (counts[label] || 0) + 1;
+ });
  }
- const texts = []; rows.forEach(r => { normalizeAnswer(getResponseAnswer(r,qi,q)).filter(x => String(x).trim() !== '').forEach(v => texts.push(friendlyValue(v))); });
- return `<div class="card" style="margin-top:12px"><strong>Q${qi+1} · ${escapeHTML(q.prompt || '')}</strong><p class="muted" style="font-size:12px;margin:6px 0">${texts.length} written answer(s) in returned data — shown as written responses, not statistics.</p>${texts.slice(0,20).map(t => `<div class="text-answer">${escapeHTML(t)}</div>`).join('') || '<p class="muted">No written answers returned.</p>'}${texts.length > 20 ? `<p class="muted" style="font-size:12px">Showing first 20. Download All Responses for full list.</p>`: ''}</div>`;
+ });
+ const rawOpts = Array.isArray(q.options) && q.options.length
+ ? q.options.map(o => q.type === 'likert' ? formatLikertLabel(o) : String(o))
+ : (q.type === 'likert' ? Object.values(LIKERT_LABELS) : Object.keys(counts));
+ const opts = [...new Set([...rawOpts, ...Object.keys(counts)])];
+ const max = Math.max(1,...Object.values(counts));
+ const note = q.type === 'multiple_choice'
+ ? '<p class="muted" style="font-size:11px;margin:4px 0">Multiple-choice: one respondent can pick more than one option, so percentages can exceed 100%. Percentages are of respondents who answered this question.</p>'
+ : '<p class="muted" style="font-size:11px;margin:4px 0">Percentages are of respondents who answered this question.</p>';
+ const rowsHtml = opts.map(opt => { const c = counts[opt] || 0; const p = answered ? Math.round(c/answered*100): 0; return `<div class="bar-row"><span>${escapeHTML(opt)}</span><div class="bar-track"><div style="width:${Math.round(c/max*100)}%"></div></div><span style="min-width:70px;text-align:right">${c} · ${p}%</span></div>`; }).join('');
+ return `<div class="card" style="margin-top:12px"><strong>Q${qi+1} · ${escapeHTML(q.prompt || '')}</strong><p class="muted" style="font-size:12px;margin:6px 0">Answered: ${answered} of ${rows.length} returned records. Skipped: ${Math.max(0, rows.length - answered)}</p>${note}${rowsHtml || '<p class="muted">No answers returned for this question.</p>'}</div>`;
+ }
+ const texts = []; let answeredText = 0;
+ rows.forEach(r => {
+ const vals = normalizeAnswer(getResponseAnswer(r,qi,q));
+ if(vals.length){ answeredText++; texts.push(friendlyValue(vals, q.type)); }
+ });
+ return `<div class="card" style="margin-top:12px"><strong>Q${qi+1} · ${escapeHTML(q.prompt || '')}</strong><p class="muted" style="font-size:12px;margin:6px 0">Answered: ${answeredText} of ${rows.length} returned records. Skipped: ${Math.max(0, rows.length - answeredText)}</p><p class="muted" style="font-size:11px;margin:4px 0">${texts.length} written answer(s) in returned data — shown as written responses, not statistics.</p>${texts.slice(0,20).map(t => `<div class="text-answer">${escapeHTML(t)}</div>`).join('') || '<p class="muted">No written answers returned.</p>'}${texts.length > 20 ? `<p class="muted" style="font-size:12px">Showing first 20. Download All Responses for full list.</p>`: ''}</div>`;
  }).join('');
  }
- $('resultsContent').innerHTML = `<div class="card"><div class="grid" style="grid-template-columns:repeat(2,1fr)"><div><div class="stat-label">Successful responses</div><div class="stat-value">${total.toLocaleString()}</div></div><div><div class="stat-label">Survey</div><div style="font-weight:800;margin-top:10px">${escapeHTML(survey?.title || 'Selected survey')}</div></div></div><div class="progress" style="margin:14px 0"><div style="width:${pct}%"></div></div><p class="muted" style="font-size:12px">${remaining.toLocaleString()} remaining of ${target.toLocaleString()} · ${rows.length.toLocaleString()} response records returned by backend · ${pct}% of target. Results below represent only those returned records.</p><div class="actions"><button class="btn btn-primary" id="downloadSummaryBtn">Download Summary (CSV)</button><button class="btn btn-secondary" id="exportBtn">Download All Responses (CSV)</button></div><p class="muted" style="font-size:11px;margin-top:10px">Summary = counts + % per answer, with real question text. All Responses = one row per respondent, real question text as columns, friendly dates and lists.</p></div>${breakdown}`;
+ const bigNotice = truncated
+ ? `<div class="notice" style="margin-bottom:12px">This survey has ${allRows.length.toLocaleString()} returned records. Showing breakdown for first 1000 to avoid freezing. Download All Responses for full file.</div>`
+ : '';
+ $('resultsContent').innerHTML = `${bigNotice}<div class="card"><div class="grid" style="grid-template-columns:repeat(2,1fr)"><div><div class="stat-label">Successful responses</div><div class="stat-value">${total.toLocaleString()}</div></div><div><div class="stat-label">Survey</div><div style="font-weight:800;margin-top:10px">${escapeHTML(survey?.title || data.title || 'Selected survey')}</div></div></div><div class="progress" style="margin:14px 0"><div style="width:${pct}%"></div></div><p class="muted" style="font-size:12px">Total Successful: ${total.toLocaleString()} | Returned Records: ${allRows.length.toLocaleString()} | Target: ${target.toLocaleString()} | Completion: ${pct}% (${remaining.toLocaleString()} remaining).</p><p class="muted" style="font-size:11px;margin:4px 0 0">Results below represent only returned records.</p><div class="actions"><button class="btn btn-primary" id="downloadSummaryBtn">Download Summary (CSV)</button><button class="btn btn-secondary" id="exportBtn">Download All Responses (CSV)</button></div><p class="muted" style="font-size:11px;margin-top:10px">Summary = grouped counts + % per answer with no personal data. All Responses = one row per respondent (R001, R002…), real question text as columns, no personal data.</p></div>${breakdown}`;
  $('downloadSummaryBtn').addEventListener('click', downloadSummary);
  $('exportBtn').addEventListener('click', () => exportResults(id));
  }catch(e){ $('resultsContent').innerHTML = `<div class="error">${escapeHTML(e.message)} <button class="btn btn-secondary" id="retryResults">Retry</button></div>`; $('retryResults')?.addEventListener('click', loadResults); }
+}
+function row4(a = '', b = '', c = '', d = ''){
+ return [csvCell(a), csvCell(b), csvCell(c), csvCell(d)].join(',');
 }
 function downloadSummary(){
  if(!currentResults){ showNotice('No results loaded','Select a survey and load its results first.'); return; }
  const btn = $('downloadSummaryBtn'); if(btn){ btn.disabled = true; btn.textContent = 'Downloading…'; }
  try{
- const {surveyTitle, questions, rows} = currentResults; const lines = [];
- lines.push([csvCell('Iyal Surveys - Summary'), csvCell(surveyTitle)].join(','));
- lines.push([csvCell('Note'), csvCell('Percentages are of respondents who answered each question. For multiple-choice, percentages can exceed 100% because one respondent can pick multiple options.')].join(','));
- lines.push([csvCell('Question'), csvCell('Answer'), csvCell('Count'), csvCell('Percentage of answered')].join(','));
+ const {surveyTitle, questions, rows, returnedCount = rows.length, truncated = false, total = returnedCount, target = 0, anonymity = 'Anonymous'} = currentResults;
+ const lines = [];
+ lines.push(row4('Iyal Surveys - Summary', surveyTitle, '', ''));
+ lines.push(row4('Total Successful Responses', total, '', ''));
+ lines.push(row4('Response Records Returned', returnedCount, '', ''));
+ lines.push(row4('Target Responses', target, '', ''));
+ lines.push(row4('Privacy', anonymity, '', ''));
+ lines.push(row4('Note', 'Percentages are of respondents who answered each question. For multiple-choice, percentages can exceed 100% because one respondent can pick multiple options.', '', ''));
+ if(truncated){
+ lines.push(row4('Note', 'Summary shows first 1000 returned records. Download All Responses for full data.', '', ''));
+ }
+ lines.push(',,,');
  questions.forEach((q,qi) => {
- if(q.type === 'reading_passage'){ lines.push([csvCell(`Q${qi+1}: ${q.prompt}`), csvCell('Reading passage - no answers'), csvCell(''), csvCell('')].join(',')); return; }
- if(['single_choice','multiple_choice','dropdown','likert'].includes(q.type)){
- const counts = {}; let answered = 0;
- rows.forEach(r => { const vals = normalizeAnswer(getResponseAnswer(r,qi,q)).filter(x => x !== '' && x != null); if(vals.length) answered++; vals.forEach(v => { counts[String(v)] = (counts[String(v)] || 0) + 1; }); });
- const opts = Array.isArray(q.options) && q.options.length ? q.options: Object.keys(counts);
- if(!opts.length) lines.push([csvCell(`Q${qi+1}: ${q.prompt}`), csvCell('No answers returned'), csvCell(''), csvCell('')].join(','));
- opts.forEach(opt => { const c = counts[String(opt)] || 0; const p = answered ? ((c/answered*100).toFixed(1) + '%'): '0%'; lines.push([csvCell(`Q${qi+1}: ${q.prompt}`), csvCell(opt), csvCell(c), csvCell(p)].join(',')); });
+ const qLabel = `Q${qi+1}: ${q.prompt || ''}`;
+ if(q.type === 'reading_passage'){
+ lines.push(row4(qLabel, 'Reading passage - no answers', '', ''));
+ lines.push(',,,');
  return;
  }
- const texts = []; rows.forEach(r => { normalizeAnswer(getResponseAnswer(r,qi,q)).filter(x => String(x).trim() !== '').forEach(v => texts.push(friendlyValue(v))); });
- if(!texts.length) lines.push([csvCell(`Q${qi+1}: ${q.prompt}`), csvCell('No written answers returned'), csvCell(''), csvCell('')].join(','));
- texts.forEach(t => lines.push([csvCell(`Q${qi+1}: ${q.prompt}`), csvCell(t), csvCell('Written response'), csvCell('')].join(',')));
+ const answeredRows = rows.filter(r => normalizeAnswer(getResponseAnswer(r,qi,q)).length > 0);
+ const answered = answeredRows.length;
+ const skipped = Math.max(0, rows.length - answered);
+ if(!answered){
+ lines.push(row4(qLabel, 'No answers returned', '', ''));
+ lines.push(',,,');
+ return;
+ }
+ if(['single_choice','multiple_choice','dropdown','likert'].includes(q.type)){
+ lines.push(row4(qLabel, '', '', ''));
+ lines.push(row4('Answered', answered, 'Skipped', skipped));
+ if(q.type === 'multiple_choice'){
+ lines.push(row4('Note', 'Multiple answers allowed, % can exceed 100%', '', ''));
+ }
+ lines.push(row4('Answer', 'Count', 'Percentage of Answered', ''));
+ const counts = {};
+ answeredRows.forEach(r => {
+ normalizeAnswer(getResponseAnswer(r,qi,q)).forEach(v => {
+ const optLabel = q.type === 'likert' ? formatLikertLabel(v) : String(v);
+ counts[optLabel] = (counts[optLabel] || 0) + 1;
  });
+ });
+ const rawOpts = Array.isArray(q.options) && q.options.length
+ ? q.options.map(o => q.type === 'likert' ? formatLikertLabel(o) : String(o))
+ : (q.type === 'likert' ? Object.values(LIKERT_LABELS) : Object.keys(counts));
+ const opts = [...new Set([...rawOpts, ...Object.keys(counts)])];
+ opts.forEach(opt => {
+ const c = counts[opt] || 0;
+ const p = answered ? ((c / answered * 100).toFixed(1) + '%') : '0%';
+ lines.push(row4(opt, c, p, ''));
+ });
+ lines.push(',,,');
+ return;
+ }
+ lines.push(row4(qLabel, '', '', ''));
+ lines.push(row4('Answered', answered, 'Skipped', skipped));
+ lines.push(row4('Note', 'See All Responses for full list', '', ''));
+ lines.push(row4('Answer', 'Count', 'Percentage of Answered', ''));
+ const texts = [];
+ answeredRows.forEach(r => {
+ const formatted = friendlyValue(getResponseAnswer(r,qi,q), q.type);
+ if(formatted !== '') texts.push(formatted);
+ });
+ texts.slice(0, 10).forEach(t => {
+ lines.push(row4(t, '', '', ''));
+ });
+ lines.push(',,,');
+ });
+ while(lines.length && lines[lines.length - 1] === ',,,') lines.pop();
  const blob = new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8;'});
  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `${surveyTitle.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}-summary.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
  }finally{ if(btn){ btn.disabled = false; btn.textContent = 'Download Summary (CSV)'; } }
@@ -408,26 +526,41 @@ function parseCsv(text){
  }
  return nonEmptyRows;
 }
-function transformServerCsv(text, questions){
- const parsed = parseCsv(text);
- if(!parsed.length) throw new Error('Server returned an empty CSV file.');
- const rawHeader = parsed[0];
- const headerMap = rawHeader.map(h => {
- const clean = String(h).trim();
+function transformServerCsv(parsedRows, questions){
+ if(!Array.isArray(parsedRows) || !parsedRows.length) throw new Error('Server returned an empty CSV file.');
+ const rawHeader = parsedRows[0];
+ const firstLineJoined = rawHeader.join(',');
+ const looksLikeCsv = rawHeader.length >= 2 && /question_|completed|respondent/i.test(firstLineJoined);
+ if(!looksLikeCsv) throw new Error('Server did not return valid CSV data. Expected a header with question_ columns.');
+ const qCols = [];
+ let completedIdx = -1;
+ rawHeader.forEach((h, idx) => {
+ const clean = String(h ?? '').trim();
+ if(isBlockedColumn(clean)) return;
+ if(/completed/i.test(clean) && completedIdx === -1){
+ completedIdx = idx;
+ return;
+ }
  const m = clean.match(/^question_(\d+)$/i);
- if(m){ const idx = Number(m[1]) - 1; const q = questions[idx]; if(q) return `Q${m[1]}: ${q.prompt || ''}`; return clean; }
- if(/completed/i.test(clean)) return 'Completed At';
- return clean;
+ if(m){
+ const num = Number(m[1]);
+ const qObj = questions?.[num - 1];
+ const label = qObj ? `Q${num}: ${qObj.prompt || ''}` : `Q${num}`;
+ qCols.push({idx, qObj, label});
+ }
  });
- const outLines = [headerMap.map(csvCell).join(',')];
- for(let i = 1; i < parsed.length; i++){
- const cells = parsed[i];
- const newCells = cells.map((cell, ci) => {
- const h = rawHeader[ci] || '';
- if(/completed/i.test(h)) return formatDateFriendly(cell);
- return friendlyValue(parseMaybeJson(cell));
- });
- outLines.push(newCells.map(csvCell).join(','));
+ const outHeader = [
+ 'Respondent ID',
+ 'Completed At',
+ ...qCols.map(c => c.label)
+ ];
+ const outLines = [outHeader.map(csvCell).join(',')];
+ for(let i = 1; i < parsedRows.length; i++){
+ const cells = parsedRows[i];
+ const respId = 'R' + String(i).padStart(3, '0');
+ const completedAt = completedIdx >= 0 ? formatDateFriendly(cells[completedIdx]) : '';
+ const answers = qCols.map(c => friendlyValue(parseMaybeJson(cells[c.idx]), c.qObj?.type));
+ outLines.push([respId, completedAt, ...answers].map(csvCell).join(','));
  }
  return outLines.join('\n');
 }
@@ -435,30 +568,27 @@ async function exportResults(id){
  const btn = $('exportBtn'); if(btn){ btn.disabled = true; btn.textContent = 'Downloading…'; }
  const c = new AbortController(); const t = setTimeout(() => c.abort(), 30000);
  try{
- if(!session?.access_token) throw new Error('Your session has expired. Please sign in again.');
+ if(!session?.access_token) throw new Error('Your login session has expired. Please sign in again.');
  const r = await fetch(CREATOR_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':SUPABASE_ANON_KEY}, body: JSON.stringify({action:'export_results', survey_id: id}), signal: c.signal});
  const contentType = (r.headers.get('content-type') || '').toLowerCase();
  const text = await r.text();
  const trimmed = text.trim();
  if(contentType.includes('application/json') || contentType.includes('text/html') || trimmed.startsWith('<') || trimmed.startsWith('<!') || trimmed.startsWith('{"error') || trimmed.startsWith('{"message')){
- let msg = `Export failed (${r.status}).`;
- try{ const j = JSON.parse(trimmed); msg = j.error || j.message || msg; }catch{ if(trimmed.startsWith('<')) msg = 'Server returned an HTML error page instead of CSV. Please try again or contact support.'; }
- throw new Error(msg);
+ throw new Error('Export unavailable. Please try again or contact support.');
  }
  if(r.status === 401 || r.status === 403) throw new Error('Your session may have expired. Please sign in again.');
- if(!r.ok) throw new Error(`Export failed (${r.status}).`);
+ if(!r.ok) throw new Error('Export unavailable. Please try again or contact support.');
  if(!trimmed) throw new Error('Server returned an empty CSV file.');
- if(/^\s*(error|unauthorized|forbidden|not found)/i.test(trimmed)) throw new Error('Server returned a plain-text error instead of CSV: ' + trimmed.slice(0,200));
+ if(/^\s*(error|unauthorized|forbidden|not found)/i.test(trimmed)) throw new Error('Export unavailable. Please try again or contact support.');
  const parsedRows = parseCsv(text);
- const firstRow = parsedRows[0] || [];
- const firstLineJoined = firstRow.join(',');
- const looksLikeCsv = firstRow.length >= 2 && /question_|completed|respondent/i.test(firstLineJoined);
- if(!looksLikeCsv) throw new Error('Server did not return valid CSV data. Expected a header with question_ columns.');
  const questions = currentResults ? currentResults.questions: [];
- const friendly = transformServerCsv(text, questions);
+ const friendly = transformServerCsv(parsedRows, questions);
  const blob = new Blob(['\uFEFF' + friendly], {type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `survey-${id}-results-friendly.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
  }catch(e){
- showNotice('Export unavailable', e.name === 'AbortError' ? 'Export took too long. Check connection and try again.': e.message || 'Network error.');
+ console.error(e);
+ const rawMsg = e?.name === 'AbortError' ? 'Export took too long. Check connection and try again.' : String(e?.message || 'Export unavailable. Please try again or contact support.');
+ const safeMsg = /<|\{|http/i.test(rawMsg) ? 'Export unavailable. Please try again or contact support.' : rawMsg;
+ showNotice('Export unavailable', safeMsg);
  }finally{ clearTimeout(t); if(btn){ btn.disabled = false; btn.textContent = 'Download All Responses (CSV)'; } }
 }
 $('resetBtn').addEventListener('click', resetForm);
