@@ -192,7 +192,13 @@ if (surveySearch) {
 
  $('surveyList').innerHTML = visible.length ? visible.map(s => surveyCard(s, surveyView === 'hidden')).join(''): `<div class="empty"><strong>No surveys found</strong>${surveySearch || surveyStatusFilter !== 'all' ? 'Try a different search or filter.': 'Your surveys will appear here.'}</div>`;
  $('surveyViewHelp').textContent = surveyView === 'drafts' ? 'Saved drafts you can edit or hide. Hiding never deletes a draft.': surveyView === 'hidden' ? 'Hidden only in this browser, not on the server. Restore to show again.': 'Active, completed, and surveys awaiting payment or review. A pending-approval survey is not live yet.';
- $('recentList').innerHTML = surveys.length ? surveys.slice(0,4).map(s => surveyCard(s)).join(''): '<div class="empty"><strong>Your creator space is ready</strong>Start by creating your first survey.</div>';
+const recentSurveys = surveys.filter(s =>
+  s.status !== 'draft' || !hidden.has(String(s.id))
+);
+
+$('recentList').innerHTML = recentSurveys.length ?
+  recentSurveys.slice(0, 4).map(s => surveyCard(s)).join('') :
+  '<div class="empty"><strong>Your creator space is ready</strong>Start by creating your first survey.</div>';
  fillResultSelect();
 }
 document.querySelectorAll('[data-survey-view]').forEach(b => b.addEventListener('click', () => { surveyView = b.dataset.surveyView; document.querySelectorAll('[data-survey-view]').forEach(x => x.classList.toggle('active', x === b)); renderSurveys(); }));
