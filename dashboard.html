@@ -10,10 +10,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
 :root{--bg:#06110b;--surface:#0c1b12;--surface-light:#11251a;--green:#22c55e;--green-light:#4ade80;--green-soft:#86efac;--text:#f0fdf4;--muted:#a7c5b1;--border:rgba(255,255,255,0.08);--shadow:0 18px 50px rgba(0,0,0,0.28)}
-/* HIDDEN FOR NOW */
-a[href="creator.html"]{display:none !important;}
-nav a[href="marketplace.html"]{display:none !important;}
-.iyal-own-card{display:none !important;}
+
+
  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
@@ -126,7 +124,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <nav id="menu">
 <a href="dashboard.html"><i class="fa-solid fa-house nav-icon"></i>Dashboard</a>
 <a href="creator.html"><i class="fa-solid fa-pen-to-square nav-icon"></i>Create Survey</a>
-<a href="marketplace.html"disabled title="coming soon"><i class="fa-solid fa-clipboard-list nav-icon"></i>Iyal Surveys</a>
+<a href="marketplace.html"><i class="fa-solid fa-clipboard-list nav-icon"></i>Iyal Surveys</a>
 <a href="leaderboard.html"><i class="fa-solid fa-ranking-star nav-icon"></i>Weekly Leaderboard</a>
 <a href="referrals.html"><i class="fa-solid fa-users nav-icon"></i>Referrals</a>
 <a href="withdraw.html"><i class="fa-solid fa-wallet nav-icon"></i>Cash Out</a>
@@ -165,7 +163,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <button class="vendor-btn" data-vendor="bitlab" disabled title="BitLabs coming soon">BitLabs (Soon)</button>
 <button class="vendor-btn" data-vendor="wannads" disabled title="Wannads coming soon">Wannads (Soon)</button>
 </div>
-<a href="marketplace.html" class="iyal-own-card"disabled title="coming soon">
+<a href="marketplace.html" class="iyal-own-card" id="iyalOwnCard">
 <span class="iyal-own-left">
 <span class="iyal-own-icon">
 <i class="fa-solid fa-clipboard-list"></i>
@@ -262,15 +260,36 @@ document.getElementById("surveyContent").addEventListener("click",(e)=>{ const a
 document.getElementById("logoutBtn").addEventListener("click",async(e)=>{ e.preventDefault(); await supabase.auth.signOut(); window.location.href="login.html"; });
 const verified=await verifyDashboard();
 if(verified){ startDashboard(); }
-// IYAL BADGE - counts YOUR OWN surveys from marketplace.html
+// IYAL BADGE - counts only surveys available for THIS user
 async function loadIyalBadge() {
  const badge = document.getElementById("iyalSurveyBadge");
  if (!badge) return;
+ if (!session?.user?.id || !session?.access_token) return;
+ 
  try {
-  const { count, error } = await supabase.from("marketplace_surveys").select("id", { count: "exact", head: true }).eq("status", "active");
-  if (error) throw error;
-  if (count && count > 0) { badge.textContent = count > 9 ? "9+" : count; badge.style.display = "flex"; } else { badge.style.display = "none"; }
- } catch (e) { badge.style.display = "none"; }
+  // Same function marketplace page uses - it decides availability
+  const res = await fetch(SUPABASE_URL + "/functions/v1/marketplace", {
+   method: "POST",
+   headers: {
+    "apikey": SUPABASE_PUBLISHABLE_KEY,
+    "Authorization": "Bearer " + session.access_token,
+    "Content-Type": "application/json"
+   },
+   body: JSON.stringify({ action: "list_surveys" })
+  });
+  
+  const data = await res.json();
+  const surveys = Array.isArray(data.surveys) ? data.surveys : [];
+  
+  if (surveys.length > 0) {
+   badge.textContent = surveys.length > 9 ? "9+" : surveys.length;
+   badge.style.display = "flex";
+  } else {
+   badge.style.display = "none";
+  }
+ } catch (e) {
+  badge.style.display = "none";
+ }
 }
 </script>
 </body>
