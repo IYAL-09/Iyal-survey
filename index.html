@@ -3,20 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iyal Surveys — Your Opinions Deserve Rewards</title>
-<meta name="description" content="Share your opinions, complete surveys and earn rewards with Iyal Surveys. Join for free and withdraw eligible rewards through airtime or bank transfer.">
+
+<title>Iyal Surveys — Earn Rewards & Create Research Surveys</title>
+
+<meta name="description" content="Join Iyal Surveys to participate in research surveys, earn eligible rewards, or create and fund your own surveys through Creator Marketplace. Free registration for adults 18+.">
+
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://iyalsurveys.online">
+
+<link rel="canonical" href="https://iyalsurveys.online/">
+<link rel="icon" href="https://iyalsurveys.online/iyallogo.png" type="image/png">
+
 <meta property="og:title" content="Iyal Surveys — Your Opinions Deserve Rewards">
-<meta property="og:description" content="Your opinions matter. Share them, complete surveys and earn rewards. Join Iyal Surveys for free.">
+<meta property="og:description" content="Participate in research surveys, earn eligible rewards, or create your own research surveys with Iyal Surveys.">
 <meta property="og:image" content="https://iyalsurveys.online/iyallogo.png">
-<meta property="og:url" content="https://iyalsurveys.online">
+<meta property="og:image:alt" content="Iyal Surveys logo">
+<meta property="og:url" content="https://iyalsurveys.online/">
 <meta property="og:type" content="website">
-<link rel="icon" href="iyallogo.png">
+<meta property="og:site_name" content="Iyal Surveys">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iyal Surveys — Your Opinions Deserve Rewards">
+<meta name="twitter:description" content="Participate in research surveys, earn eligible rewards, or create your own surveys with Iyal Surveys.">
+<meta name="twitter:image" content="https://iyalsurveys.online/iyallogo.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://iyalsurveys.online/#organization",
+      "name": "Iyal Surveys",
+      "url": "https://iyalsurveys.online/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://iyalsurveys.online/iyallogo.png"
+      },
+      "email": "support@iyalsurveys.online",
+      "sameAs": [
+        "https://www.facebook.com/share/1CSUGihEWw/?mibextid=wwXIfr",
+        "https://whatsapp.com/channel/0029VbEC1yEDJ6H7I01tcJ0h"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://iyalsurveys.online/#website",
+      "url": "https://iyalsurveys.online/",
+      "name": "Iyal Surveys",
+      "publisher": {
+        "@id": "https://iyalsurveys.online/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://iyalsurveys.online/#webpage",
+      "url": "https://iyalsurveys.online/",
+      "name": "Iyal Surveys — Earn Rewards & Create Research Surveys",
+      "description": "Participate in research surveys, earn eligible rewards, or create and fund your own surveys through Creator Marketplace.",
+      "isPartOf": {
+        "@id": "https://iyalsurveys.online/#website"
+      },
+      "about": {
+        "@id": "https://iyalsurveys.online/#organization"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
 :root {
   --green: #16a34a;
@@ -30,34 +94,49 @@
   --white: #ffffff;
   --gold: #f5b942;
 }
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
+
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--white);
   color: var(--dark);
   overflow-x: hidden;
 }
+
 a {
   text-decoration: none;
   color: inherit;
 }
+
 button {
   font: inherit;
 }
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #16a34a;
+  outline-offset: 4px;
+}
+
 .container {
   width: 100%;
   max-width: 1160px;
   margin: auto;
   padding: 0 22px;
 }
+
 /* NAVIGATION */
+
 header {
   position: sticky;
   top: 0;
@@ -66,6 +145,7 @@ header {
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
+
 .nav {
   max-width: 1160px;
   margin: auto;
@@ -74,23 +154,27 @@ header {
   align-items: center;
   justify-content: space-between;
 }
+
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .brand img {
   width: 43px;
   height: 43px;
   border-radius: 50%;
   object-fit: cover;
 }
+
 .brand-name {
   font-family: 'Manrope', sans-serif;
   font-size: 18px;
   font-weight: 900;
   letter-spacing: -.6px;
 }
+
 .brand-sub {
   font-size: 9px;
   letter-spacing: 1.4px;
@@ -99,25 +183,30 @@ header {
   display: block;
   margin-top: 2px;
 }
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 23px;
 }
+
 .nav-links a {
   font-size: 13px;
   font-weight: 700;
   color: #536459;
   transition: .2s;
 }
+
 .nav-links a:hover {
   color: var(--green);
 }
+
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .login-btn {
   padding: 11px 17px;
   border-radius: 11px;
@@ -125,6 +214,7 @@ header {
   font-size: 13px;
   border: 1px solid var(--border);
 }
+
 .primary-btn {
   background: var(--green);
   color: white;
@@ -139,11 +229,13 @@ header {
   transition: .25s;
   box-shadow: 0 7px 18px rgba(22,163,74,.19);
 }
+
 .primary-btn:hover {
   background: var(--green-dark);
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(22,163,74,.25);
 }
+
 .menu-btn {
   display: none;
   border: none;
@@ -152,7 +244,9 @@ header {
   color: var(--dark);
   cursor: pointer;
 }
+
 /* HERO */
+
 .hero {
   background:
     radial-gradient(circle at 85% 25%, rgba(34,197,94,.12), transparent 30%),
@@ -160,12 +254,14 @@ header {
   padding: 82px 0 75px;
   overflow: hidden;
 }
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1.08fr .92fr;
   align-items: center;
   gap: 65px;
 }
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -179,6 +275,7 @@ header {
   font-weight: 800;
   letter-spacing: .3px;
 }
+
 .badge-icon {
   width: 23px;
   height: 23px;
@@ -188,6 +285,7 @@ header {
   border-radius: 50%;
   background: var(--green-light);
 }
+
 .hero h1 {
   font-family: 'Manrope', sans-serif;
   font-size: clamp(40px,5.2vw,65px);
@@ -197,28 +295,34 @@ header {
   margin: 23px 0 20px;
   color: #10251a;
 }
+
 .hero h1 span {
   color: var(--green);
 }
+
 .hero-description {
   font-size: 16px;
   color: #617267;
   line-height: 1.85;
   max-width: 510px;
 }
+
 .hero-description strong {
   color: var(--dark);
 }
+
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 29px;
 }
+
 .hero-buttons .primary-btn {
   padding: 16px 23px;
   font-size: 14px;
 }
+
 .secondary-btn {
   display: inline-flex;
   align-items: center;
@@ -232,23 +336,29 @@ header {
   font-weight: 800;
   transition: .2s;
 }
+
 .secondary-btn:hover {
   border-color: var(--green);
   color: var(--green);
 }
+
 .hero-note {
   font-size: 11px;
   color: #718276;
   margin-top: 16px;
 }
+
 .hero-note i {
   color: var(--green);
   margin-right: 5px;
 }
+
 /* HERO PRODUCT PREVIEW */
+
 .preview-wrap {
   position: relative;
 }
+
 .preview-glow {
   position: absolute;
   width: 350px;
@@ -260,6 +370,7 @@ header {
   left: 50px;
   opacity: .6;
 }
+
 .dashboard-preview {
   position: relative;
   z-index: 2;
@@ -270,6 +381,7 @@ header {
   box-shadow: 0 30px 75px rgba(18,75,38,.13);
   transform: rotate(-1deg);
 }
+
 .preview-top {
   display: flex;
   justify-content: space-between;
@@ -277,6 +389,7 @@ header {
   border-bottom: 1px solid #edf2ee;
   padding-bottom: 17px;
 }
+
 .preview-brand {
   display: flex;
   align-items: center;
@@ -284,11 +397,13 @@ header {
   font-weight: 900;
   font-size: 13px;
 }
+
 .preview-brand img {
   width: 29px;
   height: 29px;
   border-radius: 50%;
 }
+
 .preview-user {
   width: 34px;
   height: 34px;
@@ -300,18 +415,22 @@ header {
   justify-content: center;
   font-weight: 900;
 }
+
 .preview-greeting {
   margin-top: 22px;
 }
+
 .preview-greeting small {
   color: var(--muted);
   font-size: 11px;
 }
+
 .preview-greeting h3 {
   font-family: 'Manrope', sans-serif;
   font-size: 19px;
   margin-top: 4px;
 }
+
 .balance-box {
   margin-top: 17px;
   padding: 20px;
@@ -319,34 +438,41 @@ header {
   background: linear-gradient(135deg,#087443,#16a34a);
   color: white;
 }
+
 .balance-box small {
   color: #d8fbe2;
   font-size: 11px;
 }
+
 .balance-box h2 {
   font-size: 29px;
   font-family: 'Manrope', sans-serif;
   margin-top: 7px;
 }
+
 .balance-box p {
   color: #d8fbe2;
   font-size: 10px;
   margin-top: 7px;
 }
+
 .preview-section-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin: 23px 0 12px;
 }
+
 .preview-section-title b {
   font-size: 13px;
 }
+
 .preview-section-title span {
   font-size: 10px;
   color: var(--green);
   font-weight: 800;
 }
+
 .survey-item {
   display: flex;
   align-items: center;
@@ -356,6 +482,7 @@ header {
   border-radius: 13px;
   margin-bottom: 9px;
 }
+
 .survey-icon {
   width: 39px;
   height: 39px;
@@ -366,22 +493,27 @@ header {
   align-items: center;
   justify-content: center;
 }
+
 .survey-info {
   flex: 1;
 }
+
 .survey-info b {
   display: block;
   font-size: 11px;
 }
+
 .survey-info small {
   color: var(--muted);
   font-size: 10px;
 }
+
 .survey-reward {
   font-size: 11px;
   font-weight: 900;
   color: var(--green);
 }
+
 .preview-footer {
   display: flex;
   align-items: center;
@@ -391,14 +523,18 @@ header {
   font-size: 10px;
   margin-top: 17px;
 }
+
 .preview-footer i {
   color: var(--green);
 }
+
 /* TRUST STRIP */
+
 .trust-strip {
   border-bottom: 1px solid var(--border);
   background: white;
 }
+
 .trust-strip-inner {
   display: flex;
   justify-content: space-between;
@@ -406,6 +542,7 @@ header {
   padding: 23px 0;
   flex-wrap: wrap;
 }
+
 .trust-item {
   display: flex;
   align-items: center;
@@ -414,18 +551,23 @@ header {
   font-weight: 800;
   color: #405447;
 }
+
 .trust-item i {
   color: var(--green);
   font-size: 17px;
 }
+
 /* GENERAL SECTIONS */
+
 .section {
   padding: 85px 0;
 }
+
 .section-heading {
   max-width: 640px;
   margin-bottom: 38px;
 }
+
 .section-label {
   color: var(--green);
   font-size: 11px;
@@ -433,6 +575,7 @@ header {
   letter-spacing: 1.6px;
   text-transform: uppercase;
 }
+
 .section-heading h2 {
   font-family: 'Manrope', sans-serif;
   font-size: clamp(28px,4vw,39px);
@@ -440,18 +583,22 @@ header {
   letter-spacing: -1.3px;
   margin-top: 12px;
 }
+
 .section-heading p {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.8;
   margin-top: 13px;
 }
+
 /* BENEFITS */
+
 .benefit-grid {
   display: grid;
   grid-template-columns: repeat(3,1fr);
   gap: 18px;
 }
+
 .benefit-card {
   border: 1px solid var(--border);
   border-radius: 19px;
@@ -459,11 +606,13 @@ header {
   background: white;
   transition: .25s;
 }
+
 .benefit-card:hover {
   transform: translateY(-5px);
   border-color: #b7e9c4;
   box-shadow: 0 15px 35px rgba(22,163,74,.07);
 }
+
 .benefit-icon {
   width: 50px;
   height: 50px;
@@ -475,32 +624,123 @@ header {
   justify-content: center;
   font-size: 20px;
 }
+
 .benefit-card h3 {
   font-family: 'Manrope',sans-serif;
   font-size: 17px;
   margin-top: 20px;
 }
+
 .benefit-card p {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
   margin-top: 9px;
 }
-/* HOW IT WORKS */
-.how-section {
-  background: var(--background);
+
+/* MARKETPLACE */
+
+.marketplace-section {
+  background: #f8fbf9;
 }
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.marketplace-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  padding: 30px;
+  transition: .25s;
+}
+
+.marketplace-card:hover {
+  transform: translateY(-4px);
+  border-color: #b7e9c4;
+  box-shadow: 0 15px 35px rgba(22,163,74,.07);
+}
+
+.marketplace-icon {
+  width: 55px;
+  height: 55px;
+  background: var(--green-light);
+  color: var(--green);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.marketplace-card h3 {
+  font-family: 'Manrope',sans-serif;
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+.marketplace-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+  margin-top: 11px;
+}
+
+.marketplace-card .marketplace-tag {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 7px 11px;
+  background: #eafaf0;
+  color: #087443;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.marketplace-note {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #d9f2df;
+  background: #f0fbf3;
+  border-radius: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.marketplace-note i {
+  color: var(--green);
+  margin-top: 3px;
+}
+
+.marketplace-note p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #536459;
+}
+
+/* HOW IT WORKS */
+
+.how-section {
+  background: var(--white);
+}
+
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(4,1fr);
   gap: 15px;
 }
+
 .step-card {
   padding: 24px;
   background: white;
   border: 1px solid var(--border);
   border-radius: 17px;
 }
+
 .step-number {
   width: 38px;
   height: 38px;
@@ -513,21 +753,26 @@ header {
   font-weight: 900;
   font-size: 14px;
 }
+
 .step-card h3 {
   font-family: 'Manrope',sans-serif;
   font-size: 15px;
   margin-top: 17px;
 }
+
 .step-card p {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.8;
   margin-top: 8px;
 }
+
 /* LEADERBOARD */
+
 .leader-section {
   padding: 80px 0;
 }
+
 .leader-panel {
   background: #102b1c;
   border-radius: 25px;
@@ -540,6 +785,7 @@ header {
   overflow: hidden;
   position: relative;
 }
+
 .leader-panel:after {
   content: "";
   position: absolute;
@@ -551,17 +797,20 @@ header {
   right: -70px;
   top: -90px;
 }
+
 .leader-content,
 .leader-preview {
   position: relative;
   z-index: 2;
 }
+
 .leader-label {
   color: #86efac;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 1.5px;
 }
+
 .leader-content h2 {
   font-family: 'Manrope',sans-serif;
   font-size: 34px;
@@ -569,12 +818,14 @@ header {
   margin-top: 15px;
   letter-spacing: -1px;
 }
+
 .leader-content p {
   color: #c4d7c9;
   font-size: 13px;
   line-height: 1.9;
   margin-top: 15px;
 }
+
 .leader-content ul {
   list-style: none;
   margin-top: 23px;
@@ -582,6 +833,7 @@ header {
   flex-direction: column;
   gap: 13px;
 }
+
 .leader-content li {
   font-size: 12px;
   color: #e0f2e5;
@@ -589,24 +841,29 @@ header {
   gap: 10px;
   align-items: center;
 }
+
 .leader-content li i {
   color: #86efac;
 }
+
 .leader-preview {
   background: rgba(255,255,255,.08);
   border: 1px solid rgba(255,255,255,.15);
   border-radius: 18px;
   padding: 23px;
 }
+
 .leader-preview h3 {
   font-family: 'Manrope',sans-serif;
   font-size: 16px;
 }
+
 .leader-preview p {
   font-size: 11px;
   color: #b8d4c0;
   margin-top: 5px;
 }
+
 .leader-preview .leader-icon {
   width: 54px;
   height: 54px;
@@ -619,22 +876,27 @@ header {
   font-size: 24px;
   margin-top: 22px;
 }
+
 .leader-preview .leader-call {
   font-size: 18px;
   font-weight: 900;
   margin-top: 14px;
   color: white;
 }
+
 .leader-preview .leader-small {
   color: #c4d7c9;
   line-height: 1.7;
 }
+
 /* WITHDRAWAL */
+
 .withdraw-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
+
 .withdraw-card {
   border: 1px solid var(--border);
   border-radius: 19px;
@@ -643,6 +905,7 @@ header {
   gap: 17px;
   align-items: flex-start;
 }
+
 .withdraw-icon {
   width: 51px;
   height: 51px;
@@ -655,17 +918,21 @@ header {
   font-size: 20px;
   flex-shrink: 0;
 }
+
 .withdraw-card h3 {
   font-family: 'Manrope',sans-serif;
   font-size: 16px;
 }
+
 .withdraw-card p {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.8;
   margin-top: 8px;
 }
+
 /* TRUST */
+
 .security-box {
   margin-top: 24px;
   background: #f0fbf3;
@@ -675,26 +942,33 @@ header {
   display: flex;
   gap: 15px;
 }
+
 .security-box i {
   color: var(--green);
   font-size: 22px;
 }
+
 .security-box h3 {
   font-size: 14px;
 }
+
 .security-box p {
   font-size: 12px;
   line-height: 1.8;
   color: #63776a;
   margin-top: 6px;
 }
+
 /* FAQ */
+
 .faq-section {
   background: var(--background);
 }
+
 .faq-list {
   max-width: 790px;
 }
+
 .faq-item {
   background: white;
   border: 1px solid var(--border);
@@ -702,6 +976,7 @@ header {
   margin-bottom: 11px;
   overflow: hidden;
 }
+
 .faq-question {
   width: 100%;
   padding: 19px;
@@ -717,10 +992,13 @@ header {
   color: var(--dark);
   cursor: pointer;
 }
+
 .faq-question i {
   color: var(--green);
   transition: .2s;
+  flex-shrink: 0;
 }
+
 .faq-answer {
   display: none;
   padding: 0 19px 19px;
@@ -728,16 +1006,21 @@ header {
   font-size: 12px;
   line-height: 1.9;
 }
+
 .faq-item.active .faq-answer {
   display: block;
 }
+
 .faq-item.active .faq-question i {
   transform: rotate(45deg);
 }
+
 /* FINAL CTA */
+
 .final-cta {
   padding: 75px 0;
 }
+
 .final-box {
   background: linear-gradient(135deg,#eafaf0,#f7fff9);
   border: 1px solid #d9f2df;
@@ -745,12 +1028,14 @@ header {
   padding: 55px 25px;
   text-align: center;
 }
+
 .final-box .small-label {
   color: var(--green);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 1.5px;
 }
+
 .final-box h2 {
   font-family: 'Manrope',sans-serif;
   font-size: clamp(29px,4vw,43px);
@@ -758,6 +1043,7 @@ header {
   line-height: 1.2;
   margin-top: 14px;
 }
+
 .final-box p {
   color: var(--muted);
   font-size: 14px;
@@ -765,12 +1051,15 @@ header {
   max-width: 540px;
   margin: 14px auto 25px;
 }
+
 /* FOOTER */
+
 footer {
   background: #10251a;
   color: #c1d2c6;
   padding: 45px 0 25px;
 }
+
 .footer-top {
   display: flex;
   justify-content: space-between;
@@ -778,48 +1067,59 @@ footer {
   flex-wrap: wrap;
   padding-bottom: 30px;
 }
+
 .footer-brand {
   max-width: 330px;
 }
+
 .footer-brand h3 {
   color: white;
   font-family: 'Manrope',sans-serif;
   font-size: 20px;
 }
+
 .footer-brand p {
   color: #9db5a6;
   font-size: 12px;
   line-height: 1.8;
   margin-top: 12px;
 }
+
 .footer-links {
   display: flex;
   gap: 19px;
   flex-wrap: wrap;
   align-items: center;
 }
+
 .footer-links a {
   font-size: 12px;
   color: #d4e2d8;
 }
+
 .footer-links a:hover {
   color: #86efac;
 }
+
 /* SOCIAL MEDIA */
+
 .footer-social {
   margin-top: 0;
 }
+
 .footer-social h4 {
   color: white;
   font-family: 'Manrope', sans-serif;
   font-size: 14px;
   margin-bottom: 13px;
 }
+
 .social-icons {
   display: flex;
   align-items: center;
   gap: 12px;
 }
+
 .social-icons a {
   width: 43px;
   height: 43px;
@@ -831,25 +1131,31 @@ footer {
   font-size: 19px;
   transition: .25s;
 }
+
 .social-icons .facebook-link {
   background: #1877F2;
   box-shadow: 0 5px 15px rgba(24,119,242,.22);
 }
+
 .social-icons .whatsapp-link {
   background: #25D366;
   box-shadow: 0 5px 15px rgba(37,211,102,.22);
 }
+
 .social-icons a:hover {
   transform: translateY(-4px);
   filter: brightness(1.08);
 }
+
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.1);
   padding-top: 20px;
   font-size: 11px;
   color: #8da797;
 }
+
 /* SUPPORT BUTTON */
+
 .support-button {
   position: fixed;
   bottom: 22px;
@@ -867,65 +1173,93 @@ footer {
   z-index: 90;
   transition: .2s;
 }
+
 .support-button:hover {
   transform: translateY(-3px);
 }
+
 /* ANIMATIONS */
+
 @keyframes float {
-  0%,100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-9px) rotate(-1deg); }
+  0%,100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-1deg);
+  }
 }
+
 .dashboard-preview {
   animation: float 6s ease-in-out infinite;
 }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
 }
+
 /* RESPONSIVE */
+
 @media(max-width:900px) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 50px;
   }
+
   .hero-content {
     max-width: 650px;
   }
+
   .preview-wrap {
     max-width: 520px;
     width: 100%;
     margin: auto;
   }
+
   .benefit-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .marketplace-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .steps-grid {
     grid-template-columns: 1fr 1fr;
   }
+
   .leader-panel {
     grid-template-columns: 1fr;
   }
+
   .leader-preview {
     max-width: 420px;
   }
+
   .nav-links {
     gap: 14px;
   }
 }
+
 @media(max-width:650px) {
   .container {
     padding: 0 18px;
   }
+
   .nav {
     padding: 12px 18px;
   }
+
   .menu-btn {
     display: block;
   }
+
   .nav-links {
     display: none;
     position: absolute;
@@ -939,180 +1273,251 @@ footer {
     align-items: stretch;
     gap: 0;
   }
+
   .nav-links.show {
     display: flex;
   }
+
   .nav-links a {
     padding: 14px 5px;
     border-bottom: 1px solid #f0f3f0;
   }
+
   .nav-actions {
     display: none;
   }
+
   .hero {
     padding: 55px 0 55px;
   }
+
   .hero-grid {
     gap: 43px;
   }
+
   .hero h1 {
     font-size: 43px;
     letter-spacing: -2px;
   }
+
   .hero-description {
     font-size: 14px;
   }
+
   .hero-buttons {
     flex-direction: column;
   }
+
   .hero-buttons a {
     width: 100%;
   }
+
   .dashboard-preview {
     padding: 17px;
   }
+
   .trust-strip-inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 17px;
   }
+
   .trust-item {
     font-size: 10px;
   }
+
   .section {
     padding: 65px 0;
   }
+
   .benefit-grid {
     grid-template-columns: 1fr;
   }
+
+  .marketplace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .marketplace-card {
+    padding: 25px;
+  }
+
   .steps-grid {
     grid-template-columns: 1fr 1fr;
   }
+
   .step-card {
     padding: 18px;
   }
+
   .leader-panel {
     padding: 28px 22px;
   }
+
   .leader-content h2 {
     font-size: 28px;
   }
+
   .withdraw-grid {
     grid-template-columns: 1fr;
   }
+
   .final-box {
     padding: 40px 20px;
   }
+
   .footer-top {
     flex-direction: column;
   }
+
   .support-button {
     right: 16px;
     bottom: 17px;
   }
 }
+
 @media(max-width:380px) {
   .hero h1 {
     font-size: 37px;
   }
+
   .steps-grid {
     grid-template-columns: 1fr;
   }
+
   .trust-strip-inner {
     grid-template-columns: 1fr;
   }
 }
 </style>
 </head>
+
 <body>
+
 <!-- NAVIGATION -->
+
 <header>
 <nav class="nav">
-<a href="index.html" class="brand">
+
+<a href="index.html" class="brand" aria-label="Iyal Surveys homepage">
 <img src="iyallogo.png" alt="Iyal Surveys logo">
 <div>
 <div class="brand-name">Iyal Surveys</div>
 <span class="brand-sub">EARN • SURVEY • WITHDRAW</span>
 </div>
 </a>
+
 <div class="nav-links" id="navLinks">
 <a href="#how">How it works</a>
 <a href="#benefits">Why Iyal</a>
+<a href="#marketplace">Marketplace</a>
 <a href="#leaderboard">Leaderboard</a>
 <a href="#faq">FAQs</a>
 </div>
+
 <div class="nav-actions">
 <a href="login.html" class="login-btn">Log in</a>
 <a href="register.html" class="primary-btn">
 Join for free <i class="fa-solid fa-arrow-right"></i>
 </a>
 </div>
-<button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+
+<button
+class="menu-btn"
+id="menuBtn"
+aria-label="Open navigation"
+aria-controls="navLinks"
+aria-expanded="false"
+type="button"
+>
 <i class="fa-solid fa-bars"></i>
 </button>
+
 </nav>
 </header>
+
 <!-- HERO -->
+
 <section class="hero">
 <div class="container">
 <div class="hero-grid">
+
 <div class="hero-content">
+
 <div class="hero-badge">
 <span class="badge-icon">
 <i class="fa-solid fa-sparkles"></i>
 </span>
 YOUR OPINIONS HAVE VALUE
 </div>
+
 <h1>
 Your voice matters.<br>
 Your opinions can <span>earn rewards.</span>
 </h1>
+
 <p class="hero-description">
-Every day, companies want to understand what people think.
+Every day, researchers and businesses want to understand what people think.
 <strong>Your opinions can help them make better decisions.</strong>
-Share your thoughts through surveys, earn rewards for valid participation, and enjoy a more rewarding way to spend your spare time.
+Participate in research surveys, earn rewards for valid participation, or explore opportunities to create your own surveys through Iyal Surveys.
 </p>
+
 <div class="hero-buttons">
+
 <a href="register.html" class="primary-btn">
 Create your free account
 <i class="fa-solid fa-arrow-right"></i>
 </a>
+
 <a href="#how" class="secondary-btn">
 <i class="fa-regular fa-circle-play"></i>
 See how it works
 </a>
+
 </div>
+
 <p class="hero-note">
 <i class="fa-solid fa-shield-halved"></i>
-Free to join &nbsp; • &nbsp; 18+ only &nbsp; • &nbsp; No payment required to withdraw
+Free to join &nbsp; • &nbsp; 18+ only &nbsp; • &nbsp; No payment required to withdraw eligible rewards
 </p>
+
 </div>
+
 <!-- PRODUCT PREVIEW -->
+
 <div class="preview-wrap">
+
 <div class="preview-glow"></div>
-<div class="dashboard-preview">
+
+<div class="dashboard-preview" aria-label="Illustrative Iyal Surveys dashboard preview">
+
 <div class="preview-top">
 <div class="preview-brand">
 <img src="iyallogo.png" alt="">
 Iyal Surveys
 </div>
+
 <div class="preview-user">
 <i class="fa-solid fa-user"></i>
 </div>
 </div>
+
 <div class="preview-greeting">
 <small>A look inside your dashboard</small>
 <h3>Your rewards journey starts here 👋</h3>
 </div>
+
 <div class="balance-box">
 <small>YOUR REWARD BALANCE</small>
 <h2>₦0.00</h2>
 <p>Complete eligible surveys to earn rewards.</p>
 </div>
+
 <div class="preview-section-title">
 <b>Explore surveys</b>
 <span>VIEW DASHBOARD →</span>
 </div>
+
 <div class="survey-item">
 <div class="survey-icon">
 <i class="fa-solid fa-clipboard-list"></i>
@@ -1121,10 +1526,9 @@ Iyal Surveys
 <b>Share your opinion</b>
 <small>Available surveys depend on your profile</small>
 </div>
-<div class="survey-reward">
-Explore
+<div class="survey-reward">Explore</div>
 </div>
-</div>
+
 <div class="survey-item">
 <div class="survey-icon">
 <i class="fa-solid fa-chart-simple"></i>
@@ -1133,72 +1537,91 @@ Explore
 <b>Participate & earn</b>
 <small>Rewards for valid completed surveys</small>
 </div>
-<div class="survey-reward">
-Earn
+<div class="survey-reward">Earn</div>
 </div>
-</div>
+
 <div class="preview-footer">
 <i class="fa-solid fa-lock"></i>
 A simple experience designed around you.
 </div>
+
 </div>
 </div>
+
 </div>
 </div>
 </section>
+
 <!-- TRUST STRIP -->
+
 <section class="trust-strip">
 <div class="container">
+
 <div class="trust-strip-inner">
+
 <div class="trust-item">
 <i class="fa-solid fa-user-plus"></i>
 Free registration
 </div>
+
 <div class="trust-item">
 <i class="fa-solid fa-mobile-screen"></i>
 Works on smartphones
 </div>
+
 <div class="trust-item">
 <i class="fa-solid fa-wallet"></i>
 Airtime & bank withdrawals
 </div>
+
 <div class="trust-item">
 <i class="fa-solid fa-trophy"></i>
 Weekly leaderboard
 </div>
+
 </div>
 </div>
 </section>
+
 <!-- BENEFITS -->
+
 <section class="section" id="benefits">
 <div class="container">
+
 <div class="section-heading">
+
 <span class="section-label">WHY IYAL SURVEYS</span>
+
 <h2>A simple way to make your spare time more rewarding.</h2>
+
 <p>
-No complicated process. No special experience needed.
-Just share your opinions, participate honestly and earn rewards when your surveys are successfully completed.
+Whether you want to share your opinions, discover research opportunities or create surveys of your own, Iyal Surveys brings these experiences together in one platform.
 </p>
+
 </div>
+
 <div class="benefit-grid">
+
 <div class="benefit-card">
 <div class="benefit-icon">
 <i class="fa-solid fa-clipboard-check"></i>
 </div>
-<h3>Your opinions matter</h3>
+<h3>Share your opinions</h3>
 <p>
-Take surveys from third-party research providers and share your honest opinions. Your responses help businesses understand consumers better.
+Participate in surveys from research providers and other eligible research surveys. Your responses can help researchers and businesses understand their audiences.
 </p>
 </div>
+
 <div class="benefit-card">
 <div class="benefit-icon">
 <i class="fa-solid fa-gift"></i>
 </div>
-<h3>Earn real rewards</h3>
+<h3>Earn eligible rewards</h3>
 <p>
-Receive eligible rewards for successfully completed and confirmed surveys. Your available opportunities depend on your profile and survey supply.
+Receive rewards for successfully completed and confirmed surveys. Available opportunities and eligibility depend on your profile and survey requirements.
 </p>
 </div>
+
 <div class="benefit-card">
 <div class="benefit-icon">
 <i class="fa-solid fa-people-group"></i>
@@ -1208,20 +1631,97 @@ Receive eligible rewards for successfully completed and confirmed surveys. Your 
 Invite people to join Iyal Surveys using your referral link. Qualifying referrals can earn rewards under our referral programme.
 </p>
 </div>
+
 </div>
 </div>
 </section>
+
+<!-- CREATOR MARKETPLACE -->
+
+<section class="section marketplace-section" id="marketplace">
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-label">CREATOR MARKETPLACE</span>
+
+<h2>More than one way to participate.</h2>
+
+<p>
+Iyal Surveys brings survey participation and research creation together. You can answer eligible surveys or create and fund your own research surveys.
+</p>
+
+</div>
+
+<div class="marketplace-grid">
+
+<div class="marketplace-card">
+
+<div class="marketplace-icon">
+<i class="fa-solid fa-clipboard-list"></i>
+</div>
+
+<h3>Answer research surveys</h3>
+
+<p>
+Discover surveys created by other users through Creator Marketplace. Surveys may have specific audience requirements, screening questions and eligibility checks. Eligible respondents can earn the reward displayed for the survey when their participation is successfully completed and accepted.
+</p>
+
+<span class="marketplace-tag">
+PARTICIPATE & EARN
+</span>
+
+</div>
+
+<div class="marketplace-card">
+
+<div class="marketplace-icon">
+<i class="fa-solid fa-lightbulb"></i>
+</div>
+
+<h3>Create your own surveys</h3>
+
+<p>
+Have a research question? Create a survey, describe its purpose, provide the required research disclosures, select your target audience and fund your survey. Once payment is verified, your survey enters the approval process before publication.
+</p>
+
+<span class="marketplace-tag">
+CREATE & FUND RESEARCH
+</span>
+
+</div>
+
+</div>
+
+<div class="marketplace-note">
+<i class="fa-solid fa-circle-info"></i>
+<p>
+Marketplace surveys are subject to eligibility, screening and survey requirements. Paying for a survey does not guarantee approval or publication. Review the survey's consent and data-use information before participating.
+</p>
+</div>
+
+</div>
+</section>
+
 <!-- HOW IT WORKS -->
+
 <section class="section how-section" id="how">
 <div class="container">
+
 <div class="section-heading">
+
 <span class="section-label">GETTING STARTED</span>
+
 <h2>Four simple steps. That's all it takes.</h2>
+
 <p>
 Getting started shouldn't be difficult. Here's how you can begin your journey with Iyal Surveys.
 </p>
+
 </div>
+
 <div class="steps-grid">
+
 <div class="step-card">
 <div class="step-number">01</div>
 <h3>Create your account</h3>
@@ -1229,304 +1729,508 @@ Getting started shouldn't be difficult. Here's how you can begin your journey wi
 Register for free, provide the required information and complete your profile.
 </p>
 </div>
+
 <div class="step-card">
 <div class="step-number">02</div>
 <h3>Explore available surveys</h3>
 <p>
-Visit your dashboard to discover surveys available through our research partners.
+Visit your dashboard to discover surveys available through our research partners and Creator Marketplace.
 </p>
 </div>
+
 <div class="step-card">
 <div class="step-number">03</div>
 <h3>Share your opinions</h3>
 <p>
-Answer questions honestly. Successfully completed and confirmed surveys earn rewards.
+Answer questions honestly. Eligible rewards depend on successful participation and applicable survey requirements.
 </p>
 </div>
+
 <div class="step-card">
 <div class="step-number">04</div>
 <h3>Withdraw your rewards</h3>
 <p>
-Once you meet the withdrawal requirements, request airtime or bank withdrawal.
+Once you meet the applicable withdrawal requirements, request an available airtime or bank withdrawal.
 </p>
 </div>
+
 </div>
+
 <div style="text-align:center;margin-top:32px">
 <a href="register.html" class="primary-btn">
 I'm ready to get started
 <i class="fa-solid fa-arrow-right"></i>
 </a>
 </div>
+
 </div>
 </section>
+
 <!-- LEADERBOARD -->
+
 <section class="leader-section" id="leaderboard">
 <div class="container">
+
 <div class="leader-panel">
+
 <div class="leader-content">
+
 <span class="leader-label">MORE THAN JUST SURVEYS</span>
+
 <h2>Your consistency could earn you a place on the leaderboard.</h2>
+
 <p>
 Iyal Surveys gives participants another reason to stay active. Our weekly leaderboard recognises qualifying participation and gives eligible users an opportunity to compete for announced rewards.
 </p>
+
 <ul>
+
 <li>
 <i class="fa-solid fa-circle-check"></i>
 Participate genuinely and consistently.
 </li>
+
 <li>
 <i class="fa-solid fa-circle-check"></i>
 Invite friends through the referral programme.
 </li>
+
 <li>
 <i class="fa-solid fa-circle-check"></i>
 Compete for weekly leaderboard rewards.
 </li>
+
 <li>
 <i class="fa-solid fa-circle-check"></i>
 Start fresh when a new week begins.
 </li>
+
 </ul>
+
 <a href="register.html" class="primary-btn" style="margin-top:27px;background:#22c55e">
 Join Iyal Surveys <i class="fa-solid fa-arrow-right"></i>
 </a>
+
 </div>
+
 <div class="leader-preview">
+
 <h3>🏆 Weekly Leaderboard</h3>
+
 <p>Every week brings a fresh opportunity.</p>
+
 <div class="leader-icon">
 <i class="fa-solid fa-trophy"></i>
 </div>
+
 <div class="leader-call">
 Could your name be here?
 </div>
+
 <p class="leader-small">
 Join the community, participate genuinely and see how you perform on the weekly leaderboard.
 </p>
+
 </div>
+
 </div>
 </div>
 </section>
+
 <!-- WITHDRAWAL -->
+
 <section class="section">
 <div class="container">
+
 <div class="section-heading">
+
 <span class="section-label">YOUR REWARDS</span>
+
 <h2>When it's time to withdraw, you have options.</h2>
+
 <p>
 We want the reward process to be straightforward. Choose an available withdrawal method when you meet the applicable requirements.
 </p>
+
 </div>
+
 <div class="withdraw-grid">
+
 <div class="withdraw-card">
+
 <div class="withdraw-icon">
 <i class="fa-solid fa-mobile-screen-button"></i>
 </div>
+
 <div>
 <h3>Airtime withdrawal</h3>
 <p>
 Request eligible rewards as airtime directly to your supported mobile number.
 </p>
 </div>
+
 </div>
+
 <div class="withdraw-card">
+
 <div class="withdraw-icon">
 <i class="fa-solid fa-building-columns"></i>
 </div>
+
 <div>
 <h3>Bank withdrawal</h3>
 <p>
 Request eligible rewards to your bank account using the required account information.
 </p>
 </div>
+
 </div>
+
 </div>
+
 <div class="security-box">
+
 <i class="fa-solid fa-shield-halved"></i>
+
 <div>
+
 <h3>Your safety matters to us.</h3>
+
 <p>
-We use security measures to protect accounts and help prevent fraudulent activity. We will never ask for your bank PIN or card CVV. You do not need to pay money to unlock a withdrawal. Earnings depend on available surveys, provider approval and valid participation.
+We use security measures to protect accounts and help prevent fraudulent activity. We will never ask for your bank PIN or card CVV. You do not need to pay money to unlock a withdrawal. Earnings depend on available surveys, eligibility, provider confirmation and valid participation.
 </p>
+
 </div>
 </div>
+
 </div>
 </section>
+
 <!-- FAQ -->
+
 <section class="section faq-section" id="faq">
 <div class="container">
+
 <div class="section-heading">
+
 <span class="section-label">GOT QUESTIONS?</span>
+
 <h2>Everything you need to know before joining.</h2>
+
 <p>
 We believe people should understand how a platform works before creating an account.
 </p>
+
 </div>
+
 <div class="faq-list">
+
 <div class="faq-item">
-<button class="faq-question">
+
+<button class="faq-question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1" type="button">
 Is it free to join Iyal Surveys?
-<i class="fa-solid fa-plus"></i>
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
 </button>
-<div class="faq-answer">
+
+<div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
 Yes. Creating an account is free. You do not need to pay a registration fee to participate.
 </div>
+
 </div>
+
 <div class="faq-item">
-<button class="faq-question">
+
+<button class="faq-question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2" type="button">
 How do I earn rewards?
-<i class="fa-solid fa-plus"></i>
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
 </button>
-<div class="faq-answer">
-You can earn rewards by completing eligible surveys from our research partners. Rewards are subject to successful completion, provider confirmation and our platform requirements.
+
+<div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
+You can earn rewards by completing eligible surveys from our research partners or participating in eligible Creator Marketplace surveys. Rewards are subject to successful completion, applicable checks and platform requirements.
 </div>
+
 </div>
+
 <div class="faq-item">
-<button class="faq-question">
+
+<button class="faq-question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3" type="button">
+What is Creator Marketplace?
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
+</button>
+
+<div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
+Creator Marketplace allows users to create and fund research surveys. Other eligible users can participate in those surveys and earn the displayed reward when their participation is successfully completed and accepted.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<button class="faq-question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4" type="button">
+Can I create my own survey?
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
+</button>
+
+<div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
+Yes. Creator Marketplace allows eligible users to create research surveys, specify their research purpose and audience, and fund them. After payment verification, the survey enters the approval process. Payment does not guarantee approval or publication.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<button class="faq-question" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5" type="button">
 Will every survey accept my answers?
-<i class="fa-solid fa-plus"></i>
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
 </button>
-<div class="faq-answer">
-Not necessarily. Survey providers use different eligibility requirements. You may sometimes be disqualified because your profile does not match the audience they need. This is normal in market research.
+
+<div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5">
+Not necessarily. Research surveys may have specific audience requirements and screening questions. You may be disqualified if your profile or answers do not match the required audience. This is a normal part of market research.
 </div>
+
 </div>
+
 <div class="faq-item">
-<button class="faq-question">
-How can I withdraw my rewards?
-<i class="fa-solid fa-plus"></i>
+
+<button class="faq-question" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6" type="button">
+Does paying for a Marketplace survey guarantee publication?
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
 </button>
-<div class="faq-answer">
+
+<div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6">
+No. Successful payment verification moves the survey to pending approval. It does not guarantee approval or publication. Please review our Terms and Conditions and Disclaimer before purchasing a survey package.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<button class="faq-question" id="faq-question-7" aria-expanded="false" aria-controls="faq-answer-7" type="button">
+How can I withdraw my rewards?
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
+</button>
+
+<div class="faq-answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7">
 Eligible users can request available airtime or bank withdrawals after meeting the applicable minimum withdrawal requirements. Requests may be subject to verification and processing.
 </div>
+
 </div>
+
 <div class="faq-item">
-<button class="faq-question">
+
+<button class="faq-question" id="faq-question-8" aria-expanded="false" aria-controls="faq-answer-8" type="button">
 Can I invite my friends?
-<i class="fa-solid fa-plus"></i>
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
 </button>
-<div class="faq-answer">
+
+<div class="faq-answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8">
 Yes. You can invite friends using your referral link. Referral rewards are subject to the qualifying conditions explained in our referral programme.
 </div>
+
 </div>
+
 <div class="faq-item">
-<button class="faq-question">
+
+<button class="faq-question" id="faq-question-9" aria-expanded="false" aria-controls="faq-answer-9" type="button">
 Who can register?
-<i class="fa-solid fa-plus"></i>
+<i class="fa-solid fa-plus" aria-hidden="true"></i>
 </button>
-<div class="faq-answer">
+
+<div class="faq-answer" id="faq-answer-9" role="region" aria-labelledby="faq-question-9">
 Iyal Surveys is for individuals aged 18 and above. Each person is allowed one account, subject to our Terms and Conditions.
 </div>
+
 </div>
+
 </div>
 </div>
 </section>
+
 <!-- FINAL CTA -->
+
 <section class="final-cta">
 <div class="container">
+
 <div class="final-box">
+
 <span class="small-label">YOUR NEXT STEP STARTS HERE</span>
+
 <h2>
 Your opinions have a place here.<br>
 Why not give it a try?
 </h2>
+
 <p>
-Join Iyal Surveys for free, discover available surveys and start participating. Your first step is simply creating your account.
+Join Iyal Surveys for free, discover available surveys and explore research opportunities through Creator Marketplace. Your first step is simply creating your account.
 </p>
+
 <a href="register.html" class="primary-btn" style="padding:16px 25px;font-size:14px">
 Create My Free Account
 <i class="fa-solid fa-arrow-right"></i>
 </a>
+
 <p style="font-size:11px;margin-top:16px">
 18+ only &nbsp; • &nbsp; Free registration &nbsp; • &nbsp; Rewards subject to eligibility
 </p>
+
 </div>
 </div>
 </section>
+
 <!-- FOOTER -->
+
 <footer>
 <div class="container">
+
 <div class="footer-top">
+
 <div class="footer-brand">
+
 <h3>Iyal Surveys</h3>
+
 <p>
-A survey rewards platform that gives people an opportunity to share their opinions through market research and earn rewards for valid participation.
+A survey rewards and research platform that gives people an opportunity to participate in market research, earn eligible rewards and create their own research surveys.
 </p>
+
 </div>
+
 <div class="footer-links">
+
 <a href="about.html">About</a>
 <a href="terms.html">Terms</a>
 <a href="privacy.html">Privacy</a>
 <a href="disclaimer.html">Disclaimer</a>
 <a href="support.html">Support</a>
+
 </div>
-<!-- SOCIAL MEDIA LINKS -->
+
 <div class="footer-social">
+
 <h4>Connect With Us</h4>
+
 <div class="social-icons">
+
 <a
-  href="https://www.facebook.com/share/1CSUGihEWw/?mibextid=wwXIfr"
-  class="facebook-link"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Follow Iyal Surveys on Facebook"
-  title="Follow us on Facebook"
+href="https://www.facebook.com/share/1CSUGihEWw/?mibextid=wwXIfr"
+class="facebook-link"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Follow Iyal Surveys on Facebook"
+title="Follow us on Facebook"
 >
-  <i class="fa-brands fa-facebook-f"></i>
+<i class="fa-brands fa-facebook-f"></i>
 </a>
+
 <a
-  href="https://whatsapp.com/channel/0029VbEC1yEDJ6H7I01tcJ0h"
-  class="whatsapp-link"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Follow Iyal Surveys on WhatsApp"
-  title="Follow us on WhatsApp"
+href="https://whatsapp.com/channel/0029VbEC1yEDJ6H7I01tcJ0h"
+class="whatsapp-link"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Follow Iyal Surveys on WhatsApp"
+title="Follow us on WhatsApp"
 >
-  <i class="fa-brands fa-whatsapp"></i>
+<i class="fa-brands fa-whatsapp"></i>
 </a>
+
 </div>
 </div>
+
 </div>
+
 <div class="footer-bottom">
 © 2026 Iyal Surveys. Operated by Iyal Couch Global Ventures And Business Solutions. All rights reserved.
 </div>
+
 </div>
 </footer>
+
 <!-- SUPPORT -->
+
 <a href="support.html" class="support-button" aria-label="Contact support">
 <i class="fa-solid fa-headset"></i>
 </a>
+
 <script>
+
 /* MOBILE MENU */
+
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+  navLinks.classList.remove("show");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Open navigation");
+  menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+}
+
 menuBtn.addEventListener("click", function() {
+
   const isOpen = navLinks.classList.toggle("show");
-  menuBtn.setAttribute("aria-expanded", isOpen);
+
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+  menuBtn.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
+
   menuBtn.innerHTML = isOpen
     ? '<i class="fa-solid fa-xmark"></i>'
     : '<i class="fa-solid fa-bars"></i>';
+
 });
+
 /* CLOSE MOBILE MENU AFTER CLICK */
+
 navLinks.querySelectorAll("a").forEach(function(link) {
-  link.addEventListener("click", function() {
-    navLinks.classList.remove("show");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-  });
+
+  link.addEventListener("click", closeMenu);
+
 });
+
+/* CLOSE MENU WITH ESCAPE */
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+
+});
+
 /* FAQ ACCORDION */
+
 document.querySelectorAll(".faq-question").forEach(function(button) {
+
   button.addEventListener("click", function() {
+
     const currentItem = button.parentElement;
     const wasOpen = currentItem.classList.contains("active");
+
     document.querySelectorAll(".faq-item").forEach(function(item) {
+
       item.classList.remove("active");
+
+      const question = item.querySelector(".faq-question");
+
+      question.setAttribute("aria-expanded", "false");
+
     });
+
     if (!wasOpen) {
+
       currentItem.classList.add("active");
+
+      button.setAttribute("aria-expanded", "true");
+
     }
+
   });
+
 });
+
 </script>
+
 </body>
 </html>
