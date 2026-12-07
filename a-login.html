@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7faf8">
+<title>Admin Login | Iyal Surveys</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --green:#0A8A4A;
+  --green-dark:#08733E;
+  --green-light:#eaf7ef;
+  --bg:#f7faf8;
+  --white:#fff;
+  --text:#17251d;
+  --muted:#78847d;
+  --border:#e7ece8;
+  --danger:#c53d3d;
+  --shadow:0 20px 60px rgba(25,65,42,.08);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 18px;
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.page{
+  width:100%;
+  max-width:1050px;
+  min-height:620px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+/* BRAND PANEL */
+
+.brand-panel{
+  background:#0A8A4A;
+  color:white;
+  padding:48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+
+.brand-panel:before,
+.brand-panel:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.brand-panel:before{
+  width:480px;
+  height:480px;
+  right:-220px;
+  top:80px;
+}
+
+.brand-panel:after{
+  width:350px;
+  height:350px;
+  right:-155px;
+  top:145px;
+}
+
+.brand-top,
+.brand-content,
+.brand-bottom{
+  position:relative;
+  z-index:1;
+}
+
+.logo-wrap{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:48px;
+  height:48px;
+  background:white;
+  border-radius:13px;
+  padding:5px;
+  object-fit:contain;
+}
+
+.brand-name{
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+
+.brand-tag{
+  font-size:11px;
+  color:rgba(255,255,255,.72);
+  margin-top:3px;
+}
+
+.brand-content{
+  margin-top:65px;
+  margin-bottom:65px;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:30px;
+  padding:8px 12px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+}
+
+.eyebrow span{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#8ef0b5;
+}
+
+.brand-content h1{
+  font-size:37px;
+  line-height:1.22;
+  letter-spacing:-1.5px;
+  margin:24px 0 16px;
+  max-width:390px;
+  font-weight:800;
+}
+
+.brand-content p{
+  font-size:14px;
+  line-height:1.8;
+  color:rgba(255,255,255,.77);
+  max-width:350px;
+}
+
+.brand-bottom{
+  font-size:12px;
+  color:rgba(255,255,255,.67);
+}
+
+/* FORM PANEL */
+
+.form-panel{
+  padding:55px 54px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.form-inner{
+  width:100%;
+  max-width:390px;
+  margin:auto;
+}
+
+.mobile-logo{
+  display:none;
+}
+
+.form-heading{
+  margin-bottom:31px;
+}
+
+.form-heading h2{
+  font-size:27px;
+  letter-spacing:-1px;
+  font-weight:800;
+  margin-bottom:9px;
+}
+
+.form-heading p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.field{
+  margin-bottom:19px;
+}
+
+.field label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.input-wrap{
+  position:relative;
+}
+
+.input-wrap input{
+  width:100%;
+  height:49px;
+  border:1px solid var(--border);
+  background:#fbfcfb;
+  border-radius:10px;
+  padding:0 14px;
+  outline:none;
+  color:var(--text);
+  font-size:13px;
+  transition:.2s;
+}
+
+.input-wrap input:focus{
+  border-color:var(--green);
+  background:white;
+  box-shadow:0 0 0 3px rgba(10,138,74,.09);
+}
+
+.input-wrap input::placeholder{
+  color:#a6b0a9;
+}
+
+.password-input{
+  padding-right:48px!important;
+}
+
+.toggle-password{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:#78847d;
+  font-size:11px;
+  font-weight:700;
+}
+
+.form-options{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:-3px;
+  margin-bottom:23px;
+}
+
+.text-button{
+  border:0;
+  background:none;
+  color:var(--green);
+  font-size:12px;
+  font-weight:700;
+}
+
+.text-button:hover{
+  text-decoration:underline;
+}
+
+.primary-button{
+  width:100%;
+  height:49px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  background:var(--green);
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+}
+
+.primary-button:hover{
+  background:var(--green-dark);
+  transform:translateY(-1px);
+}
+
+.primary-button:disabled{
+  opacity:.65;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.spinner{
+  width:16px;
+  height:16px;
+  border:2px solid rgba(255,255,255,.35);
+  border-top-color:white;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:none;
+}
+
+.loading .spinner{
+  display:block;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* NOTIFICATIONS */
+
+.notice{
+  display:none;
+  border-radius:9px;
+  padding:12px 13px;
+  margin-bottom:19px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.notice.show{
+  display:block;
+}
+
+.notice.error{
+  color:#a32e2e;
+  background:#fff1f1;
+  border:1px solid #f7dada;
+}
+
+.notice.success{
+  color:#12663c;
+  background:#effaf3;
+  border:1px solid #d7efdf;
+}
+
+.notice.info{
+  color:#315d78;
+  background:#eff7fc;
+  border:1px solid #dcecf6;
+}
+
+.security-note{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:#849087;
+  font-size:11px;
+  margin-top:25px;
+}
+
+.security-icon{
+  width:18px;
+  height:18px;
+  border:1px solid #dce6df;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--green);
+  font-size:11px;
+}
+
+.back-button{
+  border:0;
+  background:none;
+  color:#68766d;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:23px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.back-button:hover{
+  color:var(--green);
+}
+
+.hidden{
+  display:none!important;
+}
+
+.footer-mobile{
+  display:none;
+  text-align:center;
+  font-size:11px;
+  color:#9aa49d;
+  margin-top:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+  body{
+    padding:0;
+    background:white;
+    align-items:flex-start;
+  }
+
+  .page{
+    min-height:100vh;
+    display:block;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+
+  .brand-panel{
+    display:none;
+  }
+
+  .form-panel{
+    min-height:100vh;
+    padding:34px 25px;
+  }
+
+  .form-inner{
+    max-width:430px;
+  }
+
+  .mobile-logo{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin-bottom:65px;
+  }
+
+  .mobile-logo img{
+    width:43px;
+    height:43px;
+    padding:4px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    object-fit:contain;
+  }
+
+  .mobile-logo strong{
+    font-size:17px;
+    font-weight:800;
+  }
+
+  .mobile-logo small{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:2px;
+  }
+
+  .form-heading h2{
+    font-size:26px;
+  }
+
+  .footer-mobile{
+    display:block;
+  }
+}
+
+@media(max-width:380px){
+  .form-panel{
+    padding:28px 19px;
+  }
+
+  .mobile-logo{
+    margin-bottom:48px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <section class="brand-panel">
+
+    <div class="brand-top">
+      <div class="logo-wrap">
+        <img src="iyallogo.png" class="logo" alt="Iyal Surveys logo">
+
+        <div>
+          <div class="brand-name">Iyal Surveys</div>
+          <div class="brand-tag">Administration Portal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-content">
+      <div class="eyebrow">
+        <span></span>
+        Secure administration
+      </div>
+
+      <h1>Everything under control.</h1>
+
+      <p>
+        Manage your platform, monitor operations and keep your
+        survey business running smoothly from one secure workspace.
+      </p>
+    </div>
+
+    <div class="brand-bottom">
+      © <span id="year"></span> Iyal Surveys. All rights reserved.
+    </div>
+
+  </section>
+
+  <main class="form-panel">
+
+    <div class="form-inner">
+
+      <div class="mobile-logo">
+        <img src="iyallogo.png" alt="Iyal Surveys logo">
+
+        <div>
+          <strong>Iyal Surveys</strong>
+          <small>Administration Portal</small>
+        </div>
+      </div>
+
+      <!-- LOGIN -->
+
+      <section id="loginView">
+
+        <div class="form-heading">
+          <h2>Welcome back</h2>
+          <p>Sign in with your authorized administrator account.</p>
+        </div>
+
+        <div id="loginNotice" class="notice" role="alert" aria-live="polite"></div>
+
+        <form id="loginForm">
+
+          <div class="field">
+            <label for="loginEmail">Email address</label>
+
+            <div class="input-wrap">
+              <input
+                id="loginEmail"
+                type="email"
+                placeholder="admin@example.com"
+                autocomplete="username"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+
+            <div class="input-wrap">
+              <input
+                id="loginPassword"
+                class="password-input"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="loginPassword"
+              >Show</button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <button type="button" class="text-button" id="forgotButton">
+              Forgot password?
+            </button>
+          </div>
+
+          <button class="primary-button" id="loginButton" type="submit">
+            <span class="button-label">Sign in to dashboard</span>
+            <span class="spinner"></span>
+          </button>
+
+        </form>
+
+        <div class="security-note">
+          <span class="security-icon">✓</span>
+          Protected administrator access
+        </div>
+
+      </section>
+
+      <!-- PASSWORD RECOVERY REQUEST -->
+
+      <section id="recoveryView" class="hidden">
+
+        <button class="back-button" id="backToLogin">
+          ← Back to login
+        </button>
+
+        <div class="form-heading">
+          <h2>Reset your password</h2>
+
+          <p>
+            Enter your administrator email address.
+            If the account is eligible, recovery instructions will be sent.
+          </p>
+        </div>
+
+        <div id="recoveryNotice" class="notice" role="alert" aria-live="polite"></div>
+
+        <form id="recoveryForm">
+
+          <div class="field">
+            <label for="recoveryEmail">Email address</label>
+
+            <div class="input-wrap">
+              <input
+                id="recoveryEmail"
+                type="email"
+                placeholder="admin@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <button class="primary-button" id="recoveryButton" type="submit">
+            <span class="button-label">Send recovery email</span>
+            <span class="spinner"></span>
+          </button>
+
+        </form>
+
+      </section>
+
+      <!-- SET NEW PASSWORD -->
+
+      <section id="newPasswordView" class="hidden">
+
+        <div class="form-heading">
+          <h2>Create a new password</h2>
+
+          <p>
+            Choose a new password for your administrator account.
+          </p>
+        </div>
+
+        <div id="passwordNotice" class="notice" role="alert" aria-live="polite"></div>
+
+        <form id="newPasswordForm">
+
+          <div class="field">
+            <label for="newPassword">New password</label>
+
+            <div class="input-wrap">
+              <input
+                id="newPassword"
+                class="password-input"
+                type="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+                minlength="8"
+                required
+                disabled
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="newPassword"
+              >Show</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm new password</label>
+
+            <div class="input-wrap">
+              <input
+                id="confirmPassword"
+                class="password-input"
+                type="password"
+                placeholder="Enter password again"
+                autocomplete="new-password"
+                minlength="8"
+                required
+                disabled
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="confirmPassword"
+              >Show</button>
+            </div>
+          </div>
+
+          <button class="primary-button" id="passwordButton" type="submit" disabled>
+            <span class="button-label">Update password</span>
+            <span class="spinner"></span>
+          </button>
+
+        </form>
+
+      </section>
+
+      <div class="footer-mobile">
+        © <span id="mobileYear"></span> Iyal Surveys
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const SUPABASE_URL =
+    "https://xkshzlfducmnglxfnxzk.supabase.co";
+
+  const PUBLISHABLE_KEY =
+    "sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg";
+
+  const ADMIN_AUTH_URL =
+    SUPABASE_URL + "/functions/v1/admin-auth";
+
+  const DASHBOARD_URL = "a-index.html";
+
+  const { createClient } = window.supabase;
+
+  /*
+    URL detection is handled manually below.
+    This prevents the recovery callback from racing
+    against the normal existing-session redirect.
+  */
+
+  const supabaseClient = createClient(
+    SUPABASE_URL,
+    PUBLISHABLE_KEY,
+    {
+      auth:{
+        persistSession:true,
+        autoRefreshToken:true,
+        detectSessionInUrl:false,
+        flowType:"pkce"
+      }
+    }
+  );
+
+  const $ = id => document.getElementById(id);
+
+  $("year").textContent = new Date().getFullYear();
+  $("mobileYear").textContent = new Date().getFullYear();
+
+  let recoveryFlow = false;
+  let recoverySessionReady = false;
+  let recoveryInitialized = false;
+
+  function showNotice(id,message,type="error"){
+    const box = $(id);
+
+    box.textContent = message;
+    box.className = "notice show " + type;
+  }
+
+  function clearNotice(id){
+    const box = $(id);
+
+    box.textContent = "";
+    box.className = "notice";
+  }
+
+  function setLoading(buttonId,loading,label){
+    const button = $(buttonId);
+
+    button.disabled = loading;
+    button.classList.toggle("loading",loading);
+
+    button.querySelector(".button-label").textContent =
+      loading ? label : button.dataset.originalLabel;
+  }
+
+  [
+    "loginButton",
+    "recoveryButton",
+    "passwordButton"
+  ].forEach(id => {
+    const button = $(id);
+
+    button.dataset.originalLabel =
+      button.querySelector(".button-label").textContent;
+  });
+
+  function showView(view){
+    [
+      "loginView",
+      "recoveryView",
+      "newPasswordView"
+    ].forEach(id => {
+      $(id).classList.toggle("hidden",id !== view);
+    });
+
+    clearNotice("loginNotice");
+    clearNotice("recoveryNotice");
+
+    if(view !== "newPasswordView"){
+      clearNotice("passwordNotice");
+    }
+  }
+
+  function friendlyError(message){
+    const text = String(message || "").toLowerCase();
+
+    if(text.includes("invalid login credentials")){
+      return "The email address or password is incorrect.";
+    }
+
+    if(text.includes("email not confirmed")){
+      return "Your email address has not been confirmed. Please contact the Super Admin.";
+    }
+
+    if(text.includes("too many requests")){
+      return "Too many attempts. Please wait a little and try again.";
+    }
+
+    if(text.includes("network") || text.includes("fetch")){
+      return "Connection problem. Check your internet connection and try again.";
+    }
+
+    if(text.includes("expired") || text.includes("invalid")){
+      return "Your recovery link is invalid or has expired. Please request another one.";
+    }
+
+    return "We couldn't complete your request. Please try again.";
+  }
+
+  async function callAdminAuth(payload,accessToken=null){
+    const headers = {
+      "Content-Type":"application/json",
+      "apikey":PUBLISHABLE_KEY
+    };
+
+    if(accessToken){
+      headers.Authorization = "Bearer " + accessToken;
+    }
+
+    const response = await fetch(ADMIN_AUTH_URL,{
+      method:"POST",
+      headers,
+      body:JSON.stringify(payload),
+      cache:"no-store"
+    });
+
+    let result;
+
+    try{
+      result = await response.json();
+    }catch{
+      throw new Error("The server returned an invalid response.");
+    }
+
+    if(
+      !response.ok ||
+      result.success === false ||
+      result.error
+    ){
+      throw new Error(result.error || "Request failed.");
+    }
+
+    return result;
+  }
+
+  async function verifyAdminSession(accessToken){
+    return await callAdminAuth(
+      {action:"session"},
+      accessToken
+    );
+  }
+
+  function setRecoveryFormEnabled(enabled){
+    recoverySessionReady = enabled;
+
+    $("newPassword").disabled = !enabled;
+    $("confirmPassword").disabled = !enabled;
+    $("passwordButton").disabled = !enabled;
+  }
+
+  function cleanRecoveryUrl(){
+    const cleanUrl =
+      window.location.pathname +
+      window.location.search.replace(/([?&])code=[^&]*/,"$1").replace(/[?&]$/,"") +
+      "";
+
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl
+    );
+  }
+
+  async function establishRecoverySession(){
+    if(recoveryInitialized) return;
+
+    recoveryInitialized = true;
+    recoveryFlow = true;
+
+    showView("newPasswordView");
+    setRecoveryFormEnabled(false);
+
+    showNotice(
+      "passwordNotice",
+      "Verifying your password recovery link...",
+      "info"
+    );
+
+    const params = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams(
+      window.location.hash.replace(/^#/,"")
+    );
+
+    try{
+      let session = null;
+
+      const code = params.get("code");
+
+      if(code){
+        const {data,error} =
+          await supabaseClient.auth.exchangeCodeForSession(code);
+
+        if(error) throw error;
+
+        session = data.session;
+      }else{
+        const accessToken = hash.get("access_token");
+        const refreshToken = hash.get("refresh_token");
+
+        if(accessToken && refreshToken){
+          const {data,error} =
+            await supabaseClient.auth.setSession({
+              access_token:accessToken,
+              refresh_token:refreshToken
+            });
+
+          if(error) throw error;
+
+          session = data.session;
+        }else{
+          const {data,error} =
+            await supabaseClient.auth.getSession();
+
+          if(error) throw error;
+
+          session = data.session;
+        }
+      }
+
+      if(!session){
+        throw new Error("Recovery session could not be established.");
+      }
+
+      setRecoveryFormEnabled(true);
+
+      clearNotice("passwordNotice");
+
+      showNotice(
+        "passwordNotice",
+        "Your recovery link is verified. You can now choose a new password.",
+        "success"
+      );
+
+      cleanRecoveryUrl();
+
+    }catch(error){
+      setRecoveryFormEnabled(false);
+
+      showNotice(
+        "passwordNotice",
+        friendlyError(error.message),
+        "error"
+      );
+    }
+  }
+
+  async function redirectIfAdmin(session){
+    if(!session) return false;
+
+    try{
+      const result = await verifyAdminSession(session.access_token);
+
+      if(result.success !== true){
+        throw new Error("Administrator access could not be verified.");
+      }
+
+      window.location.replace(DASHBOARD_URL);
+
+      return true;
+
+    }catch{
+      await supabaseClient.auth.signOut();
+
+      return false;
+    }
+  }
+
+  /* LOGIN */
+
+  $("loginForm").addEventListener("submit",async event => {
+    event.preventDefault();
+
+    clearNotice("loginNotice");
+
+    const email = $("loginEmail").value.trim().toLowerCase();
+    const password = $("loginPassword").value;
+
+    if(!email || !password){
+      showNotice(
+        "loginNotice",
+        "Enter your email address and password."
+      );
+      return;
+    }
+
+    setLoading("loginButton",true,"Verifying account...");
+
+    try{
+      const {data,error} =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if(error) throw error;
+
+      if(!data.session){
+        throw new Error("A login session could not be created.");
+      }
+
+      try{
+        const result =
+          await verifyAdminSession(data.session.access_token);
+
+        if(result.success !== true){
+          throw new Error("NOT_AUTHORIZED");
+        }
+
+        window.location.replace(DASHBOARD_URL);
+
+      }catch(error){
+        await supabaseClient.auth.signOut();
+
+        if(error.message === "NOT_AUTHORIZED"){
+          showNotice(
+            "loginNotice",
+            "This account is not authorized to access the admin portal."
+          );
+        }else{
+          showNotice(
+            "loginNotice",
+            "Your login was successful, but administrator access could not be verified. Please try again."
+          );
+        }
+      }
+
+    }catch(error){
+      showNotice(
+        "loginNotice",
+        friendlyError(error.message)
+      );
+    }finally{
+      setLoading("loginButton",false);
+    }
+  });
+
+  /* REQUEST PASSWORD RECOVERY */
+
+  $("forgotButton").addEventListener("click",() => {
+    $("recoveryEmail").value =
+      $("loginEmail").value.trim();
+
+    showView("recoveryView");
+  });
+
+  $("backToLogin").addEventListener("click",() => {
+    showView("loginView");
+  });
+
+  $("recoveryForm").addEventListener("submit",async event => {
+    event.preventDefault();
+
+    clearNotice("recoveryNotice");
+
+    const email =
+      $("recoveryEmail").value.trim().toLowerCase();
+
+    if(!email){
+      showNotice(
+        "recoveryNotice",
+        "Enter your email address."
+      );
+      return;
+    }
+
+    setLoading(
+      "recoveryButton",
+      true,
+      "Sending request..."
+    );
+
+    try{
+      await callAdminAuth({
+        action:"request_password_recovery",
+        email
+      });
+
+      showNotice(
+        "recoveryNotice",
+        "If this address belongs to an eligible administrator, password recovery instructions will be sent. Check your inbox.",
+        "success"
+      );
+
+    }catch(error){
+      showNotice(
+        "recoveryNotice",
+        "We couldn't process your request right now. Please try again later."
+      );
+    }finally{
+      setLoading("recoveryButton",false);
+    }
+  });
+
+  /* UPDATE PASSWORD */
+
+  $("newPasswordForm").addEventListener("submit",async event => {
+    event.preventDefault();
+
+    clearNotice("passwordNotice");
+
+    if(!recoverySessionReady){
+      showNotice(
+        "passwordNotice",
+        "Your recovery session has not been verified. Please use a valid recovery link."
+      );
+      return;
+    }
+
+    const password = $("newPassword").value;
+    const confirmation = $("confirmPassword").value;
+
+    if(password.length < 8){
+      showNotice(
+        "passwordNotice",
+        "Your password must contain at least 8 characters."
+      );
+      return;
+    }
+
+    if(
+      !/[A-Za-z]/.test(password) ||
+      !/[0-9]/.test(password)
+    ){
+      showNotice(
+        "passwordNotice",
+        "Password must contain at least one letter and one number."
+      );
+      return;
+    }
+
+    if(password !== confirmation){
+      showNotice(
+        "passwordNotice",
+        "The passwords do not match."
+      );
+      return;
+    }
+
+    setLoading(
+      "passwordButton",
+      true,
+      "Updating password..."
+    );
+
+    try{
+      const {data,error:sessionError} =
+        await supabaseClient.auth.getSession();
+
+      if(sessionError) throw sessionError;
+
+      if(!data.session){
+        throw new Error("Your recovery session has expired. Request another recovery email.");
+      }
+
+      const {error:updateError} =
+        await supabaseClient.auth.updateUser({
+          password
+        });
+
+      if(updateError) throw updateError;
+
+      await supabaseClient.auth.signOut();
+
+      recoverySessionReady = false;
+
+      $("newPasswordForm").reset();
+
+      setRecoveryFormEnabled(false);
+
+      showNotice(
+        "passwordNotice",
+        "Your password has been updated successfully. You can now sign in with your new password.",
+        "success"
+      );
+
+      setTimeout(() => {
+        recoveryFlow = false;
+        showView("loginView");
+      },4000);
+
+    }catch(error){
+      showNotice(
+        "passwordNotice",
+        friendlyError(error.message)
+      );
+    }finally{
+      setLoading("passwordButton",false);
+    }
+  });
+
+  /* SHOW / HIDE PASSWORD */
+
+  document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click",() => {
+      const input = $(button.dataset.target);
+
+      const visible = input.type === "text";
+
+      input.type = visible ? "password" : "text";
+
+      button.textContent =
+        visible ? "Show" : "Hide";
+    });
+  });
+
+  /* AUTH STATE CHANGES */
+
+  supabaseClient.auth.onAuthStateChange(
+    (event,session) => {
+
+      if(event === "PASSWORD_RECOVERY"){
+        recoveryFlow = true;
+
+        showView("newPasswordView");
+
+        if(session){
+          setRecoveryFormEnabled(true);
+
+          showNotice(
+            "passwordNotice",
+            "Your recovery session is verified. You can now choose a new password.",
+            "success"
+          );
+        }
+      }
+    }
+  );
+
+  /* INITIALIZE */
+
+  async function initializePage(){
+
+    const params =
+      new URLSearchParams(window.location.search);
+
+    const hash =
+      new URLSearchParams(
+        window.location.hash.replace(/^#/,"")
+      );
+
+    const recoveryError =
+      params.get("error_description") ||
+      hash.get("error_description");
+
+    const hasRecoveryCode =
+      params.get("code") !== null;
+
+    const hasRecoveryTokens =
+      hash.get("type") === "recovery" ||
+      (
+        hash.has("access_token") &&
+        hash.has("refresh_token")
+      );
+
+    if(recoveryError){
+      showView("loginView");
+
+      showNotice(
+        "loginNotice",
+        "The recovery link is invalid or has expired. Please request a new one."
+      );
+
+      return;
+    }
+
+    if(hasRecoveryCode || hasRecoveryTokens){
+      await establishRecoverySession();
+      return;
+    }
+
+    const {data,error} =
+      await supabaseClient.auth.getSession();
+
+    if(error){
+      showNotice(
+        "loginNotice",
+        "Unable to verify your existing session. Please sign in again."
+      );
+
+      return;
+    }
+
+    if(data.session && !recoveryFlow){
+      const verified =
+        await redirectIfAdmin(data.session);
+
+      if(verified) return;
+
+      showNotice(
+        "loginNotice",
+        "Your previous session is no longer authorized. Please sign in again."
+      );
+    }
+  }
+
+  initializePage().catch(() => {
+    showNotice(
+      "loginNotice",
+      "Unable to initialize the login page. Refresh and try again."
+    );
+  });
+
+})();
+</script>
+
+</body>
+</html>
