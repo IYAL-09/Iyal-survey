@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.468.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
+
 <style>
 :root{
 --green:#0a8a4a;
@@ -478,8 +479,10 @@ border-radius:15px;
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar" id="sidebar">
 <div class="brand">
 <div class="brand-mark">I</div>
@@ -488,7 +491,9 @@ border-radius:15px;
 <div class="brand-sub">ADMINISTRATION</div>
 </div>
 </div>
+
 <div class="nav-label">MAIN MENU</div>
+
 <nav class="nav-list">
 <a href="a-index.html" class="nav-link" data-permission="dashboard.view">
 <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
@@ -509,6 +514,7 @@ border-radius:15px;
 <i data-lucide="shield-check"></i><span>Security</span>
 </a>
 </nav>
+
 <div class="sidebar-bottom">
 <div class="sidebar-user">
 <div class="avatar" id="sidebarAvatar">A</div>
@@ -522,7 +528,9 @@ border-radius:15px;
 </div>
 </div>
 </aside>
+
 <div class="overlay" id="sidebarOverlay"></div>
+
 <main class="main">
 <header class="topbar">
 <div class="topbar-left">
@@ -534,6 +542,7 @@ border-radius:15px;
 <div class="page-subheading">Review and manage platform surveys</div>
 </div>
 </div>
+
 <div class="topbar-right">
 <div class="session-pill"><span class="session-dot"></span>Secure session</div>
 <button class="icon-btn" id="refreshBtn" title="Refresh surveys">
@@ -541,7 +550,9 @@ border-radius:15px;
 </button>
 </div>
 </header>
+
 <div class="content" id="pageContent">
+
 <section class="welcome">
 <div>
 <h1>Survey Management</h1>
@@ -549,6 +560,7 @@ border-radius:15px;
 </div>
 <div class="welcome-date" id="currentDate">Loading date...</div>
 </section>
+
 <section class="stats-grid">
 <div class="stat-card">
 <div class="stat-top">
@@ -558,6 +570,7 @@ border-radius:15px;
 <div class="stat-value" id="totalSurveys">—</div>
 <div class="stat-foot">Records matching the selected filter</div>
 </div>
+
 <div class="stat-card">
 <div class="stat-top">
 <div class="stat-label">Showing on Page</div>
@@ -566,6 +579,7 @@ border-radius:15px;
 <div class="stat-value" id="showingSurveys">—</div>
 <div class="stat-foot">Records loaded on this page</div>
 </div>
+
 <div class="stat-card">
 <div class="stat-top">
 <div class="stat-label">Active on Page</div>
@@ -574,6 +588,7 @@ border-radius:15px;
 <div class="stat-value" id="activeSurveys">—</div>
 <div class="stat-foot">Active surveys on this page</div>
 </div>
+
 <div class="stat-card">
 <div class="stat-top">
 <div class="stat-label">Completed on Page</div>
@@ -583,6 +598,7 @@ border-radius:15px;
 <div class="stat-foot">Completed surveys on this page</div>
 </div>
 </section>
+
 <section class="card">
 <div class="card-header">
 <div>
@@ -590,6 +606,7 @@ border-radius:15px;
 <div class="card-subtitle">Select a survey to inspect, review respondents or take an approval action.</div>
 </div>
 </div>
+
 <div class="toolbar">
 <div class="search-box">
 <i data-lucide="search"></i>
@@ -597,6 +614,7 @@ border-radius:15px;
 placeholder="Search loaded surveys by title or ID..."
 autocomplete="off">
 </div>
+
 <div class="filter-group" id="filterGroup">
 <button class="filter-btn active" data-status="">All</button>
 <button class="filter-btn" data-status="pending_approval">Pending approval</button>
@@ -608,18 +626,22 @@ autocomplete="off">
 <button class="filter-btn" data-status="pending_payment">Pending payment</button>
 </div>
 </div>
+
 <div id="tableContainer">
 <div class="loading"><span class="spinner"></span>Loading surveys...</div>
 </div>
+
 <div class="table-footer hidden" id="tableFooter">
 <div class="results-info" id="resultsInfo">Showing 0 surveys</div>
 <div class="pagination" id="pagination"></div>
 </div>
 </section>
+
 <div class="footer">
 © <span id="footerYear"></span> Iyal Surveys. Administrative access only.
 </div>
 </div>
+
 <div class="access-denied hidden" id="accessDenied">
 <i data-lucide="shield-x"></i>
 <h2>Access denied</h2>
@@ -628,7 +650,9 @@ autocomplete="off">
 </div>
 </main>
 </div>
+
 <div class="toast-wrap" id="toastWrap"></div>
+
 <!-- SURVEY DETAILS MODAL -->
 <div class="modal" id="surveyModal" role="dialog" aria-modal="true">
 <div class="modal-box wide">
@@ -643,6 +667,7 @@ autocomplete="off">
 </div>
 </div>
 </div>
+
 <!-- REJECTION MODAL -->
 <div class="modal" id="rejectModal" role="dialog" aria-modal="true">
 <div class="modal-box" style="max-width:480px">
@@ -652,14 +677,17 @@ autocomplete="off">
 <i data-lucide="x"></i>
 </button>
 </div>
+
 <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:0">
 Provide a clear reason for rejecting this survey. The reason will be recorded in the administrator audit history.
 </p>
+
 <div class="form-group">
 <label for="rejectionReason">Rejection reason</label>
 <textarea id="rejectionReason" maxlength="1000"
 placeholder="Explain why this survey cannot be approved..."></textarea>
 </div>
+
 <div class="modal-actions">
 <button class="btn btn-secondary" data-close="rejectModal">Cancel</button>
 <button class="btn btn-danger" id="confirmRejectBtn">
@@ -668,24 +696,34 @@ placeholder="Explain why this survey cannot be approved..."></textarea>
 </div>
 </div>
 </div>
+
 <script>
 "use strict";
+
 /* ======================================
    CONFIGURATION
 ====================================== */
+
 const SUPABASE_URL =
 "https://xkshzlfducmnglxfnxzk.supabase.co";
+
 const SUPABASE_KEY =
 "sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg";
+
 const ADMIN_AUTH_URL =
 SUPABASE_URL + "/functions/v1/admin-auth";
+
 const ADMIN_SURVEYS_URL =
 SUPABASE_URL + "/functions/v1/admin-surveys";
+
 const LOGIN_URL = "a-login.html";
+
 const PAGE_SIZE = 15;
 const RESPONDENT_PAGE_SIZE = 10;
 const HISTORY_PAGE_SIZE = 10;
+
 const {createClient} = supabase;
+
 const client = createClient(
 SUPABASE_URL,
 SUPABASE_KEY,
@@ -698,31 +736,43 @@ flowType:"pkce"
 }
 }
 );
+
 let currentSession = null;
 let adminData = null;
 let permissions = new Set();
+
 let currentPage = 1;
 let currentStatus = "";
 let totalSurveys = 0;
+
 let surveys = [];
 let filteredSurveys = [];
+
 let loading = false;
 let searchTimer = null;
+
 let selectedSurveyId = null;
 let selectedSurvey = null;
 let selectedSurveyDetails = null;
+
 let currentDetailTab = "overview";
+
 let respondentPage = 1;
 let respondentTotal = 0;
 let respondentLoading = false;
+
 let historyPage = 1;
 let historyTotal = 0;
 let historyLoading = false;
+
 let actionInProgress = false;
+
 /* ======================================
    HELPERS
 ====================================== */
+
 const $ = id => document.getElementById(id);
+
 function escapeHTML(value){
 return String(value ?? "").replace(/[&<>"']/g,char=>({
 "&":"&amp;",
@@ -732,10 +782,12 @@ return String(value ?? "").replace(/[&<>"']/g,char=>({
 "'":"&#39;"
 })[char]);
 }
+
 function numberFormat(value){
 const n = Number(value);
 return Number.isFinite(n) ? n.toLocaleString("en-US") : "0";
 }
+
 function toast(message,type="success"){
 const item = document.createElement("div");
 item.className = "toast " + type;
@@ -743,10 +795,14 @@ item.textContent = message;
 $("toastWrap").appendChild(item);
 setTimeout(()=>item.remove(),4000);
 }
+
 function formatDate(value){
 if(!value) return "Not available";
+
 const date = new Date(value);
+
 if(Number.isNaN(date.getTime())) return "Not available";
+
 return date.toLocaleString("en-NG",{
 day:"numeric",
 month:"short",
@@ -755,19 +811,25 @@ hour:"numeric",
 minute:"2-digit"
 });
 }
+
 function formatMoney(value){
 const amount = Number(value);
+
 if(!Number.isFinite(amount)) return "Not available";
+
 return "₦" + amount.toLocaleString("en-NG",{
 minimumFractionDigits:2,
 maximumFractionDigits:2
 });
 }
+
 function hasPermission(permission){
 return permissions.has(permission);
 }
+
 function statusClass(status){
 const value = String(status || "").toLowerCase();
+
 if(value === "active") return "active";
 if(value === "pending_approval") return "pending_approval";
 if(value === "pending_payment") return "pending_payment";
@@ -775,33 +837,43 @@ if(value === "completed") return "completed";
 if(value === "rejected") return "rejected";
 if(value === "draft") return "draft";
 if(value === "paused") return "paused";
+
 return "other";
 }
+
 function statusLabel(status){
 if(!status) return "Unknown";
+
 return String(status)
 .replace(/[_-]/g," ")
 .replace(/\b\w/g,char=>char.toUpperCase());
 }
+
 function getCreatorId(survey){
 return survey?.creator_id || "Not available";
 }
+
 function getSurveyTitle(survey){
 return survey?.title || "Untitled survey";
 }
+
 function updateDate(){
 const now = new Date();
+
 $("currentDate").textContent = now.toLocaleDateString("en-NG",{
 weekday:"short",
 day:"numeric",
 month:"short",
 year:"numeric"
 });
+
 $("footerYear").textContent = now.getFullYear();
 }
+
 function renderIcons(){
 if(window.lucide) lucide.createIcons();
 }
+
 function safeJSON(value){
 try{
 return JSON.stringify(value ?? {},null,2);
@@ -809,14 +881,17 @@ return JSON.stringify(value ?? {},null,2);
 return String(value ?? "");
 }
 }
+
 function showLoading(){
 $("tableContainer").innerHTML = `
 <div class="loading">
 <span class="spinner"></span>
 Loading surveys...
 </div>`;
+
 $("tableFooter").classList.add("hidden");
 }
+
 function showEmpty(title,message){
 $("tableContainer").innerHTML = `
 <div class="empty-state">
@@ -824,8 +899,10 @@ $("tableContainer").innerHTML = `
 <h3>${escapeHTML(title)}</h3>
 <p>${escapeHTML(message)}</p>
 </div>`;
+
 renderIcons();
 }
+
 function showError(message){
 $("tableContainer").innerHTML = `
 <div class="error-box">
@@ -834,23 +911,32 @@ $("tableContainer").innerHTML = `
 <i data-lucide="refresh-cw"></i>Try again
 </button>
 </div>`;
+
 $("retryBtn").addEventListener("click",loadSurveys);
 renderIcons();
 }
+
 /* ======================================
    API REQUESTS
 ====================================== */
+
 async function getCurrentAccessToken(){
 const {data,error} = await client.auth.getSession();
+
 if(error || !data.session?.access_token){
 throw new Error("SESSION_EXPIRED");
 }
+
 currentSession = data.session;
+
 return data.session.access_token;
 }
+
 async function callFunction(url,body){
 const token = await getCurrentAccessToken();
+
 let response;
+
 try{
 response = await fetch(url,{
 method:"POST",
@@ -865,83 +951,109 @@ cache:"no-store"
 }catch(error){
 throw new Error("NETWORK_ERROR");
 }
+
 let result;
+
 try{
 result = await response.json();
 }catch{
 throw new Error("INVALID_SERVER_RESPONSE");
 }
+
 if(response.status === 401){
 await forceLogout(
 "Your administrator session has expired. Please sign in again."
 );
+
 throw new Error("SESSION_EXPIRED");
 }
+
 if(response.status === 403){
 throw new Error(result.error || "ACCESS_DENIED");
 }
+
 if(!response.ok || result.success === false){
 throw new Error(result.error || "REQUEST_FAILED");
 }
+
 return result;
 }
+
 async function callSurveys(action,extra={}){
 return await callFunction(
 ADMIN_SURVEYS_URL,
 {action,...extra}
 );
 }
+
 async function callAuth(action,extra={}){
 return await callFunction(
 ADMIN_AUTH_URL,
 {action,...extra}
 );
 }
+
 /* ======================================
    AUTHENTICATION
 ====================================== */
+
 async function forceLogout(message){
 if(message) toast(message,"error");
+
 try{
 await client.auth.signOut();
 }catch(error){
 console.error("Sign out error:",error);
 }
+
 setTimeout(()=>{
 window.location.replace(LOGIN_URL);
 },message ? 900 : 0);
 }
+
 async function initializeAdmin(){
 try{
 const {data,error} = await client.auth.getSession();
+
 if(error || !data.session){
 window.location.replace(LOGIN_URL);
 return;
 }
+
 currentSession = data.session;
+
 const result = await callAuth("session");
+
 if(!result.success || !result.admin){
 throw new Error("ADMIN_SESSION_INVALID");
 }
+
 adminData = result.admin;
+
 permissions = new Set(
 Array.isArray(adminData.permissions)
 ? adminData.permissions
 : []
 );
+
 if(!hasPermission("surveys.view")){
 showAccessDenied(
 "Your administrator account does not have surveys.view permission."
 );
 return;
 }
+
 setupAdminIdentity();
 applyPermissions();
 updateDate();
+
 await loadSurveys();
+
 }catch(error){
 console.error("Admin initialization failed:",error);
+
 if(error.message === "SESSION_EXPIRED") return;
+
 if(
 error.message === "ACCESS_DENIED" ||
 error.message === "ADMIN_ACCESS_DENIED" ||
@@ -952,49 +1064,62 @@ showAccessDenied(
 );
 return;
 }
+
 toast(
 "Unable to verify administrator access. Please sign in again.",
 "error"
 );
+
 setTimeout(()=>{
 window.location.replace(LOGIN_URL);
 },1800);
 }
 }
+
 function setupAdminIdentity(){
 const email = adminData.email || "Administrator";
 const name = email.split("@")[0];
+
 $("sidebarName").textContent = name;
 $("sidebarAvatar").textContent = name.charAt(0).toUpperCase();
+
 const roleNames = (adminData.roles || [])
 .map(role=>role.role_name || role.role_key || "")
 .filter(Boolean);
+
 $("sidebarRole").textContent =
 adminData.isSuperAdmin
 ? "Super Administrator"
 : roleNames.join(" · ") || "Administrator";
 }
+
 function applyPermissions(){
 document.querySelectorAll("[data-permission]").forEach(element=>{
 const requiredPermission = element.dataset.permission;
+
 element.classList.toggle(
 "hidden",
 !hasPermission(requiredPermission)
 );
 });
 }
+
 function showAccessDenied(message){
 $("pageContent").classList.add("hidden");
 $("accessDenied").classList.remove("hidden");
 $("accessDenied").querySelector("p").textContent = message;
 }
+
 /* ======================================
    SURVEY LIST
 ====================================== */
+
 async function loadSurveys(){
 if(loading) return false;
+
 loading = true;
 showLoading();
+
 try{
 const result = await callSurveys(
 "surveys_list",
@@ -1005,25 +1130,37 @@ status:currentStatus,
 search:""
 }
 );
+
 const data = result.data || {};
+
 surveys = Array.isArray(data.data) ? data.data : [];
 totalSurveys = Number(data.total) || 0;
+
 applySearch();
 renderStatistics();
 renderPagination();
+
 return true;
+
 }catch(error){
 console.error("Survey loading error:",error);
+
 surveys = [];
 filteredSurveys = [];
+
 if(error.message === "SESSION_EXPIRED") return false;
-if(error.message === "ACCESS_DENIED" ||
-error.message === "INSUFFICIENT_PERMISSION"){
+
+if(
+error.message === "ACCESS_DENIED" ||
+error.message === "INSUFFICIENT_PERMISSION"
+){
 showAccessDenied(
 "Your administrator account does not have permission to view surveys."
 );
+
 return false;
 }
+
 if(error.message === "NETWORK_ERROR"){
 showError(
 "Unable to connect to the server. Check your internet connection and try again."
@@ -1033,44 +1170,57 @@ showError(
 "Surveys could not be loaded. Please try again."
 );
 }
+
 return false;
+
 }finally{
 loading = false;
 }
 }
+
 /* ======================================
    STATISTICS
 ====================================== */
+
 function renderStatistics(){
 $("totalSurveys").textContent = numberFormat(totalSurveys);
 $("showingSurveys").textContent = numberFormat(surveys.length);
+
 $("activeSurveys").textContent = numberFormat(
 surveys.filter(item=>item.status === "active").length
 );
+
 $("completedSurveys").textContent = numberFormat(
 surveys.filter(item=>item.status === "completed").length
 );
 }
+
 /* ======================================
    SEARCH
 ====================================== */
+
 function applySearch(){
 const query = $("searchInput").value.trim().toLowerCase();
+
 filteredSurveys = !query
 ? [...surveys]
 : surveys.filter(item=>{
 const title = String(getSurveyTitle(item)).toLowerCase();
 const creator = String(getCreatorId(item)).toLowerCase();
 const id = String(item.id || "").toLowerCase();
+
 return title.includes(query) ||
 creator.includes(query) ||
 id.includes(query);
 });
+
 renderTableRows();
 }
+
 /* ======================================
    TABLE
 ====================================== */
+
 function renderTableRows(){
 if(!filteredSurveys.length){
 showEmpty(
@@ -1081,9 +1231,12 @@ surveys.length
 ? "There are no surveys matching this status."
 : "No survey records are available yet."
 );
+
 $("resultsInfo").textContent = "No matching surveys.";
+
 return;
 }
+
 $("tableContainer").innerHTML = `
 <div class="table-wrap">
 <table>
@@ -1102,6 +1255,7 @@ $("tableContainer").innerHTML = `
 ${filteredSurveys.map((survey,index)=>{
 const successful = Number(survey.successful_responses) || 0;
 const target = Number(survey.target_responses) || 0;
+
 return `
 <tr>
 <td>
@@ -1110,28 +1264,34 @@ ${escapeHTML(getSurveyTitle(survey))}
 </div>
 <div class="survey-id">ID: ${escapeHTML(survey.id)}</div>
 </td>
+
 <td>
 <div class="creator-id" title="${escapeHTML(getCreatorId(survey))}">
 ${escapeHTML(getCreatorId(survey))}
 </div>
 </td>
+
 <td>
 <span class="status ${statusClass(survey.status)}">
 ${escapeHTML(statusLabel(survey.status))}
 </span>
 </td>
+
 <td>
 <div class="response-main">
 ${numberFormat(successful)} / ${numberFormat(target)}
 </div>
 <div class="response-sub">Successful responses</div>
 </td>
+
 <td>
 <div class="amount">${formatMoney(survey.reward_per_response)}</div>
 </td>
+
 <td>
 <div class="date-text">${escapeHTML(formatDate(survey.created_at))}</div>
 </td>
+
 <td>
 <button class="view-btn" data-view="${index}">Manage</button>
 </td>
@@ -1142,75 +1302,101 @@ ${numberFormat(successful)} / ${numberFormat(target)}
 </table>
 </div>
 `;
+
 $("tableContainer").querySelectorAll("[data-view]").forEach(button=>{
 button.addEventListener("click",()=>{
 const index = Number(button.dataset.view);
 openSurveyDetails(filteredSurveys[index]);
 });
 });
+
 $("resultsInfo").textContent =
 `Showing ${filteredSurveys.length} of ${surveys.length} loaded surveys · ${numberFormat(totalSurveys)} matching records`;
+
 renderIcons();
 }
+
 /* ======================================
    PAGINATION
 ====================================== */
+
 function renderPagination(){
 const totalPages = Math.max(1,Math.ceil(totalSurveys/PAGE_SIZE));
 const container = $("pagination");
+
 container.innerHTML = "";
+
 const previous = document.createElement("button");
+
 previous.className = "page-btn";
 previous.innerHTML = '<i data-lucide="chevron-left"></i>';
 previous.disabled = currentPage <= 1;
 previous.setAttribute("aria-label","Previous page");
+
 previous.addEventListener("click",()=>{
 if(currentPage > 1){
 currentPage--;
 loadSurveys();
 }
 });
+
 container.appendChild(previous);
+
 let start = Math.max(1,currentPage-2);
 let end = Math.min(totalPages,start+4);
+
 start = Math.max(1,end-4);
+
 for(let page=start;page<=end;page++){
 const button = document.createElement("button");
+
 button.className = "page-btn" + (page === currentPage ? " current" : "");
 button.textContent = page;
+
 if(page === currentPage){
 button.setAttribute("aria-current","page");
 }
+
 button.addEventListener("click",()=>{
 if(page !== currentPage){
 currentPage = page;
 loadSurveys();
 }
 });
+
 container.appendChild(button);
 }
+
 const next = document.createElement("button");
+
 next.className = "page-btn";
 next.innerHTML = '<i data-lucide="chevron-right"></i>';
 next.disabled = currentPage >= totalPages;
 next.setAttribute("aria-label","Next page");
+
 next.addEventListener("click",()=>{
 if(currentPage < totalPages){
 currentPage++;
 loadSurveys();
 }
 });
+
 container.appendChild(next);
+
 $("tableFooter").classList.remove("hidden");
+
 renderIcons();
 }
+
 /* ======================================
    SURVEY DETAIL HELPERS
 ====================================== */
+
 function detailItem(label,value){
 if(value === undefined || value === null || value === ""){
 return "";
 }
+
 return `
 <div class="detail-item">
 <div class="detail-label">${escapeHTML(label)}</div>
@@ -1218,6 +1404,7 @@ return `
 </div>
 `;
 }
+
 function infoBox(label,value){
 return `
 <div class="info-box">
@@ -1226,6 +1413,7 @@ return `
 </div>
 `;
 }
+
 function detailSection(title,content){
 return `
 <div class="detail-section">
@@ -1234,30 +1422,66 @@ ${content}
 </div>
 `;
 }
+
+/* ======================================
+   SURVEY OVERVIEW
+====================================== */
+
 function renderOverview(details){
 const survey = details.survey;
 const creator = details.creator || {};
 const transactions = details.transactions || [];
+
 const successful = Number(survey.successful_responses) || 0;
 const target = Number(survey.target_responses) || 0;
+
 const progress = target > 0
 ? Math.min(100,(successful/target)*100)
 : 0;
+
 const canManage = hasPermission("surveys.manage");
-const canApprove = canManage && survey.status === "pending_approval";
+
+const canApprove =
+canManage && survey.status === "pending_approval";
+
+const canPause =
+canManage && survey.status === "active";
+
+const canResume =
+canManage && survey.status === "paused";
+
 let actions = "";
-if(canApprove){
+
+if(canApprove || canPause || canResume){
 actions = `
 <div class="action-row">
+
+${canApprove ? `
 <button class="btn btn-primary" id="approveSurveyBtn">
 <i data-lucide="check-circle"></i>Approve survey
 </button>
+
 <button class="btn btn-danger" id="rejectSurveyBtn">
 <i data-lucide="x-circle"></i>Reject survey
 </button>
+` : ""}
+
+${canPause ? `
+<button class="btn btn-danger" id="pauseSurveyBtn">
+<i data-lucide="pause-circle"></i>Pause survey
+</button>
+` : ""}
+
+${canResume ? `
+<button class="btn btn-primary" id="resumeSurveyBtn">
+<i data-lucide="play-circle"></i>Resume survey
+</button>
+` : ""}
+
 </div>
 `;
 }
+
 const creatorContent = `
 <div class="info-list">
 ${infoBox("Name",creator.name)}
@@ -1272,6 +1496,7 @@ ${infoBox("Email verified",creator.email_verified_at ? "Yes" : "Not verified")}
 ${infoBox("Phone verified",creator.phone_verified ? "Yes" : "Not verified")}
 </div>
 `;
+
 const paymentContent = transactions.length
 ? `
 <div class="table-wrap">
@@ -1291,7 +1516,11 @@ ${transactions.map(transaction=>`
 <td>${escapeHTML(statusLabel(transaction.transaction_type))}</td>
 <td>${formatMoney(transaction.amount)}</td>
 <td>${escapeHTML(transaction.reference || "—")}</td>
-<td><span class="status ${statusClass(transaction.status)}">${escapeHTML(statusLabel(transaction.status))}</span></td>
+<td>
+<span class="status ${statusClass(transaction.status)}">
+${escapeHTML(statusLabel(transaction.status))}
+</span>
+</td>
 <td>${escapeHTML(formatDate(transaction.created_at))}</td>
 </tr>
 `).join("")}
@@ -1299,27 +1528,41 @@ ${transactions.map(transaction=>`
 </table>
 </div>
 `
-: `<div class="empty-state"><h3>No payment records</h3><p>No transactions were returned for this survey.</p></div>`;
+: `
+<div class="empty-state">
+<h3>No payment records</h3>
+<p>No transactions were returned for this survey.</p>
+</div>
+`;
+
 const questionsContent = `
 <div class="detail-description">
 ${escapeHTML(safeJSON(survey.questions))}
 </div>
 `;
+
 const screeningContent = `
 <div class="detail-description">
 ${escapeHTML(safeJSON(survey.screening_questions))}
 </div>
 `;
+
 $("surveyDetails").innerHTML = `
-<div class="detail-title">${escapeHTML(getSurveyTitle(survey))}</div>
+
+<div class="detail-title">
+${escapeHTML(getSurveyTitle(survey))}
+</div>
+
 <div class="detail-meta">
 <span class="status ${statusClass(survey.status)}">
 ${escapeHTML(statusLabel(survey.status))}
 </span>
+
 <span style="font-size:10px;color:var(--muted)">
 Created ${escapeHTML(formatDate(survey.created_at))}
 </span>
 </div>
+
 <div class="detail-grid">
 ${detailItem("Survey ID",survey.id)}
 ${detailItem("Creator ID",survey.creator_id)}
@@ -1342,23 +1585,35 @@ ${detailItem("Minimum age",survey.min_age)}
 ${detailItem("Maximum age",survey.max_age)}
 ${detailItem("Updated",formatDate(survey.updated_at))}
 </div>
+
 ${detailSection("Response progress",`
 <div class="progress-track">
 <div class="progress-fill" style="width:${progress}%"></div>
 </div>
+
 <div style="font-size:10px;color:var(--muted);margin-top:8px">
 ${numberFormat(successful)} of ${numberFormat(target)} responses · ${progress.toFixed(1)}%
 </div>
 `)}
+
 ${detailSection("Description",`
-<div class="detail-description">${escapeHTML(survey.description || "No description provided.")}</div>
+<div class="detail-description">
+${escapeHTML(survey.description || "No description provided.")}
+</div>
 `)}
+
 ${detailSection("Purpose",`
-<div class="detail-description">${escapeHTML(survey.purpose || "Not provided.")}</div>
+<div class="detail-description">
+${escapeHTML(survey.purpose || "Not provided.")}
+</div>
 `)}
+
 ${detailSection("Data usage",`
-<div class="detail-description">${escapeHTML(survey.data_usage || "Not provided.")}</div>
+<div class="detail-description">
+${escapeHTML(survey.data_usage || "Not provided.")}
+</div>
 `)}
+
 ${detailSection("Audience",`
 <div class="info-list">
 ${infoBox("Audience categories",Array.isArray(survey.audience_categories) ? survey.audience_categories.join(", ") : "Not specified")}
@@ -1366,109 +1621,163 @@ ${infoBox("Target regions",Array.isArray(survey.target_regions) ? survey.target_
 ${infoBox("Anonymity",survey.anonymity_status)}
 </div>
 `)}
+
 ${detailSection("Creator information",creatorContent)}
+
 ${detailSection("Payment transactions",paymentContent)}
+
 ${detailSection("Survey questions",questionsContent)}
+
 ${detailSection("Screening questions",screeningContent)}
+
 ${actions}
+
 <div class="detail-note">
-Approval activates a survey only when its current status is pending approval. Rejection records the supplied reason in the administrator audit history.
+Approval activates a survey only when its current status is pending approval.
+Rejection records the supplied reason in the administrator audit history.
+Pausing temporarily stops a survey from receiving new respondents.
+Resuming makes a paused survey active again, provided its response target has not been reached.
 </div>
+
 <div class="tabs">
 <button class="tab-btn ${currentDetailTab==="overview"?"active":""}" data-tab="overview">Overview</button>
 <button class="tab-btn ${currentDetailTab==="respondents"?"active":""}" data-tab="respondents">Respondents</button>
 <button class="tab-btn ${currentDetailTab==="history"?"active":""}" data-tab="history">Audit history</button>
 </div>
+
 <div class="tab-content" id="detailTabContent"></div>
 `;
+
 $("surveyDetails").querySelectorAll("[data-tab]").forEach(button=>{
 button.addEventListener("click",()=>{
 switchDetailTab(button.dataset.tab);
 });
 });
+
 if(canApprove){
 $("approveSurveyBtn")?.addEventListener("click",approveSelectedSurvey);
 $("rejectSurveyBtn")?.addEventListener("click",openRejectModal);
 }
+
+if(canPause){
+$("pauseSurveyBtn")?.addEventListener("click",pauseSelectedSurvey);
+}
+
+if(canResume){
+$("resumeSurveyBtn")?.addEventListener("click",resumeSelectedSurvey);
+}
+
 renderIcons();
+
 if(currentDetailTab !== "overview"){
 loadDetailTab(currentDetailTab);
 }
 }
+
 /* ======================================
    OPEN SURVEY
 ====================================== */
+
 async function openSurveyDetails(survey){
 if(!survey?.id) return;
+
 selectedSurveyId = survey.id;
 selectedSurvey = survey;
 selectedSurveyDetails = null;
+
 currentDetailTab = "overview";
 respondentPage = 1;
 historyPage = 1;
+
 $("surveyDetails").innerHTML = `
 <div class="loading">
 <span class="spinner"></span>
 Loading complete survey details...
-</div>`;
+</div>
+`;
+
 openModal("surveyModal");
+
 try{
 const result = await callSurveys(
 "survey_details",
 {survey_id:selectedSurveyId}
 );
+
 selectedSurveyDetails = result.data;
+
 if(!selectedSurveyDetails?.survey){
 throw new Error("INVALID_SURVEY_RESPONSE");
 }
+
 selectedSurvey = selectedSurveyDetails.survey;
+
 renderOverview(selectedSurveyDetails);
+
 }catch(error){
 console.error("Survey details error:",error);
+
 $("surveyDetails").innerHTML = `
 <div class="error-box">
 <p>Unable to load complete survey details. Please try again.</p>
 <button class="btn btn-primary" id="retryDetailsBtn">Try again</button>
-</div>`;
+</div>
+`;
+
 $("retryDetailsBtn").addEventListener("click",()=>{
 openSurveyDetails(selectedSurvey);
 });
 }
 }
+
 /* ======================================
    DETAIL TABS
 ====================================== */
+
 function switchDetailTab(tab){
 if(!["overview","respondents","history"].includes(tab)) return;
+
 currentDetailTab = tab;
+
 document.querySelectorAll("#surveyDetails [data-tab]").forEach(button=>{
 button.classList.toggle("active",button.dataset.tab === tab);
 });
+
 if(tab === "overview"){
 $("detailTabContent").innerHTML = "";
 return;
 }
+
 loadDetailTab(tab);
 }
+
 async function loadDetailTab(tab){
 if(!selectedSurveyId) return;
+
 if(tab === "respondents"){
 await loadRespondents();
 }else if(tab === "history"){
 await loadSurveyHistory();
 }
 }
+
 /* ======================================
    RESPONDENTS
 ====================================== */
+
 async function loadRespondents(){
 if(respondentLoading) return;
+
 respondentLoading = true;
+
 const container = $("detailTabContent");
+
 container.innerHTML = `
 <div class="loading">
 <span class="spinner"></span>Loading respondents...
-</div>`;
+</div>
+`;
+
 try{
 const result = await callSurveys(
 "survey_respondents",
@@ -1478,34 +1787,47 @@ page:respondentPage,
 limit:RESPONDENT_PAGE_SIZE
 }
 );
+
 const data = result.data || {};
+
 const respondents = Array.isArray(data.data) ? data.data : [];
+
 respondentTotal = Number(data.total) || 0;
+
 if(!respondents.length){
 container.innerHTML = `
 <div class="empty-state">
 <div class="empty-icon"><i data-lucide="users"></i></div>
 <h3>No respondents found</h3>
 <p>No respondent attempts have been recorded for this survey.</p>
-</div>`;
+</div>
+`;
+
 renderIcons();
 return;
 }
+
 container.innerHTML = `
+
 <div style="font-size:10px;color:var(--muted);margin-bottom:13px">
 ${numberFormat(respondentTotal)} respondent attempts
 </div>
+
 ${respondents.map(attempt=>{
 const user = attempt.respondent || {};
+
 const displayName = user.name ||
 user.username ||
 user.email ||
 "Unknown respondent";
+
 return `
 <div class="respondent-card">
+
 <div class="respondent-head">
 <div>
 <div class="respondent-name">${escapeHTML(displayName)}</div>
+
 <div class="respondent-meta">
 ${escapeHTML(user.email || "No email")}
 <br>
@@ -1514,12 +1836,14 @@ ${escapeHTML(user.username ? "@"+user.username : "No username")}
 ${escapeHTML(user.country || "Country unavailable")}
 </div>
 </div>
+
 <div>
 <span class="status ${statusClass(attempt.status)}">
 ${escapeHTML(statusLabel(attempt.status))}
 </span>
 </div>
 </div>
+
 <div class="info-list" style="margin-top:13px">
 ${infoBox("Attempt ID",attempt.id)}
 ${infoBox("Respondent ID",attempt.user_id)}
@@ -1534,70 +1858,92 @@ ${infoBox("Last activity",formatDate(attempt.last_activity_at))}
 ${infoBox("Email verified",user.email_verified_at ? "Yes" : "Not verified")}
 ${infoBox("Phone verified",user.phone_verified ? "Yes" : "Not verified")}
 </div>
+
 ${attempt.failure_reason ? `
 <div class="respondent-meta" style="margin-top:10px">
 <strong>Failure reason:</strong> ${escapeHTML(attempt.failure_reason)}
 </div>
 ` : ""}
+
 <div class="respondent-answer">
 <div class="respondent-answer-title">Screening answers</div>
 <pre>${escapeHTML(safeJSON(attempt.screening_answers))}</pre>
 </div>
+
 <div class="respondent-answer">
 <div class="respondent-answer-title">Submitted answers</div>
 <pre>${escapeHTML(safeJSON(attempt.answers))}</pre>
 </div>
+
 </div>
 `;
 }).join("")}
+
 <div class="small-pagination">
 <span>Page ${respondentPage} · ${numberFormat(respondentTotal)} attempts</span>
+
 <div style="display:flex;gap:6px">
 <button class="page-btn" id="respondentPrev" ${respondentPage<=1?"disabled":""}>
 <i data-lucide="chevron-left"></i>
 </button>
+
 <button class="page-btn" id="respondentNext" ${respondentPage*RESPONDENT_PAGE_SIZE>=respondentTotal?"disabled":""}>
 <i data-lucide="chevron-right"></i>
 </button>
 </div>
 </div>
 `;
+
 $("respondentPrev")?.addEventListener("click",()=>{
 if(respondentPage > 1){
 respondentPage--;
 loadRespondents();
 }
 });
+
 $("respondentNext")?.addEventListener("click",()=>{
 if(respondentPage*RESPONDENT_PAGE_SIZE < respondentTotal){
 respondentPage++;
 loadRespondents();
 }
 });
+
 renderIcons();
+
 }catch(error){
 console.error("Respondents error:",error);
+
 container.innerHTML = `
 <div class="error-box">
 <p>Unable to load respondent records. Please try again.</p>
 <button class="btn btn-primary" id="retryRespondentsBtn">Retry</button>
-</div>`;
+</div>
+`;
+
 $("retryRespondentsBtn").addEventListener("click",loadRespondents);
+
 }finally{
 respondentLoading = false;
 }
 }
+
 /* ======================================
    SURVEY HISTORY
 ====================================== */
+
 async function loadSurveyHistory(){
 if(historyLoading) return;
+
 historyLoading = true;
+
 const container = $("detailTabContent");
+
 container.innerHTML = `
 <div class="loading">
 <span class="spinner"></span>Loading audit history...
-</div>`;
+</div>
+`;
+
 try{
 const result = await callSurveys(
 "survey_history",
@@ -1607,31 +1953,43 @@ page:historyPage,
 limit:HISTORY_PAGE_SIZE
 }
 );
+
 const data = result.data || {};
+
 const history = Array.isArray(data.data) ? data.data : [];
+
 historyTotal = Number(data.total) || 0;
+
 if(!history.length){
 container.innerHTML = `
 <div class="empty-state">
 <div class="empty-icon"><i data-lucide="history"></i></div>
 <h3>No audit history</h3>
 <p>No administrator audit records were found for this survey.</p>
-</div>`;
+</div>
+`;
+
 renderIcons();
 return;
 }
+
 container.innerHTML = `
+
 <div style="font-size:10px;color:var(--muted);margin-bottom:13px">
 ${numberFormat(historyTotal)} audit records
 </div>
+
 ${history.map(item=>{
 const actor = item.actor || {};
 const details = item.details || {};
+
 return `
 <div class="history-item">
+
 <div class="history-action">
 ${escapeHTML(statusLabel(item.action))}
 </div>
+
 <div class="history-meta">
 Administrator: ${escapeHTML(actor.name || actor.username || actor.email || item.actor_id || "Unknown")}
 <br>
@@ -1639,85 +1997,113 @@ Date: ${escapeHTML(formatDate(item.created_at))}
 <br>
 Target: ${escapeHTML(item.target_type || "Not available")}
 </div>
+
 ${Object.keys(details).length ? `
 <div class="respondent-answer">
 <div class="respondent-answer-title">Action details</div>
 <pre>${escapeHTML(safeJSON(details))}</pre>
 </div>
 ` : ""}
+
 </div>
 `;
 }).join("")}
+
 <div class="small-pagination">
 <span>Page ${historyPage} · ${numberFormat(historyTotal)} records</span>
+
 <div style="display:flex;gap:6px">
 <button class="page-btn" id="historyPrev" ${historyPage<=1?"disabled":""}>
 <i data-lucide="chevron-left"></i>
 </button>
+
 <button class="page-btn" id="historyNext" ${historyPage*HISTORY_PAGE_SIZE>=historyTotal?"disabled":""}>
 <i data-lucide="chevron-right"></i>
 </button>
 </div>
 </div>
 `;
+
 $("historyPrev")?.addEventListener("click",()=>{
 if(historyPage > 1){
 historyPage--;
 loadSurveyHistory();
 }
 });
+
 $("historyNext")?.addEventListener("click",()=>{
 if(historyPage*HISTORY_PAGE_SIZE < historyTotal){
 historyPage++;
 loadSurveyHistory();
 }
 });
+
 renderIcons();
+
 }catch(error){
 console.error("Survey history error:",error);
+
 container.innerHTML = `
 <div class="error-box">
 <p>Unable to load survey audit history.</p>
 <button class="btn btn-primary" id="retryHistoryBtn">Retry</button>
-</div>`;
+</div>
+`;
+
 $("retryHistoryBtn").addEventListener("click",loadSurveyHistory);
+
 }finally{
 historyLoading = false;
 }
 }
+
 /* ======================================
    APPROVE SURVEY
 ====================================== */
+
 async function approveSelectedSurvey(){
 if(actionInProgress || !selectedSurveyId) return;
+
 if(!hasPermission("surveys.manage")){
 toast("You do not have permission to approve surveys.","error");
 return;
 }
+
 if(selectedSurvey?.status !== "pending_approval"){
 toast("Only surveys pending approval can be approved.","error");
 return;
 }
+
 const confirmed = confirm(
 "Approve this survey? It will become active and may start receiving respondents."
 );
+
 if(!confirmed) return;
+
 const button = $("approveSurveyBtn");
+
 actionInProgress = true;
+
 if(button){
 button.disabled = true;
 button.textContent = "Approving...";
 }
+
 try{
 await callSurveys(
 "survey_approve",
 {survey_id:selectedSurveyId}
 );
+
 toast("Survey approved successfully.","success");
+
 closeModal("surveyModal");
+
 await loadSurveys();
+
 }catch(error){
 console.error("Survey approval error:",error);
+
 if(error.message === "SURVEY_NOT_PENDING_APPROVAL"){
 toast("This survey is no longer pending approval. Refresh the list.","error");
 }else if(error.message === "INSUFFICIENT_PERMISSION"){
@@ -1725,45 +2111,204 @@ toast("You do not have permission to approve surveys.","error");
 }else{
 toast("Survey approval failed. Please try again.","error");
 }
+
 }finally{
 actionInProgress = false;
 }
 }
+
+/* ======================================
+   PAUSE SURVEY
+====================================== */
+
+async function pauseSelectedSurvey(){
+if(actionInProgress || !selectedSurveyId) return;
+
+if(!hasPermission("surveys.manage")){
+toast("You do not have permission to pause surveys.","error");
+return;
+}
+
+if(selectedSurvey?.status !== "active"){
+toast("Only active surveys can be paused.","error");
+return;
+}
+
+const confirmed = confirm(
+"Pause this survey? New respondents will no longer be able to complete it while it is paused."
+);
+
+if(!confirmed) return;
+
+const button = $("pauseSurveyBtn");
+
+actionInProgress = true;
+
+if(button){
+button.disabled = true;
+button.textContent = "Pausing...";
+}
+
+try{
+await callSurveys(
+"survey_pause",
+{survey_id:selectedSurveyId}
+);
+
+toast("Survey paused successfully.","success");
+
+closeModal("surveyModal");
+
+await loadSurveys();
+
+}catch(error){
+console.error("Survey pause error:",error);
+
+if(error.message === "SURVEY_NOT_ACTIVE"){
+toast("This survey is no longer active. Refresh the list.","error");
+}else if(error.message === "SURVEY_NOT_FOUND"){
+toast("This survey could not be found.","error");
+}else if(error.message === "INSUFFICIENT_PERMISSION"){
+toast("You do not have permission to pause surveys.","error");
+}else if(error.message === "SESSION_EXPIRED"){
+return;
+}else{
+toast("Unable to pause this survey. Please try again.","error");
+}
+
+}finally{
+actionInProgress = false;
+}
+}
+
+/* ======================================
+   RESUME SURVEY
+====================================== */
+
+async function resumeSelectedSurvey(){
+if(actionInProgress || !selectedSurveyId) return;
+
+if(!hasPermission("surveys.manage")){
+toast("You do not have permission to resume surveys.","error");
+return;
+}
+
+if(selectedSurvey?.status !== "paused"){
+toast("Only paused surveys can be resumed.","error");
+return;
+}
+
+const successful = Number(selectedSurvey.successful_responses) || 0;
+const target = Number(selectedSurvey.target_responses) || 0;
+
+if(target > 0 && successful >= target){
+toast(
+"This survey has already reached its response target and cannot be resumed.",
+"error"
+);
+return;
+}
+
+const confirmed = confirm(
+"Resume this survey? It will become active and may start receiving respondents again."
+);
+
+if(!confirmed) return;
+
+const button = $("resumeSurveyBtn");
+
+actionInProgress = true;
+
+if(button){
+button.disabled = true;
+button.textContent = "Resuming...";
+}
+
+try{
+await callSurveys(
+"survey_resume",
+{survey_id:selectedSurveyId}
+);
+
+toast("Survey resumed successfully.","success");
+
+closeModal("surveyModal");
+
+await loadSurveys();
+
+}catch(error){
+console.error("Survey resume error:",error);
+
+if(error.message === "SURVEY_TARGET_REACHED"){
+toast(
+"This survey has reached its response target and cannot be resumed.",
+"error"
+);
+}else if(error.message === "SURVEY_NOT_PAUSED"){
+toast("This survey is no longer paused. Refresh the list.","error");
+}else if(error.message === "SURVEY_NOT_FOUND"){
+toast("This survey could not be found.","error");
+}else if(error.message === "INSUFFICIENT_PERMISSION"){
+toast("You do not have permission to resume surveys.","error");
+}else if(error.message === "SESSION_EXPIRED"){
+return;
+}else{
+toast("Unable to resume this survey. Please try again.","error");
+}
+
+}finally{
+actionInProgress = false;
+}
+}
+
 /* ======================================
    REJECT SURVEY
 ====================================== */
+
 function openRejectModal(){
 if(!hasPermission("surveys.manage")){
 toast("You do not have permission to reject surveys.","error");
 return;
 }
+
 if(selectedSurvey?.status !== "pending_approval"){
 toast("Only surveys pending approval can be rejected.","error");
 return;
 }
+
 $("rejectionReason").value = "";
+
 openModal("rejectModal");
 }
+
 async function confirmRejectSurvey(){
 if(actionInProgress || !selectedSurveyId) return;
+
 const reason = $("rejectionReason").value.trim();
+
 if(reason.length < 5){
 toast("Please provide a rejection reason of at least 5 characters.","error");
 $("rejectionReason").focus();
 return;
 }
+
 if(reason.length > 1000){
 toast("The rejection reason is too long.","error");
 return;
 }
+
 if(!hasPermission("surveys.manage")){
 toast("You do not have permission to reject surveys.","error");
 return;
 }
+
 const button = $("confirmRejectBtn");
+
 actionInProgress = true;
+
 button.disabled = true;
 button.textContent = "Rejecting...";
+
 try{
 await callSurveys(
 "survey_reject",
@@ -1772,68 +2317,95 @@ survey_id:selectedSurveyId,
 reason
 }
 );
+
 closeModal("rejectModal");
 closeModal("surveyModal");
+
 toast("Survey rejected. Reason recorded in audit history.","success");
+
 await loadSurveys();
+
 }catch(error){
 console.error("Survey rejection error:",error);
+
 if(error.message === "SURVEY_NOT_PENDING_APPROVAL"){
 toast("This survey is no longer pending approval. Refresh the list.","error");
 }else if(error.message === "INSUFFICIENT_PERMISSION"){
 toast("You do not have permission to reject surveys.","error");
+}else if(error.message === "SESSION_EXPIRED"){
+return;
 }else{
 toast("Survey rejection failed. Please try again.","error");
 }
+
 }finally{
 actionInProgress = false;
+
 button.disabled = false;
 button.innerHTML = '<i data-lucide="x-circle"></i>Reject survey';
+
 renderIcons();
 }
 }
+
 /* ======================================
    FILTER EVENTS
 ====================================== */
+
 $("filterGroup").addEventListener("click",event=>{
 const button = event.target.closest("[data-status]");
+
 if(!button) return;
+
 const status = button.dataset.status;
+
 if(status === currentStatus) return;
+
 currentStatus = status;
 currentPage = 1;
+
 document.querySelectorAll(".filter-btn").forEach(item=>{
 item.classList.toggle("active",item === button);
 });
+
 loadSurveys();
 });
+
 /* ======================================
    SEARCH EVENTS
 ====================================== */
+
 $("searchInput").addEventListener("input",()=>{
 clearTimeout(searchTimer);
+
 searchTimer = setTimeout(()=>{
 applySearch();
 },180);
 });
+
 /* ======================================
    MODALS
 ====================================== */
+
 function openModal(id){
 $(id).classList.add("show");
 document.body.style.overflow = "hidden";
 }
+
 function closeModal(id){
 $(id).classList.remove("show");
+
 if(!document.querySelector(".modal.show")){
 document.body.style.overflow = "";
 }
 }
+
 document.querySelectorAll("[data-close]").forEach(button=>{
 button.addEventListener("click",()=>{
 closeModal(button.dataset.close);
 });
 });
+
 document.querySelectorAll(".modal").forEach(modal=>{
 modal.addEventListener("click",event=>{
 if(event.target === modal){
@@ -1841,26 +2413,35 @@ closeModal(modal.id);
 }
 });
 });
+
 document.addEventListener("keydown",event=>{
 if(event.key !== "Escape") return;
+
 const openElement = document.querySelector(".modal.show");
+
 if(openElement){
 closeModal(openElement.id);
 }
 });
+
 $("confirmRejectBtn").addEventListener("click",confirmRejectSurvey);
+
 /* ======================================
    NAVIGATION
 ====================================== */
+
 function closeSidebar(){
 $("sidebar").classList.remove("open");
 $("sidebarOverlay").classList.remove("show");
 }
+
 $("menuBtn").addEventListener("click",()=>{
 $("sidebar").classList.add("open");
 $("sidebarOverlay").classList.add("show");
 });
+
 $("sidebarOverlay").addEventListener("click",closeSidebar);
+
 document.querySelectorAll(".sidebar .nav-link").forEach(link=>{
 link.addEventListener("click",()=>{
 if(window.innerWidth <= 760){
@@ -1868,48 +2449,63 @@ closeSidebar();
 }
 });
 });
+
 /* ======================================
    BUTTON EVENTS
 ====================================== */
+
 $("refreshBtn").addEventListener("click",async()=>{
 if(loading) return;
+
 const button = $("refreshBtn");
+
 button.disabled = true;
+
 try{
 const success = await loadSurveys();
+
 if(success){
 toast("Survey list refreshed.","success");
 }
+
 }finally{
 button.disabled = false;
 }
 });
+
 $("logoutBtn").addEventListener("click",()=>{
 if(confirm("Are you sure you want to sign out?")){
 forceLogout();
 }
 });
+
 $("deniedLogout").addEventListener("click",()=>{
 forceLogout();
 });
+
 /* ======================================
    SESSION EVENTS
 ====================================== */
+
 client.auth.onAuthStateChange((event,session)=>{
 if(event === "SIGNED_OUT"){
 window.location.replace(LOGIN_URL);
 return;
 }
+
 if(event === "TOKEN_REFRESHED" && !session){
 forceLogout("Your administrator session has expired.");
 }
 });
+
 /* ======================================
    START
 ====================================== */
+
 renderIcons();
 updateDate();
 initializeAdmin();
+
 </script>
 </body>
 </html>
