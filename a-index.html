@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7faf8">
+<title>Admin Dashboard | Iyal Surveys</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@0.468.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<style>
+:root{
+--green:#0a8a4a;
+--green-dark:#08733e;
+--green-light:#eaf7ef;
+--bg:#f7faf8;
+--white:#fff;
+--text:#17251d;
+--muted:#78847d;
+--border:#e7ece8;
+--red:#d94343;
+--orange:#d68b24;
+--shadow:0 4px 18px rgba(20,50,32,.045);
+--sidebar:255px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:Inter,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+font-size:14px;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+
+.app{min-height:100vh}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+bottom:0;
+width:var(--sidebar);
+background:#fff;
+border-right:1px solid var(--border);
+padding:24px 16px;
+z-index:50;
+display:flex;
+flex-direction:column;
+transition:transform .25s ease;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+padding:0 10px;
+margin-bottom:35px;
+}
+.brand-mark{
+width:39px;
+height:39px;
+border-radius:12px;
+background:var(--green);
+color:white;
+display:grid;
+place-items:center;
+font-weight:800;
+font-size:20px;
+}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:-.5px}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:3px}
+
+.nav-label{
+font-size:10px;
+font-weight:700;
+letter-spacing:1.1px;
+color:#a0aaa3;
+padding:0 12px;
+margin:17px 0 9px;
+}
+
+.nav-list{display:flex;flex-direction:column;gap:4px}
+
+.nav-link{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px;
+border-radius:10px;
+color:#68766d;
+font-weight:600;
+font-size:13px;
+transition:.2s;
+}
+.nav-link i{width:18px;height:18px}
+.nav-link:hover{background:#f4f8f5;color:var(--green)}
+.nav-link.active{
+background:var(--green-light);
+color:var(--green-dark);
+}
+.nav-link .nav-badge{
+margin-left:auto;
+font-size:10px;
+background:#edf1ee;
+padding:3px 7px;
+border-radius:20px;
+}
+
+.sidebar-bottom{margin-top:auto}
+.sidebar-user{
+padding:13px 10px;
+border-top:1px solid var(--border);
+display:flex;
+align-items:center;
+gap:10px;
+}
+.avatar{
+width:36px;
+height:36px;
+border-radius:50%;
+background:var(--green-light);
+color:var(--green-dark);
+display:grid;
+place-items:center;
+font-weight:800;
+flex-shrink:0;
+}
+.user-info{min-width:0;flex:1}
+.user-name{
+font-size:12px;
+font-weight:700;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+.user-role{font-size:10px;color:var(--muted);margin-top:3px}
+
+.main{
+margin-left:var(--sidebar);
+min-height:100vh;
+}
+
+.topbar{
+height:76px;
+background:rgba(255,255,255,.92);
+border-bottom:1px solid var(--border);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 32px;
+position:sticky;
+top:0;
+z-index:30;
+backdrop-filter:blur(12px);
+}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.page-heading{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.page-subheading{font-size:11px;color:var(--muted);margin-top:4px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+
+.icon-btn{
+width:38px;height:38px;
+border:1px solid var(--border);
+background:white;
+border-radius:10px;
+display:grid;
+place-items:center;
+color:#65736a;
+}
+.icon-btn:hover{background:#f5f8f6;color:var(--green)}
+.icon-btn i{width:17px;height:17px}
+
+.mobile-menu{display:none}
+
+.session-pill{
+display:flex;
+align-items:center;
+gap:7px;
+padding:8px 11px;
+border-radius:30px;
+background:var(--green-light);
+color:var(--green-dark);
+font-size:10px;
+font-weight:700;
+}
+.session-dot{
+width:7px;height:7px;border-radius:50%;
+background:var(--green);
+}
+
+.content{
+max-width:1600px;
+margin:auto;
+padding:30px 32px 50px;
+}
+
+.welcome{
+display:flex;
+align-items:flex-start;
+justify-content:space-between;
+gap:20px;
+margin-bottom:26px;
+}
+.welcome h1{
+font-size:24px;
+letter-spacing:-1px;
+margin:0;
+font-weight:800;
+}
+.welcome p{
+color:var(--muted);
+font-size:12px;
+margin:8px 0 0;
+}
+.welcome-date{
+color:var(--muted);
+font-size:11px;
+font-weight:600;
+padding:10px 13px;
+background:white;
+border:1px solid var(--border);
+border-radius:10px;
+}
+
+.banner{
+display:flex;
+align-items:center;
+gap:12px;
+padding:14px 16px;
+background:#edf8f1;
+border:1px solid #d9efdf;
+border-radius:12px;
+margin-bottom:24px;
+}
+.banner-icon{
+width:34px;height:34px;
+border-radius:10px;
+background:#d8f0df;
+color:var(--green-dark);
+display:grid;
+place-items:center;
+flex-shrink:0;
+}
+.banner-text{flex:1;min-width:0}
+.banner-title{font-size:12px;font-weight:700;color:#17613a}
+.banner-message{font-size:11px;color:#52715e;margin-top:4px;line-height:1.5}
+.banner-close{
+border:0;background:none;color:#6b8b75;
+padding:5px;
+}
+
+.section-title{
+font-size:14px;
+font-weight:800;
+letter-spacing:-.3px;
+}
+.section-description{
+font-size:11px;
+color:var(--muted);
+margin-top:5px;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:15px;
+margin-bottom:25px;
+}
+.stat-card{
+background:white;
+border:1px solid var(--border);
+border-radius:14px;
+padding:19px;
+box-shadow:var(--shadow);
+min-width:0;
+}
+.stat-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600}
+.stat-icon{
+width:35px;height:35px;
+border-radius:10px;
+display:grid;
+place-items:center;
+}
+.stat-icon i{width:17px;height:17px}
+.stat-icon.green{background:#eaf7ef;color:#0a8a4a}
+.stat-icon.blue{background:#edf4ff;color:#3975c8}
+.stat-icon.orange{background:#fff5e7;color:#ce8728}
+.stat-icon.red{background:#fff0f0;color:#d64d4d}
+.stat-value{
+font-size:27px;
+font-weight:800;
+letter-spacing:-1px;
+margin-top:17px;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+.stat-foot{
+font-size:10px;
+color:var(--muted);
+margin-top:7px;
+}
+
+.dashboard-grid{
+display:grid;
+grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);
+gap:18px;
+margin-bottom:20px;
+}
+.card{
+background:white;
+border:1px solid var(--border);
+border-radius:14px;
+padding:20px;
+box-shadow:var(--shadow);
+min-width:0;
+}
+.card-header{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:12px;
+margin-bottom:20px;
+}
+.card-title{font-size:13px;font-weight:800}
+.card-subtitle{font-size:10px;color:var(--muted);margin-top:5px}
+.select{
+border:1px solid var(--border);
+border-radius:8px;
+padding:8px 10px;
+background:white;
+color:#66736b;
+font-size:10px;
+outline:none;
+}
+.chart-wrap{height:260px;position:relative}
+.chart-empty{
+height:100%;
+display:grid;
+place-items:center;
+text-align:center;
+color:var(--muted);
+font-size:11px;
+}
+
+.activity-list{display:flex;flex-direction:column;gap:0}
+.activity-item{
+display:flex;
+align-items:flex-start;
+gap:11px;
+padding:12px 0;
+border-bottom:1px solid #f0f3f1;
+}
+.activity-item:last-child{border-bottom:0}
+.activity-icon{
+width:31px;height:31px;
+border-radius:9px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+background:#eff7f1;
+color:var(--green);
+}
+.activity-icon i{width:15px;height:15px}
+.activity-body{min-width:0;flex:1}
+.activity-action{
+font-size:11px;
+font-weight:700;
+line-height:1.5;
+overflow-wrap:anywhere;
+}
+.activity-meta{
+font-size:10px;
+color:var(--muted);
+margin-top:4px;
+}
+.activity-empty{
+padding:28px 10px;
+text-align:center;
+font-size:11px;
+color:var(--muted);
+line-height:1.6;
+}
+
+.bottom-grid{
+display:grid;
+grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);
+gap:18px;
+}
+.quick-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.quick-link{
+border:1px solid var(--border);
+border-radius:11px;
+padding:14px;
+display:flex;
+align-items:center;
+gap:11px;
+transition:.2s;
+}
+.quick-link:hover{
+border-color:#b7dfc4;
+background:#f8fcf9;
+transform:translateY(-1px);
+}
+.quick-icon{
+width:35px;height:35px;
+border-radius:10px;
+display:grid;
+place-items:center;
+background:var(--green-light);
+color:var(--green);
+flex-shrink:0;
+}
+.quick-icon i{width:17px;height:17px}
+.quick-name{font-size:11px;font-weight:700}
+.quick-desc{font-size:9px;color:var(--muted);margin-top:4px}
+
+.system-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 0;
+border-bottom:1px solid #f0f3f1;
+font-size:11px;
+}
+.system-row:last-child{border:0}
+.system-label{color:var(--muted)}
+.system-value{font-weight:700;color:var(--green-dark)}
+.status-dot{
+display:inline-block;
+width:7px;height:7px;
+background:var(--green);
+border-radius:50%;
+margin-right:6px;
+}
+.system-value.status-warning{color:var(--orange)}
+.system-value.status-warning .status-dot{background:var(--orange)}
+.system-value.status-error{color:var(--red)}
+.system-value.status-error .status-dot{background:var(--red)}
+
+.loading{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:35px;
+color:var(--muted);
+font-size:11px;
+}
+.spinner{
+width:17px;height:17px;
+border:2px solid #e5eee8;
+border-top-color:var(--green);
+border-radius:50%;
+animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.toast-wrap{
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:200;
+display:flex;
+flex-direction:column;
+gap:9px;
+}
+.toast{
+max-width:340px;
+background:#17251d;
+color:white;
+padding:13px 16px;
+border-radius:10px;
+font-size:11px;
+box-shadow:0 8px 30px #0002;
+animation:toastIn .2s ease;
+}
+.toast.error{background:#a72e2e}
+.toast.success{background:#08733e}
+@keyframes toastIn{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:#10221855;
+z-index:80;
+opacity:0;
+visibility:hidden;
+transition:.2s;
+}
+.overlay.show{opacity:1;visibility:visible}
+
+.modal{
+position:fixed;
+inset:0;
+z-index:100;
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+background:#10221866;
+}
+.modal.show{display:flex}
+.modal-box{
+width:100%;
+max-width:480px;
+background:white;
+border-radius:16px;
+padding:23px;
+box-shadow:0 20px 70px #0002;
+max-height:90vh;
+overflow:auto;
+}
+.modal-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+.modal-head h2{font-size:16px;margin:0}
+.close-btn{
+border:0;background:#f2f5f3;
+width:31px;height:31px;
+border-radius:9px;
+display:grid;place-items:center;
+}
+.form-label{
+display:block;
+font-size:11px;
+font-weight:700;
+margin-bottom:8px;
+}
+.form-control{
+width:100%;
+border:1px solid var(--border);
+border-radius:9px;
+padding:12px;
+outline:none;
+font-size:12px;
+resize:vertical;
+}
+.form-control:focus{border-color:var(--green)}
+.form-group{margin-bottom:16px}
+.btn{
+border:0;
+border-radius:9px;
+padding:11px 15px;
+font-size:11px;
+font-weight:700;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+}
+.btn-primary{background:var(--green);color:white}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-secondary{background:#f0f4f1;color:#526158}
+.btn-danger{background:#fff0f0;color:#c43e3e}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+
+.banner-management-list{display:flex;flex-direction:column;gap:10px}
+.managed-banner{
+border:1px solid var(--border);
+border-radius:10px;
+padding:13px;
+}
+.managed-banner-top{
+display:flex;
+align-items:flex-start;
+justify-content:space-between;
+gap:10px;
+}
+.managed-banner-message{
+font-size:11px;
+line-height:1.6;
+overflow-wrap:anywhere;
+}
+.banner-status{
+font-size:9px;
+font-weight:700;
+padding:4px 7px;
+border-radius:20px;
+background:#eaf7ef;
+color:var(--green-dark);
+white-space:nowrap;
+}
+.banner-status.off{background:#f1f3f1;color:#7c8780}
+.managed-banner-actions{
+display:flex;
+justify-content:flex-end;
+gap:7px;
+margin-top:10px;
+}
+.small-btn{
+border:1px solid var(--border);
+background:white;
+border-radius:7px;
+padding:7px 9px;
+font-size:10px;
+font-weight:600;
+}
+.small-btn:hover{background:#f6f9f7}
+
+.access-denied{
+max-width:500px;
+margin:80px auto;
+text-align:center;
+padding:35px;
+background:white;
+border:1px solid var(--border);
+border-radius:15px;
+}
+.access-denied i{color:var(--red);width:35px;height:35px}
+.access-denied h2{font-size:17px}
+.access-denied p{font-size:12px;color:var(--muted);line-height:1.7}
+
+.footer{
+text-align:center;
+font-size:10px;
+color:#9aa59e;
+padding:30px 0 0;
+}
+
+@media(max-width:1100px){
+.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard-grid,.bottom-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:760px){
+:root{--sidebar:255px}
+.sidebar{
+transform:translateX(-100%);
+box-shadow:10px 0 30px #0000000a;
+}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0}
+.mobile-menu{display:grid}
+.topbar{height:67px;padding:0 16px}
+.content{padding:22px 16px 40px}
+.welcome{align-items:flex-start}
+.welcome h1{font-size:21px}
+.welcome-date{display:none}
+.stats-grid{gap:10px}
+.stat-card{padding:15px}
+.stat-value{font-size:24px}
+.card{padding:16px}
+.chart-wrap{height:230px}
+.session-pill{font-size:9px;padding:7px 9px}
+}
+
+@media(max-width:420px){
+.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat-card{padding:13px}
+.stat-value{font-size:22px}
+.stat-label{font-size:10px}
+.quick-grid{grid-template-columns:1fr}
+.topbar-right{gap:7px}
+.page-heading{font-size:15px}
+.content{padding-left:13px;padding-right:13px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+<div class="brand-mark">I</div>
+<div>
+<div class="brand-name">Iyal Surveys</div>
+<div class="brand-sub">ADMINISTRATION</div>
+</div>
+</div>
+
+<div class="nav-label">MAIN MENU</div>
+
+<nav class="nav-list">
+
+<a href="a-index.html" class="nav-link active">
+<i data-lucide="layout-dashboard"></i>
+<span>Dashboard</span>
+</a>
+
+<a href="a-users.html" class="nav-link" data-permission="users.view">
+<i data-lucide="users"></i>
+<span>Users</span>
+</a>
+
+<a href="a-withdrawals.html" class="nav-link" data-permission="finance.view">
+<i data-lucide="wallet"></i>
+<span>Withdrawals</span>
+</a>
+
+<a href="a-surveys.html" class="nav-link" data-permission="surveys.view">
+<i data-lucide="clipboard-list"></i>
+<span>Surveys</span>
+</a>
+
+<a href="a-rewards.html" class="nav-link" data-permission="rewards.view">
+<i data-lucide="gift"></i>
+<span>Rewards</span>
+</a>
+
+<a href="a-security.html" class="nav-link" data-permission="security.view">
+<i data-lucide="shield-check"></i>
+<span>Security</span>
+</a>
+
+<div class="nav-label">MANAGEMENT</div>
+
+<a href="#activity" class="nav-link" data-permission="audit.view" id="auditNav">
+<i data-lucide="history"></i>
+<span>Admin Activity</span>
+</a>
+
+<button class="nav-link" id="settingsNav" style="border:0;background:transparent;width:100%;text-align:left">
+<i data-lucide="settings"></i>
+<span>Settings</span>
+</button>
+
+</nav>
+
+<div class="sidebar-bottom">
+<div class="sidebar-user">
+<div class="avatar" id="sidebarAvatar">A</div>
+<div class="user-info">
+<div class="user-name" id="sidebarName">Administrator</div>
+<div class="user-role" id="sidebarRole">Loading role...</div>
+</div>
+<button class="icon-btn" id="logoutBtn" title="Sign out">
+<i data-lucide="log-out"></i>
+</button>
+</div>
+</div>
+
+</aside>
+
+<div class="overlay" id="sidebarOverlay"></div>
+
+<main class="main">
+
+<header class="topbar">
+
+<div class="topbar-left">
+<button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open navigation">
+<i data-lucide="menu"></i>
+</button>
+<div>
+<div class="page-heading">Dashboard</div>
+<div class="page-subheading">Iyal Surveys administration overview</div>
+</div>
+</div>
+
+<div class="topbar-right">
+<div class="session-pill">
+<span class="session-dot"></span>
+Secure session
+</div>
+<button class="icon-btn" id="refreshBtn" title="Refresh dashboard">
+<i data-lucide="refresh-cw"></i>
+</button>
+</div>
+
+</header>
+
+<div class="content" id="dashboardContent">
+
+<section class="welcome">
+<div>
+<h1 id="welcomeTitle">Welcome back</h1>
+<p>Here's what's happening across your platform.</p>
+</div>
+<div class="welcome-date" id="currentDate">Loading date...</div>
+</section>
+
+<div id="announcementArea"></div>
+
+<section class="stats-grid">
+
+<div class="stat-card">
+<div class="stat-top">
+<div class="stat-label">Total Users</div>
+<div class="stat-icon green"><i data-lucide="users"></i></div>
+</div>
+<div class="stat-value" id="totalUsers">—</div>
+<div class="stat-foot">Registered platform accounts</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<div class="stat-label">Verified Users</div>
+<div class="stat-icon blue"><i data-lucide="user-check"></i></div>
+</div>
+<div class="stat-value" id="verifiedUsers">—</div>
+<div class="stat-foot">Users with verified status</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<div class="stat-label">Pending Withdrawals</div>
+<div class="stat-icon orange"><i data-lucide="clock"></i></div>
+</div>
+<div class="stat-value" id="pendingWithdrawals">—</div>
+<div class="stat-foot">Awaiting withdrawal processing</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<div class="stat-label">Blocked Users</div>
+<div class="stat-icon red"><i data-lucide="user-x"></i></div>
+</div>
+<div class="stat-value" id="blockedUsers">—</div>
+<div class="stat-foot">Accounts currently blocked</div>
+</div>
+
+</section>
+
+<section class="stats-grid">
+
+<div class="stat-card">
+<div class="stat-top">
+<div class="stat-label">Total Withdrawals</div>
+<div class="stat-icon blue"><i data-lucide="wallet"></i></div>
+</div>
+<div class="stat-value" id="totalWithdrawals">—</div>
+<div class="stat-foot">Withdrawal records</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<div class="stat-label">Active Surveys</div>
+<div class="stat-icon green"><i data-lucide="clipboard-check"></i></div>
+</div>
+<div class="stat-value" id="activeSurveys">—</div>
+<div class="stat-foot">Surveys currently active</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<div class="stat-label">Completed Attempts</div>
+<div class="stat-icon orange"><i data-lucide="check-circle"></i></div>
+</div>
+<div class="stat-value" id="completedAttempts">—</div>
+<div class="stat-foot">Completed survey attempts</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<div class="stat-label">Security Events</div>
+<div class="stat-icon red"><i data-lucide="shield-alert"></i></div>
+</div>
+<div class="stat-value" id="securityEvents">—</div>
+<div class="stat-foot">Recorded security events</div>
+</div>
+
+</section>
+
+<section class="dashboard-grid">
+
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Registration Overview</div>
+<div class="card-subtitle">New user registrations over time</div>
+</div>
+<select class="select" id="trendRange">
+<option value="7">Last 7 days</option>
+<option value="30" selected>Last 30 days</option>
+<option value="60">Last 60 days</option>
+<option value="90">Last 90 days</option>
+</select>
+</div>
+<div class="chart-wrap">
+<canvas id="registrationChart"></canvas>
+<div class="chart-empty hidden" id="chartEmpty">Registration data is not available.</div>
+</div>
+</div>
+
+<div class="card" id="activity">
+<div class="card-header">
+<div>
+<div class="card-title">Recent Admin Activity</div>
+<div class="card-subtitle">Latest recorded administrative actions</div>
+</div>
+<i data-lucide="activity" style="color:#89968d;width:18px"></i>
+</div>
+<div id="activityList">
+<div class="loading"><span class="spinner"></span> Loading activity...</div>
+</div>
+</div>
+
+</section>
+
+<section class="bottom-grid">
+
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Quick Actions</div>
+<div class="card-subtitle">Navigate to important administration tools</div>
+</div>
+</div>
+
+<div class="quick-grid">
+
+<a href="a-users.html" class="quick-link" data-permission="users.view">
+<div class="quick-icon"><i data-lucide="users"></i></div>
+<div>
+<div class="quick-name">Manage Users</div>
+<div class="quick-desc">View and manage accounts</div>
+</div>
+</a>
+
+<a href="a-withdrawals.html" class="quick-link" data-permission="finance.view">
+<div class="quick-icon"><i data-lucide="wallet"></i></div>
+<div>
+<div class="quick-name">Withdrawals</div>
+<div class="quick-desc">Review withdrawal requests</div>
+</div>
+</a>
+
+<a href="a-surveys.html" class="quick-link" data-permission="surveys.view">
+<div class="quick-icon"><i data-lucide="clipboard-list"></i></div>
+<div>
+<div class="quick-name">Survey Management</div>
+<div class="quick-desc">Review platform surveys</div>
+</div>
+</a>
+
+<a href="a-rewards.html" class="quick-link" data-permission="rewards.view">
+<div class="quick-icon"><i data-lucide="gift"></i></div>
+<div>
+<div class="quick-name">Rewards</div>
+<div class="quick-desc">Leaderboard and streak rewards</div>
+</div>
+</a>
+
+<a href="a-security.html" class="quick-link" data-permission="security.view">
+<div class="quick-icon"><i data-lucide="shield-check"></i></div>
+<div>
+<div class="quick-name">Security Centre</div>
+<div class="quick-desc">Review security activity</div>
+</div>
+</a>
+
+<button class="quick-link" id="quickSettings" style="background:white;text-align:left">
+<div class="quick-icon"><i data-lucide="settings"></i></div>
+<div>
+<div class="quick-name">Platform Settings</div>
+<div class="quick-desc">Manage dashboard announcements</div>
+</div>
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Platform Status</div>
+<div class="card-subtitle">Administrative connection status</div>
+</div>
+</div>
+
+<div class="system-row">
+<span class="system-label">Admin authentication</span>
+<span class="system-value"><span class="status-dot"></span>Connected</span>
+</div>
+
+<div class="system-row">
+<span class="system-label">Admin operations</span>
+<span class="system-value" id="operationsStatus">Checking...</span>
+</div>
+
+<div class="system-row">
+<span class="system-label">Permission verification</span>
+<span class="system-value"><span class="status-dot"></span>Enabled</span>
+</div>
+
+<div class="system-row">
+<span class="system-label">Session protection</span>
+<span class="system-value"><span class="status-dot"></span>Server enforced</span>
+</div>
+
+<div class="system-row">
+<span class="system-label">Dashboard version</span>
+<span class="system-value">1.0.0</span>
+</div>
+
+</div>
+
+</section>
+
+<div class="footer">
+© <span id="footerYear"></span> Iyal Surveys. Administrative access only.
+</div>
+
+</div>
+
+<div class="access-denied hidden" id="accessDenied">
+<i data-lucide="shield-x"></i>
+<h2>Access denied</h2>
+<p>Your administrator account does not have permission to view this dashboard. Please contact the Super Administrator if you believe this is an error.</p>
+<button class="btn btn-secondary" id="deniedLogout">Sign out</button>
+</div>
+
+</main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- SETTINGS MODAL -->
+
+<div class="modal" id="settingsModal">
+<div class="modal-box">
+
+<div class="modal-head">
+<h2>Dashboard Settings</h2>
+<button class="close-btn" data-close="settingsModal">
+<i data-lucide="x"></i>
+</button>
+</div>
+
+<div style="margin-bottom:20px">
+<div class="section-title">Announcements</div>
+<div class="section-description">Manage the announcement displayed on the dashboard.</div>
+</div>
+
+<div id="bannerManagementList">
+<div class="loading"><span class="spinner"></span> Loading announcements...</div>
+</div>
+
+<div style="border-top:1px solid var(--border);margin:20px 0"></div>
+
+<div class="section-title" style="margin-bottom:14px">Create announcement</div>
+
+<div class="form-group">
+<label class="form-label" for="bannerMessage">Announcement message</label>
+<textarea class="form-control" id="bannerMessage" rows="3" maxlength="500" placeholder="Write an announcement for administrators..."></textarea>
+</div>
+
+<div class="modal-actions">
+<button class="btn btn-secondary" data-close="settingsModal">Close</button>
+<button class="btn btn-primary" id="createBannerBtn">
+<i data-lucide="plus" style="width:14px;height:14px"></i>
+Create announcement
+</button>
+</div>
+
+</div>
+</div>
+
+<!-- EDIT ANNOUNCEMENT MODAL -->
+
+<div class="modal" id="editBannerModal">
+<div class="modal-box">
+
+<div class="modal-head">
+<h2>Edit announcement</h2>
+<button class="close-btn" data-close="editBannerModal">
+<i data-lucide="x"></i>
+</button>
+</div>
+
+<input type="hidden" id="editBannerId">
+
+<div class="form-group">
+<label class="form-label" for="editBannerMessage">Message</label>
+<textarea class="form-control" id="editBannerMessage" rows="4" maxlength="500"></textarea>
+</div>
+
+<div class="modal-actions">
+<button class="btn btn-secondary" data-close="editBannerModal">Cancel</button>
+<button class="btn btn-primary" id="saveBannerBtn">Save changes</button>
+</div>
+
+</div>
+</div>
+
+<script>
+"use strict";
+
+/* ======================================
+   CONFIGURATION
+====================================== */
+
+const SUPABASE_URL = "https://xkshzlfducmnglxfnxzk.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg";
+
+const ADMIN_AUTH_URL =
+SUPABASE_URL + "/functions/v1/admin-auth";
+
+const ADMIN_OPERATIONS_URL =
+SUPABASE_URL + "/functions/v1/admin-operations";
+
+const LOGIN_URL = "a-login.html";
+
+const { createClient } = supabase;
+
+const client = createClient(
+SUPABASE_URL,
+SUPABASE_KEY,
+{
+auth:{
+persistSession:true,
+autoRefreshToken:true,
+detectSessionInUrl:false,
+flowType:"pkce"
+}
+}
+);
+
+let currentSession = null;
+let adminData = null;
+let permissions = new Set();
+let registrationChart = null;
+let bannerCache = [];
+let dashboardReady = false;
+
+let dashboardLoading = false;
+let operationRequests = {
+successful:0,
+failed:0
+};
+
+
+/* ======================================
+   HELPERS
+====================================== */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+}
+
+function numberFormat(value){
+const n = Number(value);
+return Number.isFinite(n) ? n.toLocaleString("en-US") : "0";
+}
+
+function toast(message,type="success"){
+const item = document.createElement("div");
+item.className = "toast " + type;
+item.textContent = message;
+$("toastWrap").appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},3500);
+}
+
+function setButtonLoading(button,loading,text){
+if(!button) return;
+
+if(loading){
+if(!button.dataset.originalText){
+button.dataset.originalText = button.innerHTML;
+}
+
+button.disabled = true;
+button.textContent = text || "Please wait...";
+}else{
+button.disabled = false;
+
+if(button.dataset.originalText){
+button.innerHTML = button.dataset.originalText;
+delete button.dataset.originalText;
+}
+
+if(window.lucide){
+lucide.createIcons();
+}
+}
+}
+
+function formatDate(value){
+if(!value) return "Unknown date";
+
+const date = new Date(value);
+
+if(Number.isNaN(date.getTime())) return "Unknown date";
+
+return date.toLocaleString("en-NG",{
+day:"numeric",
+month:"short",
+year:"numeric",
+hour:"numeric",
+minute:"2-digit"
+});
+}
+
+function timeAgo(value){
+if(!value) return "";
+
+const date = new Date(value);
+if(Number.isNaN(date.getTime())) return "";
+
+const seconds = Math.max(0,Math.floor((Date.now()-date.getTime())/1000));
+
+if(seconds < 60) return "Just now";
+if(seconds < 3600) return Math.floor(seconds/60)+"m ago";
+if(seconds < 86400) return Math.floor(seconds/3600)+"h ago";
+if(seconds < 604800) return Math.floor(seconds/86400)+"d ago";
+
+return formatDate(value);
+}
+
+function hasPermission(permission){
+return permissions.has(permission);
+}
+
+function isSuperAdmin(){
+return !!adminData?.isSuperAdmin;
+}
+
+function showPageError(message){
+$("dashboardContent").classList.add("hidden");
+$("accessDenied").classList.remove("hidden");
+$("accessDenied").querySelector("p").textContent = message;
+}
+
+function showLoading(element,message){
+element.innerHTML =
+`<div class="loading"><span class="spinner"></span>${escapeHTML(message)}</div>`;
+}
+
+function setOperationsStatus(status){
+
+const element = $("operationsStatus");
+
+element.classList.remove("status-warning","status-error");
+
+if(status === "connected"){
+element.innerHTML = '<span class="status-dot"></span>Connected';
+return;
+}
+
+if(status === "partial"){
+element.classList.add("status-warning");
+element.innerHTML = '<span class="status-dot"></span>Partial';
+return;
+}
+
+if(status === "checking"){
+element.textContent = "Checking...";
+return;
+}
+
+element.classList.add("status-error");
+element.innerHTML = '<span class="status-dot"></span>Unavailable';
+}
+
+function updateOperationsStatus(){
+
+const total =
+operationRequests.successful +
+operationRequests.failed;
+
+if(total === 0){
+setOperationsStatus("unavailable");
+return;
+}
+
+if(operationRequests.successful === total){
+setOperationsStatus("connected");
+return;
+}
+
+if(operationRequests.successful > 0){
+setOperationsStatus("partial");
+return;
+}
+
+setOperationsStatus("unavailable");
+}
+
+
+/* ======================================
+   API REQUESTS
+====================================== */
+
+async function getCurrentAccessToken(){
+
+const {data,error} = await client.auth.getSession();
+
+if(error || !data.session?.access_token){
+throw new Error("SESSION_EXPIRED");
+}
+
+currentSession = data.session;
+return data.session.access_token;
+}
+
+async function callFunction(url,body){
+
+const token = await getCurrentAccessToken();
+
+let response;
+
+try{
+
+response = await fetch(url,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify(body),
+cache:"no-store"
+});
+
+}catch(error){
+
+throw new Error("NETWORK_ERROR");
+
+}
+
+let result;
+
+try{
+
+result = await response.json();
+
+}catch{
+
+throw new Error("INVALID_SERVER_RESPONSE");
+
+}
+
+if(response.status === 401){
+
+await forceLogout("Your administrator session has expired. Please sign in again.");
+
+throw new Error("SESSION_EXPIRED");
+
+}
+
+if(response.status === 403){
+throw new Error("ACCESS_DENIED");
+}
+
+if(!response.ok || result.success === false){
+throw new Error(result.error || "REQUEST_FAILED");
+}
+
+return result;
+
+}
+
+async function callOperations(action,extra={}){
+
+try{
+
+const result = await callFunction(
+ADMIN_OPERATIONS_URL,
+{action,...extra}
+);
+
+if(dashboardLoading){
+operationRequests.successful++;
+}
+
+return result;
+
+}catch(error){
+
+if(dashboardLoading){
+operationRequests.failed++;
+}
+
+throw error;
+
+}
+
+}
+
+async function callAuth(action,extra={}){
+
+return await callFunction(
+ADMIN_AUTH_URL,
+{action,...extra}
+);
+
+}
+
+
+/* ======================================
+   AUTHENTICATION
+====================================== */
+
+async function forceLogout(message){
+
+if(message) toast(message,"error");
+
+try{
+
+await client.auth.signOut();
+
+}catch(error){
+
+console.error("Sign out error:",error);
+
+}
+
+setTimeout(()=>{
+window.location.replace(LOGIN_URL);
+},message ? 900 : 0);
+
+}
+
+async function initializeAdmin(){
+
+try{
+
+const {data,error} = await client.auth.getSession();
+
+if(error || !data.session){
+window.location.replace(LOGIN_URL);
+return;
+}
+
+currentSession = data.session;
+
+const result = await callAuth("session");
+
+if(!result.success || !result.admin){
+throw new Error("ADMIN_SESSION_INVALID");
+}
+
+adminData = result.admin;
+
+permissions = new Set(
+Array.isArray(adminData.permissions)
+? adminData.permissions
+: []
+);
+
+if(!hasPermission("dashboard.view")){
+showPageError("Your administrator account does not have dashboard.view permission.");
+return;
+}
+
+setupAdminIdentity();
+applyPermissions();
+
+dashboardReady = true;
+
+await loadDashboard();
+
+}catch(error){
+
+console.error("Admin initialization failed:",error);
+
+if(error.message === "SESSION_EXPIRED") return;
+
+if(
+error.message === "ACCESS_DENIED" ||
+error.message === "ADMIN_ACCESS_DENIED" ||
+error.message === "ADMIN_SESSION_INVALID"
+){
+
+showPageError("Your administrator account is inactive or does not have permission to access this dashboard.");
+
+return;
+
+}
+
+toast("Unable to verify administrator access. Please sign in again.","error");
+
+setTimeout(()=>{
+window.location.replace(LOGIN_URL);
+},1800);
+
+}
+
+}
+
+
+/* ======================================
+   ADMIN IDENTITY
+====================================== */
+
+function setupAdminIdentity(){
+
+const email = adminData.email || "Administrator";
+const name = email.split("@")[0];
+
+$("sidebarName").textContent = name;
+$("sidebarAvatar").textContent = name.charAt(0).toUpperCase();
+$("welcomeTitle").textContent = "Welcome back, "+name;
+
+const roleNames = (adminData.roles || []).map(role=>{
+return role.role_name || role.role_key || "";
+}).filter(Boolean);
+
+$("sidebarRole").textContent =
+isSuperAdmin()
+? "Super Administrator"
+: roleNames.join(" · ") || "Administrator";
+
+const now = new Date();
+
+$("currentDate").textContent = now.toLocaleDateString("en-NG",{
+weekday:"short",
+day:"numeric",
+month:"short",
+year:"numeric"
+});
+
+$("footerYear").textContent = now.getFullYear();
+
+}
+
+function applyPermissions(){
+
+document.querySelectorAll("[data-permission]").forEach(element=>{
+
+const permission = element.dataset.permission;
+
+element.classList.toggle(
+"hidden",
+!hasPermission(permission)
+);
+
+});
+
+$("auditNav").classList.toggle(
+"hidden",
+!hasPermission("audit.view")
+);
+
+$("settingsNav").classList.toggle(
+"hidden",
+!hasPermission("settings.manage")
+);
+
+$("quickSettings").classList.toggle(
+"hidden",
+!hasPermission("settings.manage")
+);
+
+}
+
+
+/* ======================================
+   DASHBOARD DATA
+====================================== */
+
+async function loadDashboard(){
+
+dashboardLoading = true;
+
+operationRequests = {
+successful:0,
+failed:0
+};
+
+setOperationsStatus("checking");
+
+try{
+
+await Promise.allSettled([
+loadOverview(),
+loadTrends(Number($("trendRange").value)),
+loadActivity(),
+loadAnnouncements()
+]);
+
+}finally{
+
+dashboardLoading = false;
+
+updateOperationsStatus();
+
+}
+
+}
+
+async function loadOverview(){
+
+const ids = [
+"totalUsers",
+"verifiedUsers",
+"blockedUsers",
+"totalWithdrawals",
+"pendingWithdrawals",
+"activeSurveys",
+"completedAttempts",
+"securityEvents"
+];
+
+try{
+
+const response = await callOperations("dashboard_overview");
+
+const data = response.data || {};
+
+const mapping = {
+totalUsers:data.users,
+verifiedUsers:data.verifiedUsers,
+blockedUsers:data.blockedUsers,
+totalWithdrawals:data.withdrawals,
+pendingWithdrawals:data.pendingWithdrawals,
+activeSurveys:data.activeSurveys,
+completedAttempts:data.completedAttempts,
+securityEvents:data.securityEvents
+};
+
+Object.entries(mapping).forEach(([id,value])=>{
+$(id).textContent = numberFormat(value);
+});
+
+}catch(error){
+
+console.error("Overview error:",error);
+
+ids.forEach(id=>{
+$(id).textContent = "—";
+});
+
+if(error.message === "ACCESS_DENIED"){
+
+toast("You do not have permission to view dashboard statistics.","error");
+
+}else if(error.message !== "SESSION_EXPIRED"){
+
+toast("Dashboard statistics could not be loaded.","error");
+
+}
+
+}
+
+}
+
+
+/* ======================================
+   REGISTRATION CHART
+====================================== */
+
+async function loadTrends(days){
+
+const chartCanvas = $("registrationChart");
+const empty = $("chartEmpty");
+
+try{
+
+const response = await callOperations(
+"dashboard_trends",
+{days}
+);
+
+const registrations = response.data?.registrations || {};
+
+const labels = Object.keys(registrations).sort();
+
+const values = labels.map(date=>
+Number(registrations[date]) || 0
+);
+
+if(registrationChart){
+registrationChart.destroy();
+registrationChart = null;
+}
+
+if(!labels.length){
+
+chartCanvas.classList.add("hidden");
+empty.classList.remove("hidden");
+empty.textContent = "Registration data is not available.";
+
+return;
+
+}
+
+chartCanvas.classList.remove("hidden");
+empty.classList.add("hidden");
+
+const formattedLabels = labels.map(date=>{
+
+const d = new Date(date+"T00:00:00");
+
+return d.toLocaleDateString("en-NG",{
+day:"numeric",
+month:"short"
+});
+
+});
+
+registrationChart = new Chart(chartCanvas,{
+
+type:"line",
+
+data:{
+labels:formattedLabels,
+datasets:[{
+label:"New registrations",
+data:values,
+borderColor:"#0a8a4a",
+backgroundColor:"rgba(10,138,74,.09)",
+borderWidth:2.5,
+fill:true,
+tension:.38,
+pointRadius:2,
+pointHoverRadius:5,
+pointBackgroundColor:"#0a8a4a"
+}]
+},
+
+options:{
+
+responsive:true,
+maintainAspectRatio:false,
+
+interaction:{
+intersect:false,
+mode:"index"
+},
+
+plugins:{
+
+legend:{display:false},
+
+tooltip:{
+backgroundColor:"#17251d",
+padding:11,
+titleFont:{family:"Inter",size:10},
+bodyFont:{family:"Inter",size:11},
+displayColors:false
+}
+
+},
+
+scales:{
+
+x:{
+grid:{display:false},
+ticks:{
+color:"#89958d",
+font:{family:"Inter",size:9},
+maxTicksLimit:8
+},
+border:{display:false}
+},
+
+y:{
+beginAtZero:true,
+grid:{color:"#f0f3f1"},
+ticks:{
+precision:0,
+color:"#89958d",
+font:{family:"Inter",size:9}
+},
+border:{display:false}
+}
+
+}
+
+}
+
+});
+
+}catch(error){
+
+console.error("Trend error:",error);
+
+if(registrationChart){
+registrationChart.destroy();
+registrationChart = null;
+}
+
+chartCanvas.classList.add("hidden");
+empty.classList.remove("hidden");
+empty.textContent = "Registration trends could not be loaded.";
+
+if(error.message === "ACCESS_DENIED"){
+
+toast("You do not have permission to view registration trends.","error");
+
+}
+
+}
+
+}
+
+
+/* ======================================
+   ADMIN ACTIVITY
+====================================== */
+
+function activityIcon(action){
+
+const value = String(action || "").toLowerCase();
+
+if(value.includes("withdraw")) return "wallet";
+if(value.includes("user")) return "users";
+if(value.includes("survey")) return "clipboard-list";
+if(value.includes("reward")) return "gift";
+if(value.includes("security")) return "shield-alert";
+if(value.includes("admin")) return "shield-check";
+if(value.includes("banner")) return "megaphone";
+
+return "activity";
+
+}
+
+function readableAction(action){
+
+return String(action || "Administrative activity")
+.replace(/^admin\./,"")
+.replace(/[._]/g," ")
+.replace(/\b\w/g,char=>char.toUpperCase());
+
+}
+
+async function loadActivity(){
+
+const container = $("activityList");
+
+if(!hasPermission("audit.view")){
+
+container.innerHTML =
+'<div class="activity-empty">Your role does not have permission to view admin activity.</div>';
+
+return;
+
+}
+
+showLoading(container,"Loading recent activity...");
+
+try{
+
+const response = await callOperations(
+"audit_logs",
+{page:1,limit:6}
+);
+
+const rows = response.data?.data || [];
+
+if(!rows.length){
+
+container.innerHTML =
+'<div class="activity-empty">No administrative activity has been recorded yet.</div>';
+
+return;
+
+}
+
+container.innerHTML = `
+
+<div class="activity-list">
+
+${rows.map(item=>{
+
+const action = readableAction(item.action);
+
+return `
+
+<div class="activity-item">
+
+<div class="activity-icon">
+<i data-lucide="${activityIcon(item.action)}"></i>
+</div>
+
+<div class="activity-body">
+
+<div class="activity-action">${escapeHTML(action)}</div>
+
+<div class="activity-meta">
+${escapeHTML(item.target_type || "System")} · ${escapeHTML(timeAgo(item.created_at))}
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}).join("")}
+
+</div>
+
+`;
+
+if(window.lucide){
+lucide.createIcons();
+}
+
+}catch(error){
+
+console.error("Activity error:",error);
+
+container.innerHTML =
+'<div class="activity-empty">Recent activity is temporarily unavailable.</div>';
+
+if(error.message === "ACCESS_DENIED"){
+
+container.innerHTML =
+'<div class="activity-empty">Your administrator role does not have permission to view audit logs.</div>';
+
+}
+
+}
+
+}
+
+
+/* ======================================
+   ANNOUNCEMENTS
+====================================== */
+
+async function loadAnnouncements(){
+
+const area = $("announcementArea");
+
+try{
+
+const response = await callOperations("banner_list");
+
+const banners = Array.isArray(response.data)
+? response.data
+: [];
+
+bannerCache = banners;
+
+const active = banners.filter(item=>item.is_active);
+
+if(!active.length){
+
+area.innerHTML = "";
+
+return;
+
+}
+
+const banner = active[0];
+
+area.innerHTML = `
+
+<div class="banner" id="activeAnnouncement">
+
+<div class="banner-icon">
+<i data-lucide="megaphone"></i>
+</div>
+
+<div class="banner-text">
+
+<div class="banner-title">Platform announcement</div>
+
+<div class="banner-message">${escapeHTML(banner.message)}</div>
+
+</div>
+
+<button class="banner-close" id="closeAnnouncement" aria-label="Dismiss announcement">
+<i data-lucide="x"></i>
+</button>
+
+</div>
+
+`;
+
+$("closeAnnouncement").addEventListener("click",()=>{
+$("activeAnnouncement").remove();
+});
+
+if(window.lucide){
+lucide.createIcons();
+}
+
+}catch(error){
+
+console.error("Announcement error:",error);
+
+area.innerHTML = "";
+
+}
+
+}
+
+
+/* ======================================
+   SETTINGS
+====================================== */
+
+function openModal(id){
+
+$(id).classList.add("show");
+document.body.style.overflow = "hidden";
+
+}
+
+function closeModal(id){
+
+$(id).classList.remove("show");
+
+if(!document.querySelector(".modal.show")){
+document.body.style.overflow = "";
+}
+
+}
+
+async function openSettings(){
+
+if(!hasPermission("settings.manage")){
+
+toast("You do not have permission to manage announcements.","error");
+
+return;
+
+}
+
+openModal("settingsModal");
+
+await renderBannerManagement();
+
+}
+
+async function renderBannerManagement(){
+
+const container = $("bannerManagementList");
+
+showLoading(container,"Loading announcements...");
+
+try{
+
+const response = await callOperations("banner_list");
+
+bannerCache = Array.isArray(response.data)
+? response.data
+: [];
+
+if(!bannerCache.length){
+
+container.innerHTML =
+'<div class="activity-empty">No announcements have been created.</div>';
+
+return;
+
+}
+
+container.innerHTML = `
+
+<div class="banner-management-list">
+
+${bannerCache.map(item=>`
+
+<div class="managed-banner">
+
+<div class="managed-banner-top">
+
+<div class="managed-banner-message">${escapeHTML(item.message)}</div>
+
+<span class="banner-status ${item.is_active ? "" : "off"}">
+${item.is_active ? "Active" : "Inactive"}
+</span>
+
+</div>
+
+<div class="activity-meta" style="margin-top:8px">
+Created ${escapeHTML(formatDate(item.created_at))}
+</div>
+
+<div class="managed-banner-actions">
+
+<button class="small-btn" data-edit-banner="${escapeHTML(item.id)}">
+Edit
+</button>
+
+${item.is_active ? `
+
+<button class="small-btn" style="color:#c43e3e" data-deactivate-banner="${escapeHTML(item.id)}">
+Deactivate
+</button>
+
+` : ""}
+
+</div>
+
+</div>
+
+`).join("")}
+
+</div>
+
+`;
+
+container.querySelectorAll("[data-edit-banner]").forEach(button=>{
+
+button.addEventListener("click",()=>{
+editBanner(button.dataset.editBanner);
+});
+
+});
+
+container.querySelectorAll("[data-deactivate-banner]").forEach(button=>{
+
+button.addEventListener("click",()=>{
+deactivateBanner(button.dataset.deactivateBanner);
+});
+
+});
+
+}catch(error){
+
+console.error("Banner list error:",error);
+
+container.innerHTML =
+'<div class="activity-empty">Unable to load announcements. Please try again.</div>';
+
+}
+
+}
+
+async function createBanner(){
+
+if(!hasPermission("settings.manage")){
+
+toast("Permission denied.","error");
+
+return;
+
+}
+
+const message = $("bannerMessage").value.trim();
+
+if(!message){
+
+toast("Please enter an announcement message.","error");
+
+return;
+
+}
+
+const button = $("createBannerBtn");
+
+setButtonLoading(button,true,"Creating...");
+
+try{
+
+await callOperations("banner_create",{message});
+
+$("bannerMessage").value = "";
+
+toast("Announcement created successfully.");
+
+await renderBannerManagement();
+await loadAnnouncements();
+
+}catch(error){
+
+console.error("Create banner error:",error);
+
+toast(
+error.message === "ACCESS_DENIED"
+? "You do not have permission to create announcements."
+: "The announcement could not be created.",
+"error"
+);
+
+}finally{
+
+setButtonLoading(button,false);
+
+}
+
+}
+
+function editBanner(id){
+
+const banner = bannerCache.find(item=>String(item.id)===String(id));
+
+if(!banner) return;
+
+$("editBannerId").value = banner.id;
+$("editBannerMessage").value = banner.message || "";
+
+openModal("editBannerModal");
+
+}
+
+async function saveBanner(){
+
+const id = $("editBannerId").value;
+const message = $("editBannerMessage").value.trim();
+
+if(!id || !message){
+
+toast("Please enter a valid announcement.","error");
+
+return;
+
+}
+
+const button = $("saveBannerBtn");
+
+setButtonLoading(button,true,"Saving...");
+
+try{
+
+await callOperations("banner_update",{
+id,
+message
+});
+
+toast("Announcement updated.");
+
+closeModal("editBannerModal");
+
+await renderBannerManagement();
+await loadAnnouncements();
+
+}catch(error){
+
+console.error("Update banner error:",error);
+
+toast("Unable to update announcement.","error");
+
+}finally{
+
+setButtonLoading(button,false);
+
+}
+
+}
+
+async function deactivateBanner(id){
+
+if(!confirm("Are you sure you want to deactivate this announcement?")){
+return;
+}
+
+try{
+
+await callOperations("banner_deactivate",{id});
+
+toast("Announcement deactivated.");
+
+await renderBannerManagement();
+await loadAnnouncements();
+
+}catch(error){
+
+console.error("Deactivate banner error:",error);
+
+toast("Unable to deactivate announcement.","error");
+
+}
+
+}
+
+
+/* ======================================
+   NAVIGATION
+====================================== */
+
+function closeSidebar(){
+
+$("sidebar").classList.remove("open");
+$("sidebarOverlay").classList.remove("show");
+
+}
+
+$("menuBtn").addEventListener("click",()=>{
+
+$("sidebar").classList.add("open");
+$("sidebarOverlay").classList.add("show");
+
+});
+
+$("sidebarOverlay").addEventListener("click",closeSidebar);
+
+document.querySelectorAll(".sidebar .nav-link").forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+if(window.innerWidth <= 760){
+closeSidebar();
+}
+
+});
+
+});
+
+$("settingsNav").addEventListener("click",openSettings);
+$("quickSettings").addEventListener("click",openSettings);
+
+document.querySelectorAll("[data-close]").forEach(button=>{
+
+button.addEventListener("click",()=>{
+closeModal(button.dataset.close);
+});
+
+});
+
+document.querySelectorAll(".modal").forEach(modal=>{
+
+modal.addEventListener("click",event=>{
+
+if(event.target === modal){
+closeModal(modal.id);
+}
+
+});
+
+});
+
+$("createBannerBtn").addEventListener("click",createBanner);
+$("saveBannerBtn").addEventListener("click",saveBanner);
+
+$("logoutBtn").addEventListener("click",()=>{
+
+if(confirm("Are you sure you want to sign out?")){
+forceLogout();
+}
+
+});
+
+$("deniedLogout").addEventListener("click",()=>{
+forceLogout();
+});
+
+$("refreshBtn").addEventListener("click",async()=>{
+
+if(!dashboardReady) return;
+
+const button = $("refreshBtn");
+
+button.style.pointerEvents = "none";
+
+try{
+
+await loadDashboard();
+
+toast("Dashboard refreshed.");
+
+}catch(error){
+
+toast("Unable to refresh dashboard.","error");
+
+}finally{
+
+button.style.pointerEvents = "";
+
+}
+
+});
+
+$("trendRange").addEventListener("change",event=>{
+
+loadTrends(Number(event.target.value));
+
+});
+
+
+/* ======================================
+   SESSION EVENTS
+====================================== */
+
+client.auth.onAuthStateChange((event,session)=>{
+
+if(event === "SIGNED_OUT"){
+
+window.location.replace(LOGIN_URL);
+
+return;
+
+}
+
+if(event === "TOKEN_REFRESHED" && !session){
+
+forceLogout("Your administrator session has expired.");
+
+}
+
+});
+
+
+/* ======================================
+   START
+====================================== */
+
+if(window.lucide){
+lucide.createIcons();
+}
+
+initializeAdmin();
+
+</script>
+
+</body>
+</html>
