@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7faf8">
+<title>Withdrawals | Iyal Surveys Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
+<style>
+:root{
+  --green:#0a8a4a;
+  --green-dark:#08733e;
+  --green-light:#eaf7ef;
+  --bg:#f7faf8;
+  --white:#fff;
+  --text:#17251d;
+  --muted:#78847d;
+  --border:#e7ece8;
+  --red:#dc3545;
+  --red-light:#fff0f1;
+  --orange:#d97706;
+  --orange-light:#fff7e8;
+  --blue:#2563eb;
+  --blue-light:#eff6ff;
+  --shadow:0 4px 18px rgba(20,50,30,.045);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.layout{min-height:100vh}
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:255px;
+  height:100vh;
+  height:100dvh;
+  background:#fff;
+  border-right:1px solid var(--border);
+  z-index:90;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#dce5df transparent;
+  transition:transform .25s ease;
+}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{
+  background:#dce5df;
+  border-radius:10px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:23px 21px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.brand-icon{
+  width:39px;
+  height:39px;
+  background:var(--green);
+  color:white;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  font-weight:800;
+}
+.brand-name{font-size:17px;font-weight:800}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.nav-section{
+  padding:22px 13px 8px;
+  color:#9aa49e;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.nav{
+  padding:0 11px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.nav a,.nav button{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 13px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#647168;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  text-align:left;
+  transition:.2s;
+}
+.nav a:hover,.nav button:hover{
+  background:#f4f8f5;
+  color:var(--green);
+}
+.nav a.active{
+  background:var(--green-light);
+  color:var(--green-dark);
+}
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:17px;
+}
+.sidebar-bottom{
+  margin-top:auto;
+  padding:16px;
+  border-top:1px solid var(--border);
+  flex-shrink:0;
+}
+.admin-profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.admin-avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--green-light);
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  flex-shrink:0;
+}
+.admin-name{
+  font-size:12px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+.admin-role{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+.logout-btn{
+  width:100%;
+  padding:10px;
+  background:#fff5f5;
+  color:#c03945;
+  border:1px solid #ffe2e4;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+}
+/* OVERLAY */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(10,20,14,.42);
+  z-index:80;
+  display:none;
+}
+.overlay.show{display:block}
+/* MAIN */
+.main{
+  margin-left:255px;
+  min-height:100vh;
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  min-height:76px;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 28px;
+}
+.top-left{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+.menu-btn{
+  display:none;
+  width:39px;
+  height:39px;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:9px;
+  font-size:19px;
+}
+.page-title{
+  font-size:19px;
+  font-weight:800;
+}
+.page-subtitle{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+.top-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.secure-pill{
+  background:var(--green-light);
+  color:var(--green-dark);
+  padding:8px 11px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+}
+.refresh-btn{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:8px;
+  padding:10px 13px;
+  color:var(--text);
+  font-size:12px;
+  font-weight:700;
+}
+.content{
+  padding:26px 28px 50px;
+  max-width:1600px;
+  margin:auto;
+}
+/* PAGE HEADER */
+.heading-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  margin-bottom:22px;
+}
+.heading-row h2{
+  margin:0;
+  font-size:21px;
+  font-weight:800;
+}
+.heading-row p{
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+/* SUMMARY */
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:24px;
+}
+.summary-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.summary-label{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+}
+.summary-value{
+  font-size:25px;
+  font-weight:800;
+  margin-top:11px;
+}
+.summary-note{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+.summary-card.pending .summary-value{color:var(--orange)}
+.summary-card.approved .summary-value{color:var(--blue)}
+.summary-card.paid .summary-value{color:var(--green)}
+.summary-card.declined .summary-value{color:var(--red)}
+/* PANEL */
+.panel{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.panel-top{
+  padding:19px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.panel-title{
+  font-size:14px;
+  font-weight:800;
+}
+.panel-description{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+.search-box{
+  width:min(290px,100%);
+  position:relative;
+}
+.search-box input{
+  width:100%;
+  padding:11px 13px 11px 35px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+  font-size:12px;
+  background:#fff;
+}
+.search-box input:focus{border-color:var(--green)}
+.search-icon{
+  position:absolute;
+  left:12px;
+  top:10px;
+  color:var(--muted);
+}
+/* TABS */
+.tabs{
+  display:flex;
+  gap:5px;
+  padding:0 20px;
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+.tab{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:15px 13px;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+}
+.tab.active{
+  color:var(--green);
+  border-bottom-color:var(--green);
+}
+.tab-count{
+  display:inline-block;
+  margin-left:5px;
+  padding:3px 6px;
+  border-radius:20px;
+  background:#f0f3f1;
+  font-size:9px;
+}
+/* TABLE */
+.table-wrap{width:100%;overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:850px;
+}
+th{
+  padding:13px 17px;
+  background:#fafcfb;
+  color:#87928b;
+  text-align:left;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  border-bottom:1px solid var(--border);
+}
+td{
+  padding:15px 17px;
+  border-bottom:1px solid #f0f3f1;
+  font-size:11px;
+  vertical-align:middle;
+}
+tbody tr:hover{background:#fbfdfb}
+.user-cell{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:155px;
+}
+.user-avatar{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--green-light);
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.user-name{font-weight:700;font-size:11px}
+.user-email{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+.amount{
+  font-size:13px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.method{
+  font-weight:700;
+  text-transform:capitalize;
+}
+.date{
+  color:#59665e;
+  line-height:1.6;
+  white-space:nowrap;
+}
+.status{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 9px;
+  border-radius:20px;
+  font-size:9px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.status.pending{background:var(--orange-light);color:#a45d00}
+.status.approved{background:var(--blue-light);color:#1d4ed8}
+.status.paid{background:var(--green-light);color:var(--green-dark)}
+.status.declined{background:var(--red-light);color:#c52c3b}
+.action-group{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.small-btn{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:7px;
+  padding:7px 9px;
+  font-size:10px;
+  font-weight:700;
+}
+.small-btn:hover{background:#f7faf8}
+.small-btn.view{color:var(--blue)}
+.small-btn.approve{color:var(--green);border-color:#ccebd7}
+.small-btn.decline{color:var(--red);border-color:#f5d3d7}
+.small-btn.paid{color:var(--green);border-color:#ccebd7}
+/* REVIEW COUNTDOWN */
+.countdown{
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+  line-height:1.6;
+}
+.countdown.normal{color:var(--green)}
+.countdown.warning{color:#c0392b}
+.countdown.overdue{color:#c0392b}
+.warning-label{
+  display:block;
+  font-size:9px;
+  font-weight:800;
+}
+/* EMPTY / LOADING */
+.state{
+  padding:55px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.state-icon{font-size:28px;margin-bottom:12px}
+.spinner{
+  width:22px;
+  height:22px;
+  border:3px solid #e6eee8;
+  border-top-color:var(--green);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* PAGINATION */
+.pagination{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:15px 20px;
+  border-top:1px solid var(--border);
+  font-size:11px;
+  color:var(--muted);
+}
+.page-controls{display:flex;gap:7px}
+.page-controls button{
+  padding:8px 12px;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:700;
+}
+/* MODALS */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:150;
+  background:rgba(10,20,14,.52);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  overflow-y:auto;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:100%;
+  max-width:570px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:#fff;
+  border-radius:15px;
+  box-shadow:0 20px 70px rgba(0,0,0,.18);
+  padding:22px;
+  margin:auto;
+}
+.modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+.modal-header h3{margin:0;font-size:16px;font-weight:800}
+.close-btn{
+  border:0;
+  background:#f1f4f2;
+  width:31px;
+  height:31px;
+  border-radius:8px;
+  font-size:17px;
+}
+.detail-section{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:13px;
+}
+.detail-heading{
+  font-size:10px;
+  font-weight:800;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  margin-bottom:12px;
+}
+.detail-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  padding:8px 0;
+  border-bottom:1px solid #f0f3f1;
+  font-size:11px;
+}
+.detail-row:last-child{border-bottom:0}
+.detail-key{color:var(--muted);flex-shrink:0}
+.detail-value{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.copy-btn{
+  margin-left:5px;
+  padding:4px 7px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:#fff;
+  font-size:9px;
+}
+.json-box{
+  white-space:pre-wrap;
+  word-break:break-word;
+  background:#f7faf8;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+  font-size:10px;
+  line-height:1.6;
+  color:#425047;
+  max-height:220px;
+  overflow:auto;
+}
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.btn{
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  font-size:11px;
+  font-weight:800;
+}
+.btn-secondary{background:#f0f3f1;color:#526057}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.form-label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  margin:15px 0 7px;
+}
+.form-input{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+  font-size:12px;
+  resize:vertical;
+}
+.form-input:focus{border-color:var(--green)}
+/* TOAST */
+.toast-container{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:250;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.toast{
+  background:#17251d;
+  color:#fff;
+  padding:13px 16px;
+  border-radius:9px;
+  font-size:11px;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+  max-width:330px;
+  animation:toastIn .2s ease;
+}
+.toast.error{background:#a92230}
+.toast.success{background:#08733e}
+@keyframes toastIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+/* MOBILE CARDS */
+.mobile-list{display:none}
+.withdrawal-card{
+  border-bottom:1px solid var(--border);
+  padding:16px;
+}
+.withdrawal-card:last-child{border-bottom:0}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+.card-user{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+.card-info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin:15px 0;
+}
+.card-info-label{
+  color:var(--muted);
+  font-size:9px;
+  margin-bottom:5px;
+}
+.card-info-value{
+  font-size:11px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+.card-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.card-bottom .action-group{justify-content:flex-end}
+/* RESPONSIVE */
+@media(max-width:1150px){
+  .summary-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:850px){
+  .sidebar{
+    transform:translateX(-100%);
+    width:min(285px,85vw);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-btn{display:block}
+  .topbar{padding:13px 16px}
+  .content{padding:22px 16px 40px}
+  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heading-row h2{font-size:19px}
+}
+@media(max-width:600px){
+  .secure-pill{display:none}
+  .topbar{min-height:66px}
+  .page-title{font-size:16px}
+  .page-subtitle{font-size:10px}
+  .refresh-btn{padding:9px 10px}
+  .content{padding:19px 12px 35px}
+  .summary-grid{gap:9px}
+  .summary-card{padding:13px}
+  .summary-value{font-size:22px}
+  .summary-label{font-size:10px}
+  .heading-row{margin-bottom:17px}
+  .heading-row h2{font-size:18px}
+  .panel-top{padding:15px}
+  .search-box{width:100%}
+  .tabs{padding:0 10px}
+  .tab{padding:13px 10px}
+  .table-wrap{display:none}
+  .mobile-list{display:block}
+  .pagination{padding:13px 12px;font-size:10px}
+  .modal{padding:10px;align-items:flex-end}
+  .modal-box{
+    max-height:88dvh;
+    padding:17px;
+    border-radius:15px 15px 10px 10px;
+  }
+  .toast-container{right:10px;left:10px;bottom:10px}
+  .toast{max-width:none}
+}
+@media(max-width:360px){
+  .summary-grid{grid-template-columns:1fr 1fr}
+  .summary-value{font-size:20px}
+  .card-info{gap:10px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .sidebar{
+    height:100vh;
+    height:100dvh;
+    overflow-y:auto;
+  }
+  .modal-box{max-height:85dvh}
+}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">I</div>
+    <div>
+      <div class="brand-name">Iyal Surveys</div>
+      <div class="brand-sub">Administration</div>
+    </div>
+  </div>
+  <div class="nav-section">MAIN MENU</div>
+  <nav class="nav">
+    <a href="a-index.html">
+      <span class="nav-icon">▦</span> Dashboard
+    </a>
+    <a href="a-users.html" data-permission="users.view">
+      <span class="nav-icon">♙</span> Users
+    </a>
+    <a href="a-withdrawals.html" class="active" data-permission="withdrawals.view">
+      <span class="nav-icon">⇄</span> Withdrawals
+    </a>
+    <a href="a-surveys.html" data-permission="surveys.view">
+      <span class="nav-icon">▤</span> Surveys
+    </a>
+    <a href="a-rewards.html" data-permission="rewards.view">
+      <span class="nav-icon">♧</span> Rewards
+    </a>
+    <a href="a-security.html" data-permission="security.view">
+      <span class="nav-icon">◈</span> Security
+    </a>
+    <a href="a-index.html#activity" data-permission="audit.view">
+      <span class="nav-icon">◷</span> Admin Activity
+    </a>
+  </nav>
+  <div class="nav-section">ACCOUNT</div>
+  <nav class="nav">
+    <a href="a-index.html">
+      <span class="nav-icon">⚙</span> Settings
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="admin-profile">
+      <div class="admin-avatar" id="adminAvatar">A</div>
+      <div style="min-width:0">
+        <div class="admin-name" id="adminName">Administrator</div>
+        <div class="admin-role" id="adminRole">Admin account</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="logout()">↪ Sign out</button>
+  </div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
+      <div>
+        <div class="page-title">Withdrawals</div>
+        <div class="page-subtitle">Manage and review user withdrawal requests</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="secure-pill">● Secure Admin Session</div>
+      <button class="refresh-btn" id="refreshBtn" onclick="refreshAll()">↻ Refresh</button>
+    </div>
+  </header>
+  <section class="content">
+    <div class="heading-row">
+      <div>
+        <h2>Withdrawal Management</h2>
+        <p>Review requests, verify payment details and manage payment status.</p>
+      </div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card pending">
+        <div class="summary-label">Pending Requests</div>
+        <div class="summary-value" id="sumPending">—</div>
+        <div class="summary-note">Awaiting review</div>
+      </div>
+      <div class="summary-card approved">
+        <div class="summary-label">Approved · Unpaid</div>
+        <div class="summary-value" id="sumApproved">—</div>
+        <div class="summary-note">Awaiting payment</div>
+      </div>
+      <div class="summary-card paid">
+        <div class="summary-label">Paid Withdrawals</div>
+        <div class="summary-value" id="sumPaid">—</div>
+        <div class="summary-note">Marked as paid</div>
+      </div>
+      <div class="summary-card declined">
+        <div class="summary-label">Declined</div>
+        <div class="summary-value" id="sumDeclined">—</div>
+        <div class="summary-note">Declined requests</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">All Requests</div>
+        <div class="summary-value" id="sumAll">—</div>
+        <div class="summary-note">Total withdrawal records</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-top">
+        <div>
+          <div class="panel-title">Withdrawal Requests</div>
+          <div class="panel-description" id="resultDescription">Loading withdrawal records...</div>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search user, email or full ID..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="pending">
+          Pending <span class="tab-count" id="tabPending">0</span>
+        </button>
+        <button class="tab" data-tab="approved">
+          Approved – Awaiting Payment <span class="tab-count" id="tabApproved">0</span>
+        </button>
+        <button class="tab" data-tab="paid">
+          Paid <span class="tab-count" id="tabPaid">0</span>
+        </button>
+        <button class="tab" data-tab="declined">
+          Declined <span class="tab-count" id="tabDeclined">0</span>
+        </button>
+        <button class="tab" data-tab="all">
+          All <span class="tab-count" id="tabAll">0</span>
+        </button>
+      </div>
+      <div id="tableContent">
+        <div class="state">
+          <div class="spinner"></div>
+          Loading withdrawals...
+        </div>
+      </div>
+      <div class="pagination">
+        <div id="pageInfo">Page 1</div>
+        <div class="page-controls">
+          <button id="prevBtn" onclick="changePage(-1)" disabled>← Previous</button>
+          <button id="nextBtn" onclick="changePage(1)" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- DETAILS MODAL -->
+<div class="modal" id="detailsModal" onclick="outsideClose(event,'detailsModal')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Withdrawal Details</h3>
+      <button class="close-btn" onclick="closeModal('detailsModal')">×</button>
+    </div>
+    <div id="detailsContent">
+      <div class="state">Loading details...</div>
+    </div>
+  </div>
+</div>
+<!-- DECLINE MODAL -->
+<div class="modal" id="declineModal" onclick="outsideClose(event,'declineModal')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Decline Withdrawal</h3>
+      <button class="close-btn" onclick="closeModal('declineModal')">×</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6">
+      Provide a clear reason for declining this request. The existing database refund trigger will handle the refund.
+    </p>
+    <label class="form-label" for="declineReason">Reason for declining</label>
+    <textarea
+      class="form-input"
+      id="declineReason"
+      rows="4"
+      maxlength="1000"
+      placeholder="Enter the reason..."
+    ></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('declineModal')">Cancel</button>
+      <button class="btn btn-red" id="confirmDeclineBtn" onclick="confirmDecline()">Confirm Decline</button>
+    </div>
+  </div>
+</div>
+<!-- CONFIRM MODAL -->
+<div class="modal" id="confirmModal" onclick="outsideClose(event,'confirmModal')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <button class="close-btn" onclick="closeModal('confirmModal')">×</button>
+    </div>
+    <div id="confirmMessage" style="font-size:12px;line-height:1.7;color:#59665e"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('confirmModal')">Cancel</button>
+      <button class="btn btn-green" id="confirmActionBtn" onclick="executeConfirmedAction()">Confirm</button>
+    </div>
+  </div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<script>
+"use strict";
+/* =========================================
+   CONFIGURATION
+========================================= */
+const SUPABASE_URL = "https://xkshzlfducmnglxfnxzk.supabase.co";
+const SUPABASE_KEY =
+"sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg";
+const ADMIN_AUTH_URL =
+SUPABASE_URL + "/functions/v1/admin-auth";
+const WITHDRAWALS_URL =
+SUPABASE_URL + "/functions/v1/admin-withdrawals";
+const LOGIN_PAGE = "a-login.html";
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth:{
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:false,
+      flowType:"pkce"
+    }
+  }
+);
+/* =========================================
+   STATE
+========================================= */
+let currentTab = "pending";
+let currentPage = 1;
+let currentLimit = 25;
+let totalPages = 1;
+let currentSearch = "";
+let adminData = null;
+let adminPermissions = new Set();
+let withdrawalCache = [];
+let pendingAction = null;
+let declineWithdrawalId = null;
+let searchTimer = null;
+let isLoading = false;
+/* =========================================
+   PERMISSION HELPERS
+========================================= */
+function isSuperAdmin(){
+  return adminPermissions.has("*");
+}
+function canViewWithdrawals(){
+  return (
+    isSuperAdmin() ||
+    adminPermissions.has("withdrawals.view") ||
+    adminPermissions.has("withdrawals.manage")
+  );
+}
+function canManageWithdrawals(){
+  return (
+    isSuperAdmin() ||
+    adminPermissions.has("withdrawals.manage")
+  );
+}
+/* =========================================
+   HELPERS
+========================================= */
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+function formatMoney(value){
+  const amount = Number(value);
+  if(!Number.isFinite(amount)) return "₦0";
+  return "₦" + amount.toLocaleString("en-NG",{
+    minimumFractionDigits:0,
+    maximumFractionDigits:2
+  });
+}
+function formatDate(value){
+  if(!value) return "—";
+  const date = new Date(value);
+  if(Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("en-NG",{
+    day:"numeric",
+    month:"short",
+    year:"numeric"
+  });
+}
+function formatDateTime(value){
+  if(!value) return "—";
+  const date = new Date(value);
+  if(Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleString("en-NG",{
+    day:"numeric",
+    month:"short",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+function normalizeStatus(value){
+  return String(value || "").trim().toLowerCase();
+}
+function getMethod(value){
+  const method = String(value || "").toLowerCase();
+  if(method === "bank") return "Bank Transfer";
+  if(method === "airtime") return "Airtime";
+  return value ? String(value) : "Unknown";
+}
+function getInitials(name){
+  const parts = String(name || "User").trim().split(/\s+/);
+  return parts.slice(0,2).map(part => part[0] || "").join("").toUpperCase();
+}
+function showToast(message,type="success"){
+  const container = document.getElementById("toastContainer");
+  const toast = document.createElement("div");
+  toast.className = "toast " + type;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(),4000);
+}
+function setButtonLoading(button,loading,text){
+  if(!button) return;
+  if(loading){
+    if(!button.dataset.originalText){
+      button.dataset.originalText = button.textContent;
+    }
+    button.textContent = text || "Please wait...";
+    button.disabled = true;
+  }else{
+    button.textContent =
+      button.dataset.originalText || button.textContent;
+    delete button.dataset.originalText;
+    button.disabled = false;
+  }
+}
+function showState(message,loading=false){
+  document.getElementById("tableContent").innerHTML = `
+    <div class="state">
+      ${loading ? '<div class="spinner"></div>' : '<div class="state-icon">ⓘ</div>'}
+      ${escapeHTML(message)}
+    </div>
+  `;
+}
+function openModal(id){
+  document.getElementById(id).classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove("show");
+  if(!document.querySelector(".modal.show")){
+    document.body.style.overflow = "";
+  }
+}
+function outsideClose(event,id){
+  if(event.target.id === id){
+    closeModal(id);
+  }
+}
+function copyText(value){
+  if(!value) return;
+  const text = String(value);
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text)
+      .then(() => showToast("Copied to clipboard"))
+      .catch(() => fallbackCopy(text));
+  }else{
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text){
+  const input = document.createElement("textarea");
+  input.value = text;
+  input.style.position = "fixed";
+  input.style.opacity = "0";
+  document.body.appendChild(input);
+  input.select();
+  try{
+    document.execCommand("copy");
+    showToast("Copied to clipboard");
+  }catch{
+    showToast("Could not copy this value","error");
+  }
+  input.remove();
+}
+/* =========================================
+   SIDEBAR
+========================================= */
+function toggleSidebar(){
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+}
+function closeSidebar(){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+document.querySelectorAll(".sidebar a").forEach(link => {
+  link.addEventListener("click",closeSidebar);
+});
+window.addEventListener("resize",() => {
+  if(window.innerWidth > 850){
+    closeSidebar();
+  }
+});
+/* =========================================
+   AUTHENTICATION
+========================================= */
+async function callAdminAuth(body){
+  const {data:{session},error} = await client.auth.getSession();
+  if(error || !session?.access_token){
+    throw new Error("SESSION_EXPIRED");
+  }
+  const response = await fetch(ADMIN_AUTH_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_KEY,
+      "Authorization":"Bearer " + session.access_token
+    },
+    body:JSON.stringify(body),
+    cache:"no-store"
+  });
+  let result;
+  try{
+    result = await response.json();
+  }catch{
+    throw new Error("INVALID_AUTH_RESPONSE");
+  }
+  if(!response.ok || result.success === false){
+    throw new Error(result.error || "ADMIN_AUTH_FAILED");
+  }
+  return result.data ?? result;
+}
+async function initializeAdmin(){
+  try{
+    const {data:{session}} = await client.auth.getSession();
+    if(!session?.access_token){
+      location.replace(LOGIN_PAGE);
+      return false;
+    }
+    const result = await callAdminAuth({
+      action:"session"
+    });
+    adminData = result.admin || result.data?.admin || null;
+    if(!adminData){
+      throw new Error("ADMIN_SESSION_NOT_FOUND");
+    }
+    const permissions =
+      result.permissions ||
+      adminData.permissions ||
+      [];
+    adminPermissions = new Set(
+      Array.isArray(permissions) ? permissions : []
+    );
+    const roles =
+      result.roles ||
+      adminData.roles ||
+      [];
+    const isSuper =
+      adminData.isSuperAdmin === true ||
+      adminData.is_super_admin === true ||
+      (Array.isArray(roles) && roles.includes("super_admin"));
+    if(isSuper){
+      adminPermissions.add("*");
+    }
+    if(!canViewWithdrawals()){
+      document.getElementById("tableContent").innerHTML = `
+        <div class="state">
+          <div class="state-icon">🔒</div>
+          You do not have permission to view withdrawals.
+        </div>
+      `;
+      showToast("Permission denied","error");
+      return false;
+    }
+    const email =
+      adminData.email ||
+      session.user.email ||
+      "Administrator";
+    document.getElementById("adminName").textContent = email;
+    document.getElementById("adminAvatar").textContent =
+      getInitials(email);
+    document.getElementById("adminRole").textContent =
+      Array.isArray(roles) && roles.length
+        ? roles.join(", ").replace(/_/g," ")
+        : "Administrator";
+    applyNavigationPermissions();
+    return true;
+  }catch(error){
+    console.error("Admin initialization:",error);
+    if(
+      error.message === "SESSION_EXPIRED" ||
+      error.message === "INVALID_TOKEN" ||
+      error.message === "UNAUTHORIZED" ||
+      error.message === "ADMIN_SESSION_NOT_FOUND"
+    ){
+      await client.auth.signOut();
+      location.replace(LOGIN_PAGE);
+      return false;
+    }
+    showState("Unable to verify your admin session. Please sign in again.");
+    showToast("Admin session verification failed","error");
+    return false;
+  }
+}
+function applyNavigationPermissions(){
+  document.querySelectorAll("[data-permission]").forEach(link => {
+    const permission = link.dataset.permission;
+    if(
+      isSuperAdmin() ||
+      adminPermissions.has(permission)
+    ){
+      link.style.display = "flex";
+    }else{
+      link.style.display = "none";
+    }
+  });
+}
+async function logout(){
+  const confirmed = confirm("Are you sure you want to sign out?");
+  if(!confirmed) return;
+  await client.auth.signOut();
+  location.replace(LOGIN_PAGE);
+}
+/* =========================================
+   WITHDRAWALS API
+========================================= */
+async function callWithdrawals(body){
+  const {data:{session},error} = await client.auth.getSession();
+  if(error || !session?.access_token){
+    location.replace(LOGIN_PAGE);
+    throw new Error("SESSION_EXPIRED");
+  }
+  const response = await fetch(WITHDRAWALS_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_KEY,
+      "Authorization":"Bearer " + session.access_token
+    },
+    body:JSON.stringify(body),
+    cache:"no-store"
+  });
+  let result;
+  try{
+    result = await response.json();
+  }catch{
+    throw new Error("INVALID_SERVER_RESPONSE");
+  }
+  if(!response.ok || result.success !== true){
+    const message = result.error || "REQUEST_FAILED";
+    if(
+      response.status === 401 ||
+      message === "SESSION_EXPIRED" ||
+      message === "INVALID_TOKEN" ||
+      message === "UNAUTHORIZED"
+    ){
+      await client.auth.signOut();
+      location.replace(LOGIN_PAGE);
+    }
+    throw new Error(message);
+  }
+  return result.data;
+}
+/* =========================================
+   SUMMARY
+========================================= */
+async function loadSummary(){
+  try{
+    const data = await callWithdrawals({
+      action:"summary"
+    });
+    document.getElementById("sumPending").textContent = data.pending ?? 0;
+    document.getElementById("sumApproved").textContent = data.approved ?? 0;
+    document.getElementById("sumPaid").textContent = data.paid ?? 0;
+    document.getElementById("sumDeclined").textContent = data.declined ?? 0;
+    document.getElementById("sumAll").textContent = data.all ?? 0;
+    document.getElementById("tabPending").textContent = data.pending ?? 0;
+    document.getElementById("tabApproved").textContent = data.approved ?? 0;
+    document.getElementById("tabPaid").textContent = data.paid ?? 0;
+    document.getElementById("tabDeclined").textContent = data.declined ?? 0;
+    document.getElementById("tabAll").textContent = data.all ?? 0;
+  }catch(error){
+    console.error("Summary error:",error);
+    showToast("Could not load withdrawal summary","error");
+  }
+}
+/* =========================================
+   LIST WITHDRAWALS
+========================================= */
+async function loadWithdrawals(){
+  if(isLoading) return;
+  isLoading = true;
+  showState("Loading withdrawal records...",true);
+  try{
+    const data = await callWithdrawals({
+      action:"list",
+      tab:currentTab,
+      page:currentPage,
+      limit:currentLimit,
+      search:currentSearch
+    });
+    withdrawalCache = Array.isArray(data.items)
+      ? data.items
+      : [];
+    totalPages = Math.max(
+      1,
+      Number(data.total_pages) || 1
+    );
+    renderWithdrawals(withdrawalCache);
+    document.getElementById("resultDescription").textContent =
+      `${Number(data.total || 0).toLocaleString()} withdrawal record(s) found`;
+    document.getElementById("pageInfo").textContent =
+      `Page ${data.page || currentPage} of ${totalPages}`;
+    document.getElementById("prevBtn").disabled =
+      currentPage <= 1;
+    document.getElementById("nextBtn").disabled =
+      currentPage >= totalPages;
+  }catch(error){
+    console.error("Withdrawal list error:",error);
+    showState(
+      error.message === "SESSION_EXPIRED"
+        ? "Your session has expired. Redirecting to login..."
+        : "Unable to load withdrawals. Please refresh and try again."
+    );
+    if(error.message !== "SESSION_EXPIRED"){
+      showToast(error.message || "Unable to load withdrawals","error");
+    }
+  }finally{
+    isLoading = false;
+  }
+}
+function changePage(direction){
+  const next = currentPage + direction;
+  if(next < 1 || next > totalPages) return;
+  currentPage = next;
+  loadWithdrawals();
+}
+function selectTab(tab){
+  currentTab = tab;
+  currentPage = 1;
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.tab === tab
+    );
+  });
+  loadWithdrawals();
+}
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click",() => {
+    selectTab(button.dataset.tab);
+  });
+});
+document.getElementById("searchInput").addEventListener("input",event => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    currentSearch = event.target.value.trim();
+    currentPage = 1;
+    loadWithdrawals();
+  },450);
+});
+/* =========================================
+   REVIEW COUNTDOWN
+========================================= */
+function getReviewCountdown(createdAt){
+  const start = new Date(createdAt).getTime();
+  if(!Number.isFinite(start)){
+    return {
+      text:"Date unavailable",
+      className:"warning",
+      label:""
+    };
+  }
+  const elapsed = Math.max(0,Date.now() - start);
+  const elapsedDays = Math.floor(elapsed / 86400000);
+  const daysRemaining = 10 - elapsedDays;
+  if(elapsedDays >= 10){
+    return {
+      text:`${elapsedDays}/10 days elapsed`,
+      className:"overdue",
+      label:"OVERDUE"
+    };
+  }
+  if(elapsedDays >= 7){
+    return {
+      text:`${elapsedDays}/10 days elapsed`,
+      className:"warning",
+      label:"REVIEW WARNING"
+    };
+  }
+  return {
+    text:`${daysRemaining} day(s) remaining`,
+    className:"normal",
+    label:""
+  };
+}
+/* =========================================
+   USER DISPLAY
+========================================= */
+function userInfo(row){
+  const user = row.user || {};
+  const name = user.name || user.username || "Unknown User";
+  const email = user.email || "No email available";
+  return {user,name,email};
+}
+function getStatusClass(status){
+  const normalized = normalizeStatus(status);
+  if(normalized === "pending") return "pending";
+  if(normalized === "paid") return "paid";
+  if(normalized === "declined" || normalized === "rejected") return "declined";
+  return "approved";
+}
+function statusLabel(status){
+  const normalized = normalizeStatus(status);
+  if(normalized === "approved") return "Approved · Unpaid";
+  if(normalized === "paid") return "Paid";
+  if(normalized === "declined") return "Declined";
+  if(normalized === "pending") return "Pending";
+  return normalized || "Unknown";
+}
+/* =========================================
+   RENDER TABLE AND MOBILE CARDS
+========================================= */
+function renderWithdrawals(rows){
+  if(!rows.length){
+    showState(
+      currentSearch
+        ? "No withdrawals matched your search."
+        : "There are no withdrawals in this section."
+    );
+    return;
+  }
+  const canManage = canManageWithdrawals();
+  const desktopRows = rows.map(row => {
+    const {name,email} = userInfo(row);
+    const status = normalizeStatus(row.status);
+    const countdown = getReviewCountdown(row.created_at);
+    let actionButtons = `
+      <button class="small-btn view" onclick="viewDetails('${row.id}')">View</button>
+    `;
+    if(status === "pending" && canManage){
+      actionButtons += `
+        <button class="small-btn approve" onclick="askApprove('${row.id}')">Approve</button>
+        <button class="small-btn decline" onclick="askDecline('${row.id}')">Decline</button>
+      `;
+    }
+    if(
+      status === "approved" &&
+      canManage &&
+      !row.paid_at &&
+      !row.paid_by
+    ){
+      actionButtons += `
+        <button class="small-btn paid" onclick="askPaid('${row.id}')">Mark Paid</button>
+      `;
+    }
+    const countdownHTML =
+      status === "pending" || status === "approved"
+        ? `
+          <div class="countdown ${countdown.className}">
+            ${countdown.label ? `<span class="warning-label">${countdown.label}</span>` : ""}
+            ${escapeHTML(countdown.text)}
+          </div>
+        `
+        : "—";
+    return `
+      <tr>
+        <td>
+          <div class="user-cell">
+            <div class="user-avatar">${escapeHTML(getInitials(name))}</div>
+            <div>
+              <div class="user-name">${escapeHTML(name)}</div>
+              <div class="user-email">${escapeHTML(email)}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="amount">${formatMoney(row.amount)}</div>
+        </td>
+        <td>
+          <div class="method">${escapeHTML(getMethod(row.type))}</div>
+        </td>
+        <td>
+          <div class="date">${escapeHTML(formatDateTime(row.created_at))}</div>
+        </td>
+        <td>
+          <span class="status ${getStatusClass(status)}">
+            ${escapeHTML(statusLabel(status))}
+          </span>
+        </td>
+        <td>${countdownHTML}</td>
+        <td>
+          <div class="action-group">${actionButtons}</div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+  const mobileCards = rows.map(row => {
+    const {name,email} = userInfo(row);
+    const status = normalizeStatus(row.status);
+    const countdown = getReviewCountdown(row.created_at);
+    let actionButtons = `
+      <button class="small-btn view" onclick="viewDetails('${row.id}')">View Details</button>
+    `;
+    if(status === "pending" && canManage){
+      actionButtons += `
+        <button class="small-btn approve" onclick="askApprove('${row.id}')">Approve</button>
+        <button class="small-btn decline" onclick="askDecline('${row.id}')">Decline</button>
+      `;
+    }
+    if(
+      status === "approved" &&
+      canManage &&
+      !row.paid_at &&
+      !row.paid_by
+    ){
+      actionButtons += `
+        <button class="small-btn paid" onclick="askPaid('${row.id}')">Mark Paid</button>
+      `;
+    }
+    const countdownHTML =
+      status === "pending" || status === "approved"
+        ? `
+          <div class="countdown ${countdown.className}">
+            ${countdown.label ? `<span class="warning-label">${countdown.label}</span>` : ""}
+            ${escapeHTML(countdown.text)}
+          </div>
+        `
+        : "—";
+    return `
+      <div class="withdrawal-card">
+        <div class="card-top">
+          <div class="card-user">
+            <div class="user-avatar">${escapeHTML(getInitials(name))}</div>
+            <div style="min-width:0">
+              <div class="user-name">${escapeHTML(name)}</div>
+              <div class="user-email">${escapeHTML(email)}</div>
+            </div>
+          </div>
+          <span class="status ${getStatusClass(status)}">
+            ${escapeHTML(statusLabel(status))}
+          </span>
+        </div>
+        <div style="font-size:20px;font-weight:800;margin-top:15px">
+          ${formatMoney(row.amount)}
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-info-label">METHOD</div>
+            <div class="card-info-value">${escapeHTML(getMethod(row.type))}</div>
+          </div>
+          <div>
+            <div class="card-info-label">REQUEST DATE</div>
+            <div class="card-info-value">${escapeHTML(formatDateTime(row.created_at))}</div>
+          </div>
+          <div>
+            <div class="card-info-label">REVIEW PERIOD</div>
+            <div class="card-info-value">${countdownHTML}</div>
+          </div>
+          <div>
+            <div class="card-info-label">REFERENCE</div>
+            <div class="card-info-value">${escapeHTML(String(row.id).slice(0,8))}...</div>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div style="font-size:10px;color:var(--muted)">
+            Withdrawal request
+          </div>
+          <div class="action-group">${actionButtons}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("tableContent").innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Requested</th>
+            <th>Status</th>
+            <th>Review Period</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>${desktopRows}</tbody>
+      </table>
+    </div>
+    <div class="mobile-list">${mobileCards}</div>
+  `;
+}
+/* =========================================
+   DETAILS
+========================================= */
+function detailRow(label,value,copyValue=null){
+  const safeValue = escapeHTML(value ?? "—");
+  return `
+    <div class="detail-row">
+      <span class="detail-key">${escapeHTML(label)}</span>
+      <span class="detail-value">
+        ${safeValue}
+        ${
+          copyValue
+            ? `<button class="copy-btn" onclick="copyText(${JSON.stringify(String(copyValue))})">Copy</button>`
+            : ""
+        }
+      </span>
+    </div>
+  `;
+}
+function formatPaymentDetails(row){
+  const details = row.details || {};
+  if(typeof details !== "object" || Array.isArray(details)){
+    return `<div class="json-box">${escapeHTML(String(details))}</div>`;
+  }
+  const entries = Object.entries(details);
+  if(!entries.length){
+    return `<div class="state" style="padding:15px">No payment details supplied.</div>`;
+  }
+  return entries.map(([key,value]) => {
+    const printable =
+      typeof value === "object" && value !== null
+        ? JSON.stringify(value)
+        : String(value ?? "");
+    return detailRow(
+      key.replace(/_/g," ").replace(/\b\w/g,c => c.toUpperCase()),
+      printable,
+      printable
+    );
+  }).join("");
+}
+async function viewDetails(id){
+  openModal("detailsModal");
+  document.getElementById("detailsContent").innerHTML = `
+    <div class="state"><div class="spinner"></div>Loading withdrawal details...</div>
+  `;
+  try{
+    const row = await callWithdrawals({
+      action:"details",
+      withdrawal_id:id
+    });
+    const user = row.user || {};
+    const name = user.name || user.username || "Unknown User";
+    const status = normalizeStatus(row.status);
+    const countdown = getReviewCountdown(row.created_at);
+    const riskHTML = `
+      <div class="detail-section">
+        <div class="detail-heading">Risk Assessment</div>
+        ${detailRow("Risk Score",row.risk_score ?? "Not available")}
+        ${detailRow("Risk Confidence",row.risk_confidence ?? "Not available")}
+        ${detailRow("Risk Decision",row.risk_decision ?? "Not available")}
+        ${detailRow("Risk Reason",row.risk_reason ?? "Not available")}
+        ${detailRow("Risk Checked",formatDateTime(row.risk_checked_at))}
+      </div>
+    `;
+    let paymentHistoryHTML = "";
+    if(row.paid_at || row.paid_by){
+      paymentHistoryHTML = `
+        <div class="detail-section">
+          <div class="detail-heading">Payment Information</div>
+          ${detailRow("Paid At",formatDateTime(row.paid_at))}
+          ${detailRow("Paid By",row.paid_by || "Not available")}
+        </div>
+      `;
+    }
+    let rejectionHTML = "";
+    if(row.rejection_reason){
+      rejectionHTML = `
+        <div class="detail-section">
+          <div class="detail-heading">Decline Reason</div>
+          <div style="font-size:11px;line-height:1.7">
+            ${escapeHTML(row.rejection_reason)}
+          </div>
+        </div>
+      `;
+    }
+    document.getElementById("detailsContent").innerHTML = `
+      <div class="detail-section">
+        <div class="detail-heading">Withdrawal Information</div>
+        ${detailRow("Reference",row.id,row.id)}
+        ${detailRow("Amount",formatMoney(row.amount))}
+        ${detailRow("Method",getMethod(row.type))}
+        ${detailRow("Status",statusLabel(status))}
+        ${detailRow("Requested",formatDateTime(row.created_at))}
+        ${detailRow("Balance at Request",formatMoney(row.balance))}
+        ${detailRow("Review Period",countdown.text)}
+        ${detailRow("Refunded At",formatDateTime(row.refunded_at))}
+      </div>
+      <div class="detail-section">
+        <div class="detail-heading">User Information</div>
+        ${detailRow("Name",name)}
+        ${detailRow("Username",user.username || "—")}
+        ${detailRow("Email",user.email || "—",user.email)}
+        ${detailRow("Phone",user.phone || "—",user.phone)}
+        ${detailRow("WhatsApp",user.whatsapp || "—",user.whatsapp)}
+        ${detailRow("User ID",user.id || row.user_id,row.user_id)}
+      </div>
+      <div class="detail-section">
+        <div class="detail-heading">Payment Details</div>
+        ${formatPaymentDetails(row)}
+      </div>
+      ${riskHTML}
+      ${rejectionHTML}
+      ${paymentHistoryHTML}
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('detailsModal')">Close</button>
+      </div>
+    `;
+  }catch(error){
+    console.error("Details error:",error);
+    document.getElementById("detailsContent").innerHTML = `
+      <div class="state">Unable to load withdrawal details.</div>
+    `;
+    showToast(error.message || "Could not load details","error");
+  }
+}
+/* =========================================
+   APPROVE
+========================================= */
+function askApprove(id){
+  if(!canManageWithdrawals()){
+    showToast("You do not have permission to approve withdrawals","error");
+    return;
+  }
+  const row = withdrawalCache.find(item => item.id === id);
+  if(!row) return;
+  if(normalizeStatus(row.status) !== "pending"){
+    showToast("Only pending withdrawals can be approved","error");
+    return;
+  }
+  const user = row.user || {};
+  const name = user.name || user.username || "this user";
+  pendingAction = {
+    type:"approve",
+    id
+  };
+  document.getElementById("confirmTitle").textContent =
+    "Approve Withdrawal?";
+  document.getElementById("confirmMessage").innerHTML = `
+    You are about to approve a withdrawal request from
+    <strong>${escapeHTML(name)}</strong> for
+    <strong>${formatMoney(row.amount)}</strong>.
+    <br><br>
+    Approval does not mean payment has been completed.
+    This request will move to Approved – Awaiting Payment.
+  `;
+  document.getElementById("confirmActionBtn").textContent =
+    "Approve Request";
+  document.getElementById("confirmActionBtn").className =
+    "btn btn-green";
+  openModal("confirmModal");
+}
+/* =========================================
+   DECLINE
+========================================= */
+function askDecline(id){
+  if(!canManageWithdrawals()){
+    showToast("You do not have permission to decline withdrawals","error");
+    return;
+  }
+  const row = withdrawalCache.find(item => item.id === id);
+  if(!row) return;
+  if(normalizeStatus(row.status) !== "pending"){
+    showToast("Only pending withdrawals can be declined","error");
+    return;
+  }
+  declineWithdrawalId = id;
+  document.getElementById("declineReason").value = "";
+  openModal("declineModal");
+}
+async function confirmDecline(){
+  if(!canManageWithdrawals()){
+    showToast("You do not have permission to decline withdrawals","error");
+    return;
+  }
+  const reason =
+    document.getElementById("declineReason").value.trim();
+  if(!reason){
+    showToast("Please enter a decline reason","error");
+    return;
+  }
+  if(reason.length > 1000){
+    showToast("Reason is too long","error");
+    return;
+  }
+  const button = document.getElementById("confirmDeclineBtn");
+  setButtonLoading(button,true,"Declining...");
+  try{
+    await callWithdrawals({
+      action:"decline",
+      withdrawal_id:declineWithdrawalId,
+      reason
+    });
+    closeModal("declineModal");
+    showToast("Withdrawal declined successfully");
+    await refreshAll();
+  }catch(error){
+    console.error("Decline action:",error);
+    showToast(
+      error.message || "Unable to decline withdrawal",
+      "error"
+    );
+  }finally{
+    setButtonLoading(button,false);
+  }
+}
+/* =========================================
+   MARK PAID
+========================================= */
+function askPaid(id){
+  if(!canManageWithdrawals()){
+    showToast("You do not have permission to mark withdrawals as paid","error");
+    return;
+  }
+  const row = withdrawalCache.find(item => item.id === id);
+  if(!row) return;
+  const status = normalizeStatus(row.status);
+  if(
+    status !== "approved" ||
+    row.paid_at ||
+    row.paid_by
+  ){
+    showToast("This withdrawal is not eligible to be marked paid","error");
+    return;
+  }
+  const user = row.user || {};
+  const name = user.name || user.username || "this user";
+  pendingAction = {
+    type:"mark_paid",
+    id
+  };
+  document.getElementById("confirmTitle").textContent =
+    "Confirm Payment";
+  document.getElementById("confirmMessage").innerHTML = `
+    Confirm that you have actually sent
+    <strong>${formatMoney(row.amount)}</strong>
+    to <strong>${escapeHTML(name)}</strong>.
+    <br><br>
+    Once confirmed, this request will be marked as paid and moved
+    into the Paid history.
+    <br><br>
+    <strong>This action should only be performed after the payment has been completed.</strong>
+  `;
+  document.getElementById("confirmActionBtn").textContent =
+    "Confirm Payment";
+  document.getElementById("confirmActionBtn").className =
+    "btn btn-green";
+  openModal("confirmModal");
+}
+/* =========================================
+   EXECUTE CONFIRMED ACTION
+========================================= */
+async function executeConfirmedAction(){
+  if(!pendingAction) return;
+  if(!canManageWithdrawals()){
+    pendingAction = null;
+    closeModal("confirmModal");
+    showToast("You do not have permission to perform this action","error");
+    return;
+  }
+  const action = pendingAction;
+  const button = document.getElementById("confirmActionBtn");
+  setButtonLoading(button,true,"Processing...");
+  try{
+    if(action.type === "approve"){
+      await callWithdrawals({
+        action:"approve",
+        withdrawal_id:action.id
+      });
+      showToast("Withdrawal approved successfully");
+    }
+    if(action.type === "mark_paid"){
+      await callWithdrawals({
+        action:"mark_paid",
+        withdrawal_id:action.id
+      });
+      showToast("Withdrawal marked as paid");
+    }
+    pendingAction = null;
+    closeModal("confirmModal");
+    await refreshAll();
+  }catch(error){
+    console.error("Withdrawal action:",error);
+    showToast(
+      error.message || "Action could not be completed",
+      "error"
+    );
+  }finally{
+    setButtonLoading(button,false);
+  }
+}
+/* =========================================
+   REFRESH
+========================================= */
+async function refreshAll(){
+  const button = document.getElementById("refreshBtn");
+  setButtonLoading(button,true,"Refreshing...");
+  try{
+    await loadSummary();
+    await loadWithdrawals();
+  }finally{
+    setButtonLoading(button,false);
+  }
+}
+/* =========================================
+   START
+========================================= */
+async function startPage(){
+  const authenticated = await initializeAdmin();
+  if(!authenticated) return;
+  await Promise.all([
+    loadSummary(),
+    loadWithdrawals()
+  ]);
+}
+startPage();
+</script>
+</body>
+</html>
