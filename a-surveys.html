@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7faf8">
 <title>Survey Management | Iyal Surveys</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://unpkg.com/lucide@0.468.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
-
 <style>
 :root{
 --green:#0a8a4a;
@@ -29,7 +26,6 @@
 --shadow:0 4px 18px rgba(20,50,32,.045);
 --sidebar:255px;
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -39,18 +35,14 @@ background:var(--bg);
 color:var(--text);
 font-size:14px;
 }
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .hidden{display:none!important}
-
 .app{min-height:100vh}
-
 .sidebar{
 position:fixed;
-left:0;
-top:0;
-bottom:0;
+left:0;top:0;bottom:0;
 width:var(--sidebar);
 background:#fff;
 border-right:1px solid var(--border);
@@ -60,202 +52,101 @@ display:flex;
 flex-direction:column;
 transition:transform .25s ease;
 }
-
 .brand{
-display:flex;
-align-items:center;
-gap:11px;
-padding:0 10px;
-margin-bottom:35px;
+display:flex;align-items:center;gap:11px;
+padding:0 10px;margin-bottom:35px;
 }
 .brand-mark{
-width:39px;
-height:39px;
-border-radius:12px;
-background:var(--green);
-color:white;
-display:grid;
-place-items:center;
-font-weight:800;
-font-size:20px;
+width:39px;height:39px;border-radius:12px;
+background:var(--green);color:white;
+display:grid;place-items:center;
+font-weight:800;font-size:20px;
 }
 .brand-name{font-size:16px;font-weight:800;letter-spacing:-.5px}
 .brand-sub{font-size:10px;color:var(--muted);margin-top:3px}
-
 .nav-label{
-font-size:10px;
-font-weight:700;
-letter-spacing:1.1px;
-color:#a0aaa3;
-padding:0 12px;
-margin:17px 0 9px;
+font-size:10px;font-weight:700;letter-spacing:1.1px;
+color:#a0aaa3;padding:0 12px;margin:17px 0 9px;
 }
-
 .nav-list{display:flex;flex-direction:column;gap:4px}
-
 .nav-link{
-display:flex;
-align-items:center;
-gap:12px;
-padding:12px;
-border-radius:10px;
-color:#68766d;
-font-weight:600;
-font-size:13px;
-transition:.2s;
-border:0;
-background:transparent;
-width:100%;
-text-align:left;
+display:flex;align-items:center;gap:12px;
+padding:12px;border-radius:10px;
+color:#68766d;font-weight:600;font-size:13px;
+transition:.2s;border:0;background:transparent;
+width:100%;text-align:left;
 }
 .nav-link i{width:18px;height:18px}
 .nav-link:hover{background:#f4f8f5;color:var(--green)}
-.nav-link.active{
-background:var(--green-light);
-color:var(--green-dark);
-}
-
+.nav-link.active{background:var(--green-light);color:var(--green-dark)}
 .sidebar-bottom{margin-top:auto}
 .sidebar-user{
-padding:13px 10px;
-border-top:1px solid var(--border);
-display:flex;
-align-items:center;
-gap:10px;
+padding:13px 10px;border-top:1px solid var(--border);
+display:flex;align-items:center;gap:10px;
 }
 .avatar{
-width:36px;
-height:36px;
-border-radius:50%;
-background:var(--green-light);
-color:var(--green-dark);
-display:grid;
-place-items:center;
-font-weight:800;
-flex-shrink:0;
+width:36px;height:36px;border-radius:50%;
+background:var(--green-light);color:var(--green-dark);
+display:grid;place-items:center;font-weight:800;flex-shrink:0;
 }
 .user-info{min-width:0;flex:1}
 .user-name{
-font-size:12px;
-font-weight:700;
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
+font-size:12px;font-weight:700;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .user-role{font-size:10px;color:var(--muted);margin-top:3px}
-
-.main{
-margin-left:var(--sidebar);
-min-height:100vh;
-}
-
+.main{margin-left:var(--sidebar);min-height:100vh}
 .topbar{
-height:76px;
-background:rgba(255,255,255,.92);
+height:76px;background:rgba(255,255,255,.92);
 border-bottom:1px solid var(--border);
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 32px;
-position:sticky;
-top:0;
-z-index:30;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 32px;position:sticky;top:0;z-index:30;
 backdrop-filter:blur(12px);
 }
 .topbar-left{display:flex;align-items:center;gap:14px}
 .page-heading{font-size:17px;font-weight:800;letter-spacing:-.5px}
 .page-subheading{font-size:11px;color:var(--muted);margin-top:4px}
 .topbar-right{display:flex;align-items:center;gap:12px}
-
 .icon-btn{
-width:38px;height:38px;
-border:1px solid var(--border);
-background:white;
-border-radius:10px;
-display:grid;
-place-items:center;
-color:#65736a;
+width:38px;height:38px;border:1px solid var(--border);
+background:white;border-radius:10px;display:grid;
+place-items:center;color:#65736a;
 }
 .icon-btn:hover{background:#f5f8f6;color:var(--green)}
 .icon-btn i{width:17px;height:17px}
 .mobile-menu{display:none}
-
 .session-pill{
-display:flex;
-align-items:center;
-gap:7px;
-padding:8px 11px;
-border-radius:30px;
-background:var(--green-light);
-color:var(--green-dark);
-font-size:10px;
-font-weight:700;
+display:flex;align-items:center;gap:7px;
+padding:8px 11px;border-radius:30px;
+background:var(--green-light);color:var(--green-dark);
+font-size:10px;font-weight:700;
 }
-.session-dot{
-width:7px;height:7px;border-radius:50%;
-background:var(--green);
-}
-
-.content{
-max-width:1600px;
-margin:auto;
-padding:30px 32px 50px;
-}
-
+.session-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.content{max-width:1600px;margin:auto;padding:30px 32px 50px}
 .welcome{
-display:flex;
-align-items:flex-start;
-justify-content:space-between;
-gap:20px;
-margin-bottom:25px;
+display:flex;align-items:flex-start;justify-content:space-between;
+gap:20px;margin-bottom:25px;
 }
-.welcome h1{
-font-size:24px;
-letter-spacing:-1px;
-margin:0;
-font-weight:800;
-}
-.welcome p{
-color:var(--muted);
-font-size:12px;
-margin:8px 0 0;
-}
+.welcome h1{font-size:24px;letter-spacing:-1px;margin:0;font-weight:800}
+.welcome p{color:var(--muted);font-size:12px;margin:8px 0 0}
 .welcome-date{
-color:var(--muted);
-font-size:11px;
-font-weight:600;
-padding:10px 13px;
-background:white;
-border:1px solid var(--border);
-border-radius:10px;
+color:var(--muted);font-size:11px;font-weight:600;
+padding:10px 13px;background:white;
+border:1px solid var(--border);border-radius:10px;
 }
-
 .stats-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:15px;
-margin-bottom:23px;
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+gap:15px;margin-bottom:23px;
 }
 .stat-card{
-background:white;
-border:1px solid var(--border);
-border-radius:14px;
-padding:19px;
-box-shadow:var(--shadow);
-min-width:0;
+background:white;border:1px solid var(--border);
+border-radius:14px;padding:19px;box-shadow:var(--shadow);min-width:0;
 }
-.stat-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .stat-label{font-size:11px;color:var(--muted);font-weight:600}
 .stat-icon{
-width:35px;height:35px;
-border-radius:10px;
-display:grid;
-place-items:center;
+width:35px;height:35px;border-radius:10px;
+display:grid;place-items:center;
 }
 .stat-icon i{width:17px;height:17px}
 .stat-icon.green{background:#eaf7ef;color:#0a8a4a}
@@ -263,291 +154,154 @@ place-items:center;
 .stat-icon.orange{background:#fff5e7;color:#ce8728}
 .stat-icon.red{background:#fff0f0;color:#d64d4d}
 .stat-value{
-font-size:27px;
-font-weight:800;
-letter-spacing:-1px;
-margin-top:17px;
-overflow:hidden;
-text-overflow:ellipsis;
+font-size:27px;font-weight:800;letter-spacing:-1px;
+margin-top:17px;overflow:hidden;text-overflow:ellipsis;
 }
-.stat-foot{
-font-size:10px;
-color:var(--muted);
-margin-top:7px;
-}
-
+.stat-foot{font-size:10px;color:var(--muted);margin-top:7px}
 .card{
-background:white;
-border:1px solid var(--border);
-border-radius:14px;
-padding:20px;
-box-shadow:var(--shadow);
-min-width:0;
+background:white;border:1px solid var(--border);
+border-radius:14px;padding:20px;box-shadow:var(--shadow);min-width:0;
 }
 .card-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-margin-bottom:19px;
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;margin-bottom:19px;
 }
 .card-title{font-size:13px;font-weight:800}
 .card-subtitle{font-size:10px;color:var(--muted);margin-top:5px}
-
 .toolbar{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-margin-bottom:17px;
-flex-wrap:wrap;
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;margin-bottom:17px;flex-wrap:wrap;
 }
 .search-box{
-display:flex;
-align-items:center;
-gap:9px;
-height:40px;
-padding:0 12px;
-border:1px solid var(--border);
-border-radius:9px;
-background:white;
-min-width:220px;
-flex:1;
-max-width:360px;
+display:flex;align-items:center;gap:9px;height:40px;
+padding:0 12px;border:1px solid var(--border);
+border-radius:9px;background:white;min-width:220px;
+flex:1;max-width:360px;
 }
 .search-box i{width:16px;height:16px;color:#89958d;flex-shrink:0}
 .search-box input{
-border:0;
-outline:0;
-width:100%;
-min-width:0;
-font-size:11px;
-color:var(--text);
+border:0;outline:0;width:100%;min-width:0;
+font-size:11px;color:var(--text);
 }
 .search-box input::placeholder{color:#a0aaa3}
-
 .filter-group{
-display:flex;
-align-items:center;
-gap:7px;
-flex-wrap:wrap;
+display:flex;align-items:center;gap:7px;flex-wrap:wrap;
 }
 .filter-btn{
-border:1px solid var(--border);
-background:white;
-color:#69766e;
-border-radius:8px;
-padding:9px 12px;
-font-size:10px;
-font-weight:700;
+border:1px solid var(--border);background:white;color:#69766e;
+border-radius:8px;padding:9px 12px;font-size:10px;font-weight:700;
 }
 .filter-btn:hover{background:#f5f8f6}
 .filter-btn.active{
-background:var(--green-light);
-border-color:#ccebd6;
-color:var(--green-dark);
+background:var(--green-light);border-color:#ccebd6;color:var(--green-dark);
 }
-
-.table-wrap{
-width:100%;
-overflow-x:auto;
-}
-table{
-width:100%;
-border-collapse:collapse;
-min-width:780px;
-}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:780px}
 thead th{
-text-align:left;
-font-size:9px;
-letter-spacing:.6px;
-text-transform:uppercase;
-color:#87938b;
-font-weight:700;
-padding:13px 12px;
-background:#f8faf8;
-border-bottom:1px solid var(--border);
-white-space:nowrap;
+text-align:left;font-size:9px;letter-spacing:.6px;
+text-transform:uppercase;color:#87938b;font-weight:700;
+padding:13px 12px;background:#f8faf8;
+border-bottom:1px solid var(--border);white-space:nowrap;
 }
 tbody td{
-padding:15px 12px;
-border-bottom:1px solid #f0f3f1;
-font-size:11px;
-vertical-align:middle;
+padding:15px 12px;border-bottom:1px solid #f0f3f1;
+font-size:11px;vertical-align:middle;
 }
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#fbfdfb}
-
 .survey-title{
-font-size:11px;
-font-weight:700;
-max-width:260px;
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
+font-size:11px;font-weight:700;max-width:260px;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.survey-id{
-font-size:9px;
-color:var(--muted);
-margin-top:5px;
-}
+.survey-id{font-size:9px;color:var(--muted);margin-top:5px}
 .creator-id{
-font-size:10px;
-color:#53645a;
-max-width:135px;
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
+font-size:10px;color:#53645a;max-width:135px;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .response-main{font-weight:700}
 .response-sub{font-size:9px;color:var(--muted);margin-top:4px}
-
 .status{
-display:inline-flex;
-align-items:center;
-gap:6px;
-border-radius:30px;
-padding:6px 9px;
-font-size:9px;
-font-weight:700;
-white-space:nowrap;
-text-transform:capitalize;
+display:inline-flex;align-items:center;gap:6px;
+border-radius:30px;padding:6px 9px;font-size:9px;
+font-weight:700;white-space:nowrap;text-transform:capitalize;
 }
 .status:before{
-content:"";
-width:6px;height:6px;
-border-radius:50%;
-background:currentColor;
+content:"";width:6px;height:6px;border-radius:50%;background:currentColor;
 }
 .status.active{background:#eaf7ef;color:#08733e}
-.status.pending{background:#fff5e7;color:#bb781c}
+.status.pending,.status.pending_approval,.status.pending_payment{
+background:#fff5e7;color:#bb781c;
+}
 .status.completed{background:#edf4ff;color:#3975c8}
 .status.rejected{background:#fff0f0;color:#c43e3e}
-.status.cancelled,.status.inactive{background:#f1f3f1;color:#78847d}
+.status.draft,.status.paused{background:#f1f3f1;color:#78847d}
 .status.other{background:#f1f3f1;color:#78847d}
-
-.amount{
-font-weight:700;
-white-space:nowrap;
-}
+.amount{font-weight:700;white-space:nowrap}
 .date-text{font-size:10px;color:#65736a;white-space:nowrap}
-
 .view-btn{
-border:1px solid var(--border);
-background:white;
-color:var(--green-dark);
-border-radius:8px;
-padding:8px 11px;
-font-size:10px;
-font-weight:700;
+border:1px solid var(--border);background:white;
+color:var(--green-dark);border-radius:8px;
+padding:8px 11px;font-size:10px;font-weight:700;
 }
 .view-btn:hover{background:var(--green-light);border-color:#ccebd6}
-
 .table-footer{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-padding-top:17px;
-border-top:1px solid var(--border);
-margin-top:5px;
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;padding-top:17px;border-top:1px solid var(--border);margin-top:5px;
 }
 .results-info{font-size:10px;color:var(--muted)}
 .pagination{display:flex;align-items:center;gap:6px}
 .page-btn{
-width:32px;height:32px;
-border:1px solid var(--border);
-background:white;
-border-radius:8px;
-display:grid;
-place-items:center;
-font-size:10px;
-font-weight:700;
-color:#617066;
+width:32px;height:32px;border:1px solid var(--border);
+background:white;border-radius:8px;display:grid;place-items:center;
+font-size:10px;font-weight:700;color:#617066;
 }
 .page-btn:disabled{opacity:.4;cursor:not-allowed}
 .page-btn.current{background:var(--green);border-color:var(--green);color:white}
 .page-btn i{width:14px;height:14px}
-
 .loading{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:10px;
-padding:45px 15px;
-color:var(--muted);
-font-size:11px;
+display:flex;align-items:center;justify-content:center;
+gap:10px;padding:45px 15px;color:var(--muted);font-size:11px;
 }
 .spinner{
-width:17px;height:17px;
-border:2px solid #e5eee8;
-border-top-color:var(--green);
-border-radius:50%;
+width:17px;height:17px;border:2px solid #e5eee8;
+border-top-color:var(--green);border-radius:50%;
 animation:spin .7s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-
-.empty-state{
-text-align:center;
-padding:50px 15px;
-color:var(--muted);
-}
+.empty-state{text-align:center;padding:50px 15px;color:var(--muted)}
 .empty-icon{
-width:48px;height:48px;
-border-radius:14px;
-background:#f0f6f1;
-color:var(--green);
-display:grid;
-place-items:center;
-margin:0 auto 15px;
+width:48px;height:48px;border-radius:14px;
+background:#f0f6f1;color:var(--green);
+display:grid;place-items:center;margin:0 auto 15px;
 }
 .empty-icon i{width:23px;height:23px}
 .empty-state h3{font-size:13px;color:var(--text);margin:0 0 7px}
 .empty-state p{font-size:10px;line-height:1.6;margin:0}
-
 .error-box{
-padding:20px;
-border:1px solid #f2dada;
-background:#fff8f8;
-border-radius:10px;
-text-align:center;
+padding:20px;border:1px solid #f2dada;
+background:#fff8f8;border-radius:10px;text-align:center;
 }
 .error-box p{font-size:11px;color:#a44;margin:0 0 13px}
-
 .btn{
-border:0;
-border-radius:9px;
-padding:10px 14px;
-font-size:10px;
-font-weight:700;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:7px;
+border:0;border-radius:9px;padding:10px 14px;
+font-size:10px;font-weight:700;display:inline-flex;
+align-items:center;justify-content:center;gap:7px;
 }
+.btn i{width:14px;height:14px}
 .btn-primary{background:var(--green);color:white}
 .btn-primary:hover{background:var(--green-dark)}
 .btn-secondary{background:#f0f4f1;color:#526158}
+.btn-danger{background:#fff0f0;color:#bd3636;border:1px solid #f3d5d5}
+.btn-danger:hover{background:#ffe5e5}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-
 .toast-wrap{
-position:fixed;
-right:20px;
-bottom:20px;
-z-index:200;
-display:flex;
-flex-direction:column;
-gap:9px;
+position:fixed;right:20px;bottom:20px;z-index:200;
+display:flex;flex-direction:column;gap:9px;
 }
 .toast{
-max-width:340px;
-background:#17251d;
-color:white;
-padding:13px 16px;
-border-radius:10px;
-font-size:11px;
-box-shadow:0 8px 30px #0002;
-animation:toastIn .2s ease;
+max-width:340px;background:#17251d;color:white;
+padding:13px 16px;border-radius:10px;font-size:11px;
+box-shadow:0 8px 30px #0002;animation:toastIn .2s ease;
 }
 .toast.error{background:#a72e2e}
 .toast.success{background:#08733e}
@@ -555,149 +309,146 @@ animation:toastIn .2s ease;
 from{opacity:0;transform:translateY(8px)}
 to{opacity:1;transform:translateY(0)}
 }
-
 .overlay{
-position:fixed;
-inset:0;
-background:#10221855;
-z-index:80;
-opacity:0;
-visibility:hidden;
-transition:.2s;
+position:fixed;inset:0;background:#10221855;z-index:80;
+opacity:0;visibility:hidden;transition:.2s;
 }
 .overlay.show{opacity:1;visibility:visible}
-
 .modal{
-position:fixed;
-inset:0;
-z-index:100;
-display:none;
-align-items:center;
-justify-content:center;
-padding:18px;
+position:fixed;inset:0;z-index:100;display:none;
+align-items:center;justify-content:center;padding:18px;
 background:#10221866;
 }
 .modal.show{display:flex}
 .modal-box{
-width:100%;
-max-width:650px;
-background:white;
-border-radius:16px;
-padding:23px;
-box-shadow:0 20px 70px #0002;
-max-height:90vh;
-overflow:auto;
+width:100%;max-width:850px;background:white;
+border-radius:16px;padding:23px;box-shadow:0 20px 70px #0002;
+max-height:92vh;overflow:auto;
 }
+.modal-box.wide{max-width:1050px}
 .modal-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-margin-bottom:20px;
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;margin-bottom:20px;
 }
 .modal-head h2{font-size:16px;margin:0}
 .close-btn{
-border:0;background:#f2f5f3;
-width:32px;height:32px;
-border-radius:9px;
-display:grid;place-items:center;
-flex-shrink:0;
+border:0;background:#f2f5f3;width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex-shrink:0;
 }
 .close-btn i{width:16px;height:16px}
-
 .detail-title{
-font-size:18px;
-font-weight:800;
-letter-spacing:-.5px;
-line-height:1.5;
-overflow-wrap:anywhere;
+font-size:18px;font-weight:800;letter-spacing:-.5px;
+line-height:1.5;overflow-wrap:anywhere;
 }
-.detail-meta{
-display:flex;
-align-items:center;
-gap:9px;
-flex-wrap:wrap;
-margin-top:10px;
-}
+.detail-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
 .detail-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:11px;
-margin-top:22px;
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:11px;margin-top:22px;
 }
 .detail-item{
-border:1px solid var(--border);
-border-radius:10px;
-padding:13px;
-min-width:0;
+border:1px solid var(--border);border-radius:10px;
+padding:13px;min-width:0;
 }
 .detail-label{
-font-size:9px;
-color:var(--muted);
-font-weight:700;
-text-transform:uppercase;
-letter-spacing:.5px;
+font-size:9px;color:var(--muted);font-weight:700;
+text-transform:uppercase;letter-spacing:.5px;
 }
 .detail-value{
-font-size:12px;
-font-weight:700;
-margin-top:8px;
-overflow-wrap:anywhere;
-line-height:1.5;
+font-size:12px;font-weight:700;margin-top:8px;
+overflow-wrap:anywhere;line-height:1.5;
 }
-.detail-section{
-margin-top:22px;
-padding-top:18px;
-border-top:1px solid var(--border);
-}
-.detail-section-title{
-font-size:11px;
-font-weight:800;
-margin-bottom:10px;
-}
+.detail-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.detail-section-title{font-size:11px;font-weight:800;margin-bottom:10px}
 .detail-description{
-font-size:11px;
-color:#65736a;
-line-height:1.8;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
+font-size:11px;color:#65736a;line-height:1.8;
+white-space:pre-wrap;overflow-wrap:anywhere;
 }
-.detail-note{
-font-size:10px;
-color:var(--muted);
-line-height:1.7;
-margin-top:18px;
+.detail-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:18px}
+.progress-track{height:9px;background:#edf2ee;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);border-radius:20px}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.tabs{
+display:flex;gap:6px;border-bottom:1px solid var(--border);
+margin:22px 0 16px;overflow-x:auto;
 }
-
+.tab-btn{
+border:0;background:transparent;padding:11px 13px;
+font-size:10px;font-weight:700;color:var(--muted);
+white-space:nowrap;border-bottom:2px solid transparent;
+}
+.tab-btn.active{color:var(--green-dark);border-bottom-color:var(--green)}
+.tab-content{min-height:100px}
+.info-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.info-box{
+padding:12px;border:1px solid var(--border);
+border-radius:9px;min-width:0;
+}
+.info-box .label{font-size:9px;color:var(--muted);font-weight:700}
+.info-box .value{font-size:11px;font-weight:600;margin-top:6px;overflow-wrap:anywhere}
+.json-box{
+background:#f7faf8;border:1px solid var(--border);
+border-radius:9px;padding:12px;font-size:10px;
+line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;
+max-height:350px;overflow:auto;
+}
+.respondent-card{
+border:1px solid var(--border);border-radius:11px;
+padding:14px;margin-bottom:10px;
+}
+.respondent-head{
+display:flex;align-items:flex-start;justify-content:space-between;
+gap:12px;flex-wrap:wrap;
+}
+.respondent-name{font-size:12px;font-weight:800}
+.respondent-meta{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.7}
+.respondent-answer{margin-top:13px}
+.respondent-answer-title{font-size:10px;font-weight:800;margin-bottom:7px}
+.respondent-answer pre{
+white-space:pre-wrap;overflow-wrap:anywhere;
+background:#f8faf8;border:1px solid var(--border);
+border-radius:8px;padding:11px;font-size:10px;
+line-height:1.6;max-height:250px;overflow:auto;margin:0;
+}
+.small-pagination{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;margin-top:14px;
+}
+.small-pagination span{font-size:10px;color:var(--muted)}
+.form-group{margin-top:16px}
+.form-group label{
+display:block;font-size:10px;font-weight:700;margin-bottom:7px;
+}
+.form-group textarea{
+width:100%;min-height:120px;resize:vertical;
+border:1px solid var(--border);border-radius:9px;
+padding:12px;font-size:12px;outline:none;
+}
+.form-group textarea:focus{border-color:var(--green)}
+.modal-actions{
+display:flex;justify-content:flex-end;gap:9px;
+margin-top:18px;flex-wrap:wrap;
+}
+.history-item{
+padding:13px 0;border-bottom:1px solid var(--border);
+}
+.history-item:last-child{border-bottom:0}
+.history-action{font-size:11px;font-weight:800}
+.history-meta{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.7}
 .access-denied{
-max-width:500px;
-margin:80px auto;
-text-align:center;
-padding:35px;
-background:white;
-border:1px solid var(--border);
+max-width:500px;margin:80px auto;text-align:center;
+padding:35px;background:white;border:1px solid var(--border);
 border-radius:15px;
 }
 .access-denied i{color:var(--red);width:35px;height:35px}
 .access-denied h2{font-size:17px}
 .access-denied p{font-size:12px;color:var(--muted);line-height:1.7}
-
-.footer{
-text-align:center;
-font-size:10px;
-color:#9aa59e;
-padding:30px 0 0;
-}
-
+.footer{text-align:center;font-size:10px;color:#9aa59e;padding:30px 0 0}
 @media(max-width:1100px){
 .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
 @media(max-width:760px){
-.sidebar{
-transform:translateX(-100%);
-box-shadow:10px 0 30px #0000000a;
-}
+.sidebar{transform:translateX(-100%);box-shadow:10px 0 30px #0000000a}
 .sidebar.open{transform:translateX(0)}
 .main{margin-left:0}
 .mobile-menu{display:grid}
@@ -712,9 +463,10 @@ box-shadow:10px 0 30px #0000000a;
 .filter-group{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
 .filter-btn{white-space:nowrap}
 .table-footer{align-items:flex-start;flex-direction:column}
+.modal{padding:8px}
+.modal-box{padding:17px;max-height:95vh}
 }
-
-@media(max-width:420px){
+@media(max-width:480px){
 .stats-grid{gap:10px}
 .stat-card{padding:13px}
 .stat-value{font-size:22px}
@@ -722,17 +474,13 @@ box-shadow:10px 0 30px #0000000a;
 .topbar-right{gap:7px}
 .page-heading{font-size:15px}
 .content{padding-left:13px;padding-right:13px}
-.detail-grid{grid-template-columns:1fr}
+.detail-grid,.info-list{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
-
 <div class="app">
-
 <aside class="sidebar" id="sidebar">
-
 <div class="brand">
 <div class="brand-mark">I</div>
 <div>
@@ -740,43 +488,27 @@ box-shadow:10px 0 30px #0000000a;
 <div class="brand-sub">ADMINISTRATION</div>
 </div>
 </div>
-
 <div class="nav-label">MAIN MENU</div>
-
 <nav class="nav-list">
-
 <a href="a-index.html" class="nav-link" data-permission="dashboard.view">
-<i data-lucide="layout-dashboard"></i>
-<span>Dashboard</span>
+<i data-lucide="layout-dashboard"></i><span>Dashboard</span>
 </a>
-
 <a href="a-users.html" class="nav-link" data-permission="users.view">
-<i data-lucide="users"></i>
-<span>Users</span>
+<i data-lucide="users"></i><span>Users</span>
 </a>
-
 <a href="a-withdrawals.html" class="nav-link" data-permission="finance.view">
-<i data-lucide="wallet"></i>
-<span>Withdrawals</span>
+<i data-lucide="wallet"></i><span>Withdrawals</span>
 </a>
-
 <a href="a-surveys.html" class="nav-link active" data-permission="surveys.view">
-<i data-lucide="clipboard-list"></i>
-<span>Surveys</span>
+<i data-lucide="clipboard-list"></i><span>Surveys</span>
 </a>
-
 <a href="a-rewards.html" class="nav-link" data-permission="rewards.view">
-<i data-lucide="gift"></i>
-<span>Rewards</span>
+<i data-lucide="gift"></i><span>Rewards</span>
 </a>
-
 <a href="a-security.html" class="nav-link" data-permission="security.view">
-<i data-lucide="shield-check"></i>
-<span>Security</span>
+<i data-lucide="shield-check"></i><span>Security</span>
 </a>
-
 </nav>
-
 <div class="sidebar-bottom">
 <div class="sidebar-user">
 <div class="avatar" id="sidebarAvatar">A</div>
@@ -789,58 +521,43 @@ box-shadow:10px 0 30px #0000000a;
 </button>
 </div>
 </div>
-
 </aside>
-
 <div class="overlay" id="sidebarOverlay"></div>
-
 <main class="main">
-
 <header class="topbar">
-
 <div class="topbar-left">
 <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open navigation">
 <i data-lucide="menu"></i>
 </button>
 <div>
 <div class="page-heading">Survey Management</div>
-<div class="page-subheading">Review surveys across Iyal Surveys</div>
+<div class="page-subheading">Review and manage platform surveys</div>
 </div>
 </div>
-
 <div class="topbar-right">
-<div class="session-pill">
-<span class="session-dot"></span>
-Secure session
-</div>
+<div class="session-pill"><span class="session-dot"></span>Secure session</div>
 <button class="icon-btn" id="refreshBtn" title="Refresh surveys">
 <i data-lucide="refresh-cw"></i>
 </button>
 </div>
-
 </header>
-
 <div class="content" id="pageContent">
-
 <section class="welcome">
 <div>
 <h1>Survey Management</h1>
-<p>Monitor survey listings, response progress and survey details.</p>
+<p>Review survey submissions, respondents, payments and approvals.</p>
 </div>
 <div class="welcome-date" id="currentDate">Loading date...</div>
 </section>
-
 <section class="stats-grid">
-
 <div class="stat-card">
 <div class="stat-top">
 <div class="stat-label">Matching Surveys</div>
 <div class="stat-icon green"><i data-lucide="clipboard-list"></i></div>
 </div>
 <div class="stat-value" id="totalSurveys">—</div>
-<div class="stat-foot">Total records for selected status</div>
+<div class="stat-foot">Records matching the selected filter</div>
 </div>
-
 <div class="stat-card">
 <div class="stat-top">
 <div class="stat-label">Showing on Page</div>
@@ -849,7 +566,6 @@ Secure session
 <div class="stat-value" id="showingSurveys">—</div>
 <div class="stat-foot">Records loaded on this page</div>
 </div>
-
 <div class="stat-card">
 <div class="stat-top">
 <div class="stat-label">Active on Page</div>
@@ -858,7 +574,6 @@ Secure session
 <div class="stat-value" id="activeSurveys">—</div>
 <div class="stat-foot">Active surveys on this page</div>
 </div>
-
 <div class="stat-card">
 <div class="stat-top">
 <div class="stat-label">Completed on Page</div>
@@ -867,119 +582,110 @@ Secure session
 <div class="stat-value" id="completedSurveys">—</div>
 <div class="stat-foot">Completed surveys on this page</div>
 </div>
-
 </section>
-
 <section class="card">
-
 <div class="card-header">
 <div>
 <div class="card-title">All Surveys</div>
-<div class="card-subtitle">Browse and inspect platform survey records.</div>
+<div class="card-subtitle">Select a survey to inspect, review respondents or take an approval action.</div>
 </div>
 </div>
-
 <div class="toolbar">
-
 <div class="search-box">
 <i data-lucide="search"></i>
-<input
-type="search"
-id="searchInput"
-placeholder="Search loaded surveys by title or creator ID..."
-autocomplete="off"
->
+<input type="search" id="searchInput"
+placeholder="Search loaded surveys by title or ID..."
+autocomplete="off">
 </div>
-
 <div class="filter-group" id="filterGroup">
 <button class="filter-btn active" data-status="">All</button>
+<button class="filter-btn" data-status="pending_approval">Pending approval</button>
 <button class="filter-btn" data-status="active">Active</button>
-<button class="filter-btn" data-status="pending">Pending</button>
 <button class="filter-btn" data-status="completed">Completed</button>
 <button class="filter-btn" data-status="rejected">Rejected</button>
+<button class="filter-btn" data-status="paused">Paused</button>
+<button class="filter-btn" data-status="draft">Draft</button>
+<button class="filter-btn" data-status="pending_payment">Pending payment</button>
 </div>
-
 </div>
-
 <div id="tableContainer">
-
-<div class="loading">
-<span class="spinner"></span>
-Loading surveys...
+<div class="loading"><span class="spinner"></span>Loading surveys...</div>
 </div>
-
-</div>
-
 <div class="table-footer hidden" id="tableFooter">
-
 <div class="results-info" id="resultsInfo">Showing 0 surveys</div>
-
 <div class="pagination" id="pagination"></div>
-
 </div>
-
 </section>
-
 <div class="footer">
 © <span id="footerYear"></span> Iyal Surveys. Administrative access only.
 </div>
-
 </div>
-
 <div class="access-denied hidden" id="accessDenied">
 <i data-lucide="shield-x"></i>
 <h2>Access denied</h2>
 <p>Your administrator account does not have permission to view surveys.</p>
 <button class="btn btn-secondary" id="deniedLogout">Sign out</button>
 </div>
-
 </main>
 </div>
-
 <div class="toast-wrap" id="toastWrap"></div>
-
-<div class="modal" id="surveyModal" role="dialog" aria-modal="true" aria-labelledby="surveyModalTitle">
-
-<div class="modal-box">
-
+<!-- SURVEY DETAILS MODAL -->
+<div class="modal" id="surveyModal" role="dialog" aria-modal="true">
+<div class="modal-box wide">
 <div class="modal-head">
-<h2 id="surveyModalTitle">Survey details</h2>
+<h2>Survey management</h2>
 <button class="close-btn" data-close="surveyModal" aria-label="Close">
 <i data-lucide="x"></i>
 </button>
 </div>
-
-<div id="surveyDetails"></div>
-
+<div id="surveyDetails">
+<div class="loading"><span class="spinner"></span>Loading survey details...</div>
 </div>
-
 </div>
-
+</div>
+<!-- REJECTION MODAL -->
+<div class="modal" id="rejectModal" role="dialog" aria-modal="true">
+<div class="modal-box" style="max-width:480px">
+<div class="modal-head">
+<h2>Reject survey</h2>
+<button class="close-btn" data-close="rejectModal" aria-label="Close">
+<i data-lucide="x"></i>
+</button>
+</div>
+<p style="font-size:11px;color:var(--muted);line-height:1.7;margin:0">
+Provide a clear reason for rejecting this survey. The reason will be recorded in the administrator audit history.
+</p>
+<div class="form-group">
+<label for="rejectionReason">Rejection reason</label>
+<textarea id="rejectionReason" maxlength="1000"
+placeholder="Explain why this survey cannot be approved..."></textarea>
+</div>
+<div class="modal-actions">
+<button class="btn btn-secondary" data-close="rejectModal">Cancel</button>
+<button class="btn btn-danger" id="confirmRejectBtn">
+<i data-lucide="x-circle"></i>Reject survey
+</button>
+</div>
+</div>
+</div>
 <script>
 "use strict";
-
 /* ======================================
    CONFIGURATION
 ====================================== */
-
 const SUPABASE_URL =
 "https://xkshzlfducmnglxfnxzk.supabase.co";
-
 const SUPABASE_KEY =
 "sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg";
-
 const ADMIN_AUTH_URL =
 SUPABASE_URL + "/functions/v1/admin-auth";
-
-const ADMIN_OPERATIONS_URL =
-SUPABASE_URL + "/functions/v1/admin-operations";
-
+const ADMIN_SURVEYS_URL =
+SUPABASE_URL + "/functions/v1/admin-surveys";
 const LOGIN_URL = "a-login.html";
-
 const PAGE_SIZE = 15;
-
+const RESPONDENT_PAGE_SIZE = 10;
+const HISTORY_PAGE_SIZE = 10;
 const {createClient} = supabase;
-
 const client = createClient(
 SUPABASE_URL,
 SUPABASE_KEY,
@@ -992,11 +698,9 @@ flowType:"pkce"
 }
 }
 );
-
 let currentSession = null;
 let adminData = null;
 let permissions = new Set();
-
 let currentPage = 1;
 let currentStatus = "";
 let totalSurveys = 0;
@@ -1004,16 +708,22 @@ let surveys = [];
 let filteredSurveys = [];
 let loading = false;
 let searchTimer = null;
-
-
+let selectedSurveyId = null;
+let selectedSurvey = null;
+let selectedSurveyDetails = null;
+let currentDetailTab = "overview";
+let respondentPage = 1;
+let respondentTotal = 0;
+let respondentLoading = false;
+let historyPage = 1;
+let historyTotal = 0;
+let historyLoading = false;
+let actionInProgress = false;
 /* ======================================
    HELPERS
 ====================================== */
-
 const $ = id => document.getElementById(id);
-
 function escapeHTML(value){
-
 return String(value ?? "").replace(/[&<>"']/g,char=>({
 "&":"&amp;",
 "<":"&lt;",
@@ -1021,40 +731,22 @@ return String(value ?? "").replace(/[&<>"']/g,char=>({
 '"':"&quot;",
 "'":"&#39;"
 })[char]);
-
 }
-
 function numberFormat(value){
-
 const n = Number(value);
-
-return Number.isFinite(n)
-? n.toLocaleString("en-US")
-: "0";
-
+return Number.isFinite(n) ? n.toLocaleString("en-US") : "0";
 }
-
 function toast(message,type="success"){
-
 const item = document.createElement("div");
-
 item.className = "toast " + type;
 item.textContent = message;
-
 $("toastWrap").appendChild(item);
-
-setTimeout(()=>item.remove(),3500);
-
+setTimeout(()=>item.remove(),4000);
 }
-
 function formatDate(value){
-
 if(!value) return "Not available";
-
 const date = new Date(value);
-
 if(Number.isNaN(date.getTime())) return "Not available";
-
 return date.toLocaleString("en-NG",{
 day:"numeric",
 month:"short",
@@ -1062,168 +754,104 @@ year:"numeric",
 hour:"numeric",
 minute:"2-digit"
 });
-
 }
-
 function formatMoney(value){
-
 const amount = Number(value);
-
 if(!Number.isFinite(amount)) return "Not available";
-
 return "₦" + amount.toLocaleString("en-NG",{
 minimumFractionDigits:2,
 maximumFractionDigits:2
 });
-
 }
-
 function hasPermission(permission){
-
 return permissions.has(permission);
-
 }
-
 function statusClass(status){
-
 const value = String(status || "").toLowerCase();
-
 if(value === "active") return "active";
-if(value === "pending") return "pending";
+if(value === "pending_approval") return "pending_approval";
+if(value === "pending_payment") return "pending_payment";
 if(value === "completed") return "completed";
 if(value === "rejected") return "rejected";
-if(value === "cancelled") return "cancelled";
-if(value === "inactive") return "inactive";
-
+if(value === "draft") return "draft";
+if(value === "paused") return "paused";
 return "other";
-
 }
-
 function statusLabel(status){
-
 if(!status) return "Unknown";
-
 return String(status)
 .replace(/[_-]/g," ")
 .replace(/\b\w/g,char=>char.toUpperCase());
-
 }
-
 function getCreatorId(survey){
-
-return survey.creator_id || "Not available";
-
+return survey?.creator_id || "Not available";
 }
-
 function getSurveyTitle(survey){
-
-return survey.title || "Untitled survey";
-
+return survey?.title || "Untitled survey";
 }
-
-function showLoading(){
-
-$("tableContainer").innerHTML = `
-<div class="loading">
-<span class="spinner"></span>
-Loading surveys...
-</div>
-`;
-
-$("tableFooter").classList.add("hidden");
-
-}
-
-function showEmpty(title,message){
-
-$("tableContainer").innerHTML = `
-
-<div class="empty-state">
-
-<div class="empty-icon">
-<i data-lucide="clipboard-list"></i>
-</div>
-
-<h3>${escapeHTML(title)}</h3>
-
-<p>${escapeHTML(message)}</p>
-
-</div>
-
-`;
-
-if(window.lucide) lucide.createIcons();
-
-}
-
-function showError(message){
-
-$("tableContainer").innerHTML = `
-
-<div class="error-box">
-
-<p>${escapeHTML(message)}</p>
-
-<button class="btn btn-primary" id="retryBtn">
-<i data-lucide="refresh-cw"></i>
-Try again
-</button>
-
-</div>
-
-`;
-
-$("retryBtn").addEventListener("click",loadSurveys);
-
-if(window.lucide) lucide.createIcons();
-
-}
-
 function updateDate(){
-
 const now = new Date();
-
-$("currentDate").textContent =
-now.toLocaleDateString("en-NG",{
+$("currentDate").textContent = now.toLocaleDateString("en-NG",{
 weekday:"short",
 day:"numeric",
 month:"short",
 year:"numeric"
 });
-
 $("footerYear").textContent = now.getFullYear();
-
 }
-
-
+function renderIcons(){
+if(window.lucide) lucide.createIcons();
+}
+function safeJSON(value){
+try{
+return JSON.stringify(value ?? {},null,2);
+}catch{
+return String(value ?? "");
+}
+}
+function showLoading(){
+$("tableContainer").innerHTML = `
+<div class="loading">
+<span class="spinner"></span>
+Loading surveys...
+</div>`;
+$("tableFooter").classList.add("hidden");
+}
+function showEmpty(title,message){
+$("tableContainer").innerHTML = `
+<div class="empty-state">
+<div class="empty-icon"><i data-lucide="clipboard-list"></i></div>
+<h3>${escapeHTML(title)}</h3>
+<p>${escapeHTML(message)}</p>
+</div>`;
+renderIcons();
+}
+function showError(message){
+$("tableContainer").innerHTML = `
+<div class="error-box">
+<p>${escapeHTML(message)}</p>
+<button class="btn btn-primary" id="retryBtn">
+<i data-lucide="refresh-cw"></i>Try again
+</button>
+</div>`;
+$("retryBtn").addEventListener("click",loadSurveys);
+renderIcons();
+}
 /* ======================================
    API REQUESTS
 ====================================== */
-
 async function getCurrentAccessToken(){
-
 const {data,error} = await client.auth.getSession();
-
 if(error || !data.session?.access_token){
-
 throw new Error("SESSION_EXPIRED");
-
 }
-
 currentSession = data.session;
-
 return data.session.access_token;
-
 }
-
 async function callFunction(url,body){
-
 const token = await getCurrentAccessToken();
-
 let response;
-
 try{
-
 response = await fetch(url,{
 method:"POST",
 headers:{
@@ -1234,436 +862,232 @@ headers:{
 body:JSON.stringify(body),
 cache:"no-store"
 });
-
 }catch(error){
-
 throw new Error("NETWORK_ERROR");
-
 }
-
 let result;
-
 try{
-
 result = await response.json();
-
 }catch{
-
 throw new Error("INVALID_SERVER_RESPONSE");
-
 }
-
 if(response.status === 401){
-
 await forceLogout(
 "Your administrator session has expired. Please sign in again."
 );
-
 throw new Error("SESSION_EXPIRED");
-
 }
-
 if(response.status === 403){
-
-throw new Error("ACCESS_DENIED");
-
+throw new Error(result.error || "ACCESS_DENIED");
 }
-
 if(!response.ok || result.success === false){
-
 throw new Error(result.error || "REQUEST_FAILED");
-
 }
-
 return result;
-
 }
-
-async function callOperations(action,extra={}){
-
+async function callSurveys(action,extra={}){
 return await callFunction(
-ADMIN_OPERATIONS_URL,
+ADMIN_SURVEYS_URL,
 {action,...extra}
 );
-
 }
-
 async function callAuth(action,extra={}){
-
 return await callFunction(
 ADMIN_AUTH_URL,
 {action,...extra}
 );
-
 }
-
-
 /* ======================================
    AUTHENTICATION
 ====================================== */
-
 async function forceLogout(message){
-
 if(message) toast(message,"error");
-
 try{
-
 await client.auth.signOut();
-
 }catch(error){
-
 console.error("Sign out error:",error);
-
 }
-
 setTimeout(()=>{
 window.location.replace(LOGIN_URL);
 },message ? 900 : 0);
-
 }
-
 async function initializeAdmin(){
-
 try{
-
 const {data,error} = await client.auth.getSession();
-
 if(error || !data.session){
-
 window.location.replace(LOGIN_URL);
 return;
-
 }
-
 currentSession = data.session;
-
 const result = await callAuth("session");
-
 if(!result.success || !result.admin){
-
 throw new Error("ADMIN_SESSION_INVALID");
-
 }
-
 adminData = result.admin;
-
 permissions = new Set(
 Array.isArray(adminData.permissions)
 ? adminData.permissions
 : []
 );
-
 if(!hasPermission("surveys.view")){
-
 showAccessDenied(
 "Your administrator account does not have surveys.view permission."
 );
-
 return;
-
 }
-
 setupAdminIdentity();
 applyPermissions();
-
 updateDate();
-
 await loadSurveys();
-
 }catch(error){
-
 console.error("Admin initialization failed:",error);
-
 if(error.message === "SESSION_EXPIRED") return;
-
 if(
 error.message === "ACCESS_DENIED" ||
 error.message === "ADMIN_ACCESS_DENIED" ||
 error.message === "ADMIN_SESSION_INVALID"
 ){
-
 showAccessDenied(
 "Your administrator account is inactive or does not have permission to access this page."
 );
-
 return;
-
 }
-
 toast(
 "Unable to verify administrator access. Please sign in again.",
 "error"
 );
-
 setTimeout(()=>{
 window.location.replace(LOGIN_URL);
 },1800);
-
 }
-
 }
-
 function setupAdminIdentity(){
-
 const email = adminData.email || "Administrator";
 const name = email.split("@")[0];
-
 $("sidebarName").textContent = name;
-
-$("sidebarAvatar").textContent =
-name.charAt(0).toUpperCase();
-
+$("sidebarAvatar").textContent = name.charAt(0).toUpperCase();
 const roleNames = (adminData.roles || [])
 .map(role=>role.role_name || role.role_key || "")
 .filter(Boolean);
-
 $("sidebarRole").textContent =
 adminData.isSuperAdmin
 ? "Super Administrator"
 : roleNames.join(" · ") || "Administrator";
-
 }
-
-/* Hide navigation links the administrator
-   does not have permission to access. */
-
 function applyPermissions(){
-
 document.querySelectorAll("[data-permission]").forEach(element=>{
-
 const requiredPermission = element.dataset.permission;
-
 element.classList.toggle(
 "hidden",
 !hasPermission(requiredPermission)
 );
-
 });
-
 }
-
 function showAccessDenied(message){
-
 $("pageContent").classList.add("hidden");
-
 $("accessDenied").classList.remove("hidden");
-
 $("accessDenied").querySelector("p").textContent = message;
-
 }
-
-
 /* ======================================
-   SURVEY LOADING
+   SURVEY LIST
 ====================================== */
-
 async function loadSurveys(){
-
 if(loading) return false;
-
 loading = true;
-
 showLoading();
-
 try{
-
-const response = await callOperations(
+const result = await callSurveys(
 "surveys_list",
 {
 page:currentPage,
 limit:PAGE_SIZE,
-status:currentStatus
+status:currentStatus,
+search:""
 }
 );
-
-const data = response.data || {};
-
-surveys = Array.isArray(data.data)
-? data.data
-: [];
-
+const data = result.data || {};
+surveys = Array.isArray(data.data) ? data.data : [];
 totalSurveys = Number(data.total) || 0;
-
-filteredSurveys = [...surveys];
-
+applySearch();
 renderStatistics();
-renderSurveys();
-
+renderPagination();
 return true;
-
 }catch(error){
-
 console.error("Survey loading error:",error);
-
 surveys = [];
 filteredSurveys = [];
-
-if(error.message === "SESSION_EXPIRED"){
-
-return false;
-
-}
-
-if(error.message === "ACCESS_DENIED"){
-
+if(error.message === "SESSION_EXPIRED") return false;
+if(error.message === "ACCESS_DENIED" ||
+error.message === "INSUFFICIENT_PERMISSION"){
 showAccessDenied(
 "Your administrator account does not have permission to view surveys."
 );
-
 return false;
-
 }
-
 if(error.message === "NETWORK_ERROR"){
-
 showError(
 "Unable to connect to the server. Check your internet connection and try again."
 );
-
 }else{
-
 showError(
 "Surveys could not be loaded. Please try again."
 );
-
 }
-
 return false;
-
 }finally{
-
 loading = false;
-
 }
-
 }
-
-
 /* ======================================
    STATISTICS
 ====================================== */
-
 function renderStatistics(){
-
-$("totalSurveys").textContent =
-numberFormat(totalSurveys);
-
-$("showingSurveys").textContent =
-numberFormat(surveys.length);
-
-$("activeSurveys").textContent =
-numberFormat(
-surveys.filter(item=>
-String(item.status || "").toLowerCase() === "active"
-).length
+$("totalSurveys").textContent = numberFormat(totalSurveys);
+$("showingSurveys").textContent = numberFormat(surveys.length);
+$("activeSurveys").textContent = numberFormat(
+surveys.filter(item=>item.status === "active").length
 );
-
-$("completedSurveys").textContent =
-numberFormat(
-surveys.filter(item=>
-String(item.status || "").toLowerCase() === "completed"
-).length
+$("completedSurveys").textContent = numberFormat(
+surveys.filter(item=>item.status === "completed").length
 );
-
 }
-
-
 /* ======================================
    SEARCH
 ====================================== */
-
 function applySearch(){
-
-const query = $("searchInput").value
-.trim()
-.toLowerCase();
-
-if(!query){
-
-filteredSurveys = [...surveys];
-
-}else{
-
-filteredSurveys = surveys.filter(item=>{
-
-const title = String(
-getSurveyTitle(item)
-).toLowerCase();
-
-const creator = String(
-getCreatorId(item)
-).toLowerCase();
-
+const query = $("searchInput").value.trim().toLowerCase();
+filteredSurveys = !query
+? [...surveys]
+: surveys.filter(item=>{
+const title = String(getSurveyTitle(item)).toLowerCase();
+const creator = String(getCreatorId(item)).toLowerCase();
 const id = String(item.id || "").toLowerCase();
-
-return (
-title.includes(query) ||
+return title.includes(query) ||
 creator.includes(query) ||
-id.includes(query)
-);
-
+id.includes(query);
 });
-
-}
-
 renderTableRows();
-
 }
-
-function renderSurveys(){
-
-if(!surveys.length){
-
-showEmpty(
-"No surveys found",
-currentStatus
-? "There are no surveys matching this status."
-: "No survey records are available yet."
-);
-
-$("tableFooter").classList.add("hidden");
-
-return;
-
-}
-
-applySearch();
-
-renderPagination();
-
-$("tableFooter").classList.remove("hidden");
-
-}
-
-
 /* ======================================
    TABLE
 ====================================== */
-
 function renderTableRows(){
-
 if(!filteredSurveys.length){
-
 showEmpty(
-"No matching surveys",
-"No surveys on this page match your search."
+surveys.length ? "No matching surveys" : "No surveys found",
+surveys.length
+? "No surveys on this page match your search."
+: currentStatus
+? "There are no surveys matching this status."
+: "No survey records are available yet."
 );
-
-$("resultsInfo").textContent =
-"No loaded surveys match your search.";
-
+$("resultsInfo").textContent = "No matching surveys.";
 return;
-
 }
-
 $("tableContainer").innerHTML = `
-
 <div class="table-wrap">
-
 <table>
-
 <thead>
-
 <tr>
 <th>Survey</th>
 <th>Creator ID</th>
@@ -1673,612 +1097,819 @@ $("tableContainer").innerHTML = `
 <th>Created</th>
 <th>Action</th>
 </tr>
-
 </thead>
-
 <tbody>
-
 ${filteredSurveys.map((survey,index)=>{
-
-const title = getSurveyTitle(survey);
-
-const creator = getCreatorId(survey);
-
-const status = survey.status || "unknown";
-
-const successful =
-Number(survey.successful_responses) || 0;
-
-const target =
-Number(survey.target_responses) || 0;
-
-const reward = survey.reward_per_response;
-
+const successful = Number(survey.successful_responses) || 0;
+const target = Number(survey.target_responses) || 0;
 return `
-
 <tr>
-
 <td>
-
-<div class="survey-title" title="${escapeHTML(title)}">
-${escapeHTML(title)}
+<div class="survey-title" title="${escapeHTML(getSurveyTitle(survey))}">
+${escapeHTML(getSurveyTitle(survey))}
 </div>
-
-<div class="survey-id">
-ID: ${escapeHTML(survey.id || "Not available")}
-</div>
-
+<div class="survey-id">ID: ${escapeHTML(survey.id)}</div>
 </td>
-
 <td>
-
-<div class="creator-id" title="${escapeHTML(creator)}">
-${escapeHTML(creator)}
+<div class="creator-id" title="${escapeHTML(getCreatorId(survey))}">
+${escapeHTML(getCreatorId(survey))}
 </div>
-
 </td>
-
 <td>
-
-<span class="status ${statusClass(status)}">
-${escapeHTML(statusLabel(status))}
+<span class="status ${statusClass(survey.status)}">
+${escapeHTML(statusLabel(survey.status))}
 </span>
-
 </td>
-
 <td>
-
 <div class="response-main">
 ${numberFormat(successful)} / ${numberFormat(target)}
 </div>
-
 <div class="response-sub">Successful responses</div>
-
 </td>
-
 <td>
-
-<div class="amount">
-${reward !== undefined && reward !== null
-? formatMoney(reward)
-: "Not available"}
-</div>
-
+<div class="amount">${formatMoney(survey.reward_per_response)}</div>
 </td>
-
 <td>
-
-<div class="date-text">
-${escapeHTML(formatDate(survey.created_at))}
-</div>
-
+<div class="date-text">${escapeHTML(formatDate(survey.created_at))}</div>
 </td>
-
 <td>
-
-<button class="view-btn" data-view="${index}">
-View details
-</button>
-
+<button class="view-btn" data-view="${index}">Manage</button>
 </td>
-
 </tr>
-
 `;
-
 }).join("")}
-
 </tbody>
-
 </table>
-
 </div>
-
 `;
-
-$("tableContainer")
-.querySelectorAll("[data-view]")
-.forEach(button=>{
-
+$("tableContainer").querySelectorAll("[data-view]").forEach(button=>{
 button.addEventListener("click",()=>{
-
 const index = Number(button.dataset.view);
-
 openSurveyDetails(filteredSurveys[index]);
-
 });
-
 });
-
 $("resultsInfo").textContent =
-`Showing ${filteredSurveys.length} of ${surveys.length} loaded surveys · ${numberFormat(totalSurveys)} total matching records`;
-
+`Showing ${filteredSurveys.length} of ${surveys.length} loaded surveys · ${numberFormat(totalSurveys)} matching records`;
+renderIcons();
 }
-
-
 /* ======================================
    PAGINATION
 ====================================== */
-
 function renderPagination(){
-
-const totalPages = Math.max(
-1,
-Math.ceil(totalSurveys / PAGE_SIZE)
-);
-
+const totalPages = Math.max(1,Math.ceil(totalSurveys/PAGE_SIZE));
 const container = $("pagination");
-
 container.innerHTML = "";
-
 const previous = document.createElement("button");
-
 previous.className = "page-btn";
 previous.innerHTML = '<i data-lucide="chevron-left"></i>';
 previous.disabled = currentPage <= 1;
 previous.setAttribute("aria-label","Previous page");
-
 previous.addEventListener("click",()=>{
-
 if(currentPage > 1){
-
 currentPage--;
 loadSurveys();
-
 }
-
 });
-
 container.appendChild(previous);
-
 let start = Math.max(1,currentPage-2);
 let end = Math.min(totalPages,start+4);
-
 start = Math.max(1,end-4);
-
 for(let page=start;page<=end;page++){
-
 const button = document.createElement("button");
-
-button.className =
-"page-btn" + (page === currentPage ? " current" : "");
-
+button.className = "page-btn" + (page === currentPage ? " current" : "");
 button.textContent = page;
-
 if(page === currentPage){
 button.setAttribute("aria-current","page");
 }
-
 button.addEventListener("click",()=>{
-
 if(page !== currentPage){
-
 currentPage = page;
 loadSurveys();
-
 }
-
 });
-
 container.appendChild(button);
-
 }
-
 const next = document.createElement("button");
-
 next.className = "page-btn";
 next.innerHTML = '<i data-lucide="chevron-right"></i>';
 next.disabled = currentPage >= totalPages;
 next.setAttribute("aria-label","Next page");
-
 next.addEventListener("click",()=>{
-
 if(currentPage < totalPages){
-
 currentPage++;
 loadSurveys();
-
 }
-
 });
-
 container.appendChild(next);
-
-if(window.lucide) lucide.createIcons();
-
+$("tableFooter").classList.remove("hidden");
+renderIcons();
 }
-
-
 /* ======================================
-   SURVEY DETAILS
+   SURVEY DETAIL HELPERS
 ====================================== */
-
-/* Only render a detail when its value exists.
-   This prevents displaying fields that the
-   deployed API does not return. */
-
 function detailItem(label,value){
-
 if(value === undefined || value === null || value === ""){
-
 return "";
-
 }
-
 return `
-
 <div class="detail-item">
-
-<div class="detail-label">
-${escapeHTML(label)}
+<div class="detail-label">${escapeHTML(label)}</div>
+<div class="detail-value">${escapeHTML(value)}</div>
 </div>
-
-<div class="detail-value">
-${escapeHTML(value)}
-</div>
-
-</div>
-
 `;
-
 }
-
-function openSurveyDetails(survey){
-
-if(!survey) return;
-
-const title = getSurveyTitle(survey);
-
-const status = survey.status || "unknown";
-
-const successful =
-Number(survey.successful_responses) || 0;
-
-const target =
-Number(survey.target_responses) || 0;
-
+function infoBox(label,value){
+return `
+<div class="info-box">
+<div class="label">${escapeHTML(label)}</div>
+<div class="value">${escapeHTML(value || "Not available")}</div>
+</div>
+`;
+}
+function detailSection(title,content){
+return `
+<div class="detail-section">
+<div class="detail-section-title">${escapeHTML(title)}</div>
+${content}
+</div>
+`;
+}
+function renderOverview(details){
+const survey = details.survey;
+const creator = details.creator || {};
+const transactions = details.transactions || [];
+const successful = Number(survey.successful_responses) || 0;
+const target = Number(survey.target_responses) || 0;
 const progress = target > 0
 ? Math.min(100,(successful/target)*100)
 : 0;
-
-const description = survey.description || "";
-
-const html = `
-
-<div>
-
-<div class="detail-title">
-${escapeHTML(title)}
+const canManage = hasPermission("surveys.manage");
+const canApprove = canManage && survey.status === "pending_approval";
+let actions = "";
+if(canApprove){
+actions = `
+<div class="action-row">
+<button class="btn btn-primary" id="approveSurveyBtn">
+<i data-lucide="check-circle"></i>Approve survey
+</button>
+<button class="btn btn-danger" id="rejectSurveyBtn">
+<i data-lucide="x-circle"></i>Reject survey
+</button>
 </div>
-
+`;
+}
+const creatorContent = `
+<div class="info-list">
+${infoBox("Name",creator.name)}
+${infoBox("Username",creator.username)}
+${infoBox("Email",creator.email)}
+${infoBox("Phone",creator.phone)}
+${infoBox("WhatsApp",creator.whatsapp)}
+${infoBox("Country",creator.country)}
+${infoBox("Gender",creator.gender)}
+${infoBox("Date of birth",creator.date_of_birth)}
+${infoBox("Email verified",creator.email_verified_at ? "Yes" : "Not verified")}
+${infoBox("Phone verified",creator.phone_verified ? "Yes" : "Not verified")}
+</div>
+`;
+const paymentContent = transactions.length
+? `
+<div class="table-wrap">
+<table style="min-width:650px">
+<thead>
+<tr>
+<th>Type</th>
+<th>Amount</th>
+<th>Reference</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+${transactions.map(transaction=>`
+<tr>
+<td>${escapeHTML(statusLabel(transaction.transaction_type))}</td>
+<td>${formatMoney(transaction.amount)}</td>
+<td>${escapeHTML(transaction.reference || "—")}</td>
+<td><span class="status ${statusClass(transaction.status)}">${escapeHTML(statusLabel(transaction.status))}</span></td>
+<td>${escapeHTML(formatDate(transaction.created_at))}</td>
+</tr>
+`).join("")}
+</tbody>
+</table>
+</div>
+`
+: `<div class="empty-state"><h3>No payment records</h3><p>No transactions were returned for this survey.</p></div>`;
+const questionsContent = `
+<div class="detail-description">
+${escapeHTML(safeJSON(survey.questions))}
+</div>
+`;
+const screeningContent = `
+<div class="detail-description">
+${escapeHTML(safeJSON(survey.screening_questions))}
+</div>
+`;
+$("surveyDetails").innerHTML = `
+<div class="detail-title">${escapeHTML(getSurveyTitle(survey))}</div>
 <div class="detail-meta">
-
-<span class="status ${statusClass(status)}">
-${escapeHTML(statusLabel(status))}
+<span class="status ${statusClass(survey.status)}">
+${escapeHTML(statusLabel(survey.status))}
 </span>
-
 <span style="font-size:10px;color:var(--muted)">
 Created ${escapeHTML(formatDate(survey.created_at))}
 </span>
-
 </div>
-
 <div class="detail-grid">
-
 ${detailItem("Survey ID",survey.id)}
-
 ${detailItem("Creator ID",survey.creator_id)}
-
 ${detailItem("Package",survey.package_type)}
-
 ${detailItem("Target responses",numberFormat(target))}
-
 ${detailItem("Successful responses",numberFormat(successful))}
-
-${detailItem(
-"Reward per response",
-survey.reward_per_response !== undefined &&
-survey.reward_per_response !== null
-? formatMoney(survey.reward_per_response)
-: null
-)}
-
+${detailItem("Reward per response",formatMoney(survey.reward_per_response))}
+${detailItem("Creator payment",formatMoney(survey.creator_payment))}
+${detailItem("Respondent budget",formatMoney(survey.respondent_budget))}
+${detailItem("Iyal profit",formatMoney(survey.iyal_profit))}
+${detailItem("Base payment",formatMoney(survey.base_payment))}
+${detailItem("Boost amount",formatMoney(survey.boost_amount))}
+${detailItem("Gateway fee",formatMoney(survey.gateway_fee))}
+${detailItem("Total charge",formatMoney(survey.total_charge))}
+${detailItem("Payment reference",survey.payment_reference)}
+${detailItem("Payment verified",formatDate(survey.payment_verified_at))}
+${detailItem("Question count",numberFormat(survey.question_count))}
+${detailItem("Billable questions",numberFormat(survey.billable_question_count))}
+${detailItem("Minimum age",survey.min_age)}
+${detailItem("Maximum age",survey.max_age)}
+${detailItem("Updated",formatDate(survey.updated_at))}
 </div>
-
-<div class="detail-section">
-
-<div class="detail-section-title">
-Response progress
+${detailSection("Response progress",`
+<div class="progress-track">
+<div class="progress-fill" style="width:${progress}%"></div>
 </div>
-
-<div style="height:9px;background:#edf2ee;border-radius:20px;overflow:hidden">
-
-<div style="
-height:100%;
-width:${progress}%;
-background:var(--green);
-border-radius:20px;
-transition:width .3s">
-</div>
-
-</div>
-
 <div style="font-size:10px;color:var(--muted);margin-top:8px">
-${numberFormat(successful)} of ${numberFormat(target)} successful responses
-${target > 0 ? " · "+progress.toFixed(1)+"% completed" : ""}
+${numberFormat(successful)} of ${numberFormat(target)} responses · ${progress.toFixed(1)}%
 </div>
-
+`)}
+${detailSection("Description",`
+<div class="detail-description">${escapeHTML(survey.description || "No description provided.")}</div>
+`)}
+${detailSection("Purpose",`
+<div class="detail-description">${escapeHTML(survey.purpose || "Not provided.")}</div>
+`)}
+${detailSection("Data usage",`
+<div class="detail-description">${escapeHTML(survey.data_usage || "Not provided.")}</div>
+`)}
+${detailSection("Audience",`
+<div class="info-list">
+${infoBox("Audience categories",Array.isArray(survey.audience_categories) ? survey.audience_categories.join(", ") : "Not specified")}
+${infoBox("Target regions",Array.isArray(survey.target_regions) ? survey.target_regions.join(", ") : "Not specified")}
+${infoBox("Anonymity",survey.anonymity_status)}
 </div>
-
-${description ? `
-
-<div class="detail-section">
-
-<div class="detail-section-title">
-Description
-</div>
-
-<div class="detail-description">
-${escapeHTML(description)}
-</div>
-
-</div>
-
-` : ""}
-
+`)}
+${detailSection("Creator information",creatorContent)}
+${detailSection("Payment transactions",paymentContent)}
+${detailSection("Survey questions",questionsContent)}
+${detailSection("Screening questions",screeningContent)}
+${actions}
 <div class="detail-note">
-This page provides read-only survey inspection. Survey approval, rejection, editing and deletion are not available through the currently deployed admin-operations API.
+Approval activates a survey only when its current status is pending approval. Rejection records the supplied reason in the administrator audit history.
 </div>
-
+<div class="tabs">
+<button class="tab-btn ${currentDetailTab==="overview"?"active":""}" data-tab="overview">Overview</button>
+<button class="tab-btn ${currentDetailTab==="respondents"?"active":""}" data-tab="respondents">Respondents</button>
+<button class="tab-btn ${currentDetailTab==="history"?"active":""}" data-tab="history">Audit history</button>
 </div>
-
+<div class="tab-content" id="detailTabContent"></div>
 `;
-
-$("surveyDetails").innerHTML = html;
-
-openModal("surveyModal");
-
+$("surveyDetails").querySelectorAll("[data-tab]").forEach(button=>{
+button.addEventListener("click",()=>{
+switchDetailTab(button.dataset.tab);
+});
+});
+if(canApprove){
+$("approveSurveyBtn")?.addEventListener("click",approveSelectedSurvey);
+$("rejectSurveyBtn")?.addEventListener("click",openRejectModal);
 }
-
-
+renderIcons();
+if(currentDetailTab !== "overview"){
+loadDetailTab(currentDetailTab);
+}
+}
 /* ======================================
-   FILTERS
+   OPEN SURVEY
 ====================================== */
-
+async function openSurveyDetails(survey){
+if(!survey?.id) return;
+selectedSurveyId = survey.id;
+selectedSurvey = survey;
+selectedSurveyDetails = null;
+currentDetailTab = "overview";
+respondentPage = 1;
+historyPage = 1;
+$("surveyDetails").innerHTML = `
+<div class="loading">
+<span class="spinner"></span>
+Loading complete survey details...
+</div>`;
+openModal("surveyModal");
+try{
+const result = await callSurveys(
+"survey_details",
+{survey_id:selectedSurveyId}
+);
+selectedSurveyDetails = result.data;
+if(!selectedSurveyDetails?.survey){
+throw new Error("INVALID_SURVEY_RESPONSE");
+}
+selectedSurvey = selectedSurveyDetails.survey;
+renderOverview(selectedSurveyDetails);
+}catch(error){
+console.error("Survey details error:",error);
+$("surveyDetails").innerHTML = `
+<div class="error-box">
+<p>Unable to load complete survey details. Please try again.</p>
+<button class="btn btn-primary" id="retryDetailsBtn">Try again</button>
+</div>`;
+$("retryDetailsBtn").addEventListener("click",()=>{
+openSurveyDetails(selectedSurvey);
+});
+}
+}
+/* ======================================
+   DETAIL TABS
+====================================== */
+function switchDetailTab(tab){
+if(!["overview","respondents","history"].includes(tab)) return;
+currentDetailTab = tab;
+document.querySelectorAll("#surveyDetails [data-tab]").forEach(button=>{
+button.classList.toggle("active",button.dataset.tab === tab);
+});
+if(tab === "overview"){
+$("detailTabContent").innerHTML = "";
+return;
+}
+loadDetailTab(tab);
+}
+async function loadDetailTab(tab){
+if(!selectedSurveyId) return;
+if(tab === "respondents"){
+await loadRespondents();
+}else if(tab === "history"){
+await loadSurveyHistory();
+}
+}
+/* ======================================
+   RESPONDENTS
+====================================== */
+async function loadRespondents(){
+if(respondentLoading) return;
+respondentLoading = true;
+const container = $("detailTabContent");
+container.innerHTML = `
+<div class="loading">
+<span class="spinner"></span>Loading respondents...
+</div>`;
+try{
+const result = await callSurveys(
+"survey_respondents",
+{
+survey_id:selectedSurveyId,
+page:respondentPage,
+limit:RESPONDENT_PAGE_SIZE
+}
+);
+const data = result.data || {};
+const respondents = Array.isArray(data.data) ? data.data : [];
+respondentTotal = Number(data.total) || 0;
+if(!respondents.length){
+container.innerHTML = `
+<div class="empty-state">
+<div class="empty-icon"><i data-lucide="users"></i></div>
+<h3>No respondents found</h3>
+<p>No respondent attempts have been recorded for this survey.</p>
+</div>`;
+renderIcons();
+return;
+}
+container.innerHTML = `
+<div style="font-size:10px;color:var(--muted);margin-bottom:13px">
+${numberFormat(respondentTotal)} respondent attempts
+</div>
+${respondents.map(attempt=>{
+const user = attempt.respondent || {};
+const displayName = user.name ||
+user.username ||
+user.email ||
+"Unknown respondent";
+return `
+<div class="respondent-card">
+<div class="respondent-head">
+<div>
+<div class="respondent-name">${escapeHTML(displayName)}</div>
+<div class="respondent-meta">
+${escapeHTML(user.email || "No email")}
+<br>
+${escapeHTML(user.username ? "@"+user.username : "No username")}
+<br>
+${escapeHTML(user.country || "Country unavailable")}
+</div>
+</div>
+<div>
+<span class="status ${statusClass(attempt.status)}">
+${escapeHTML(statusLabel(attempt.status))}
+</span>
+</div>
+</div>
+<div class="info-list" style="margin-top:13px">
+${infoBox("Attempt ID",attempt.id)}
+${infoBox("Respondent ID",attempt.user_id)}
+${infoBox("Phone",user.phone)}
+${infoBox("WhatsApp",user.whatsapp)}
+${infoBox("Gender",user.gender)}
+${infoBox("Date of birth",user.date_of_birth)}
+${infoBox("Reward",formatMoney(attempt.reward_amount))}
+${infoBox("Started",formatDate(attempt.started_at))}
+${infoBox("Completed",formatDate(attempt.completed_at))}
+${infoBox("Last activity",formatDate(attempt.last_activity_at))}
+${infoBox("Email verified",user.email_verified_at ? "Yes" : "Not verified")}
+${infoBox("Phone verified",user.phone_verified ? "Yes" : "Not verified")}
+</div>
+${attempt.failure_reason ? `
+<div class="respondent-meta" style="margin-top:10px">
+<strong>Failure reason:</strong> ${escapeHTML(attempt.failure_reason)}
+</div>
+` : ""}
+<div class="respondent-answer">
+<div class="respondent-answer-title">Screening answers</div>
+<pre>${escapeHTML(safeJSON(attempt.screening_answers))}</pre>
+</div>
+<div class="respondent-answer">
+<div class="respondent-answer-title">Submitted answers</div>
+<pre>${escapeHTML(safeJSON(attempt.answers))}</pre>
+</div>
+</div>
+`;
+}).join("")}
+<div class="small-pagination">
+<span>Page ${respondentPage} · ${numberFormat(respondentTotal)} attempts</span>
+<div style="display:flex;gap:6px">
+<button class="page-btn" id="respondentPrev" ${respondentPage<=1?"disabled":""}>
+<i data-lucide="chevron-left"></i>
+</button>
+<button class="page-btn" id="respondentNext" ${respondentPage*RESPONDENT_PAGE_SIZE>=respondentTotal?"disabled":""}>
+<i data-lucide="chevron-right"></i>
+</button>
+</div>
+</div>
+`;
+$("respondentPrev")?.addEventListener("click",()=>{
+if(respondentPage > 1){
+respondentPage--;
+loadRespondents();
+}
+});
+$("respondentNext")?.addEventListener("click",()=>{
+if(respondentPage*RESPONDENT_PAGE_SIZE < respondentTotal){
+respondentPage++;
+loadRespondents();
+}
+});
+renderIcons();
+}catch(error){
+console.error("Respondents error:",error);
+container.innerHTML = `
+<div class="error-box">
+<p>Unable to load respondent records. Please try again.</p>
+<button class="btn btn-primary" id="retryRespondentsBtn">Retry</button>
+</div>`;
+$("retryRespondentsBtn").addEventListener("click",loadRespondents);
+}finally{
+respondentLoading = false;
+}
+}
+/* ======================================
+   SURVEY HISTORY
+====================================== */
+async function loadSurveyHistory(){
+if(historyLoading) return;
+historyLoading = true;
+const container = $("detailTabContent");
+container.innerHTML = `
+<div class="loading">
+<span class="spinner"></span>Loading audit history...
+</div>`;
+try{
+const result = await callSurveys(
+"survey_history",
+{
+survey_id:selectedSurveyId,
+page:historyPage,
+limit:HISTORY_PAGE_SIZE
+}
+);
+const data = result.data || {};
+const history = Array.isArray(data.data) ? data.data : [];
+historyTotal = Number(data.total) || 0;
+if(!history.length){
+container.innerHTML = `
+<div class="empty-state">
+<div class="empty-icon"><i data-lucide="history"></i></div>
+<h3>No audit history</h3>
+<p>No administrator audit records were found for this survey.</p>
+</div>`;
+renderIcons();
+return;
+}
+container.innerHTML = `
+<div style="font-size:10px;color:var(--muted);margin-bottom:13px">
+${numberFormat(historyTotal)} audit records
+</div>
+${history.map(item=>{
+const actor = item.actor || {};
+const details = item.details || {};
+return `
+<div class="history-item">
+<div class="history-action">
+${escapeHTML(statusLabel(item.action))}
+</div>
+<div class="history-meta">
+Administrator: ${escapeHTML(actor.name || actor.username || actor.email || item.actor_id || "Unknown")}
+<br>
+Date: ${escapeHTML(formatDate(item.created_at))}
+<br>
+Target: ${escapeHTML(item.target_type || "Not available")}
+</div>
+${Object.keys(details).length ? `
+<div class="respondent-answer">
+<div class="respondent-answer-title">Action details</div>
+<pre>${escapeHTML(safeJSON(details))}</pre>
+</div>
+` : ""}
+</div>
+`;
+}).join("")}
+<div class="small-pagination">
+<span>Page ${historyPage} · ${numberFormat(historyTotal)} records</span>
+<div style="display:flex;gap:6px">
+<button class="page-btn" id="historyPrev" ${historyPage<=1?"disabled":""}>
+<i data-lucide="chevron-left"></i>
+</button>
+<button class="page-btn" id="historyNext" ${historyPage*HISTORY_PAGE_SIZE>=historyTotal?"disabled":""}>
+<i data-lucide="chevron-right"></i>
+</button>
+</div>
+</div>
+`;
+$("historyPrev")?.addEventListener("click",()=>{
+if(historyPage > 1){
+historyPage--;
+loadSurveyHistory();
+}
+});
+$("historyNext")?.addEventListener("click",()=>{
+if(historyPage*HISTORY_PAGE_SIZE < historyTotal){
+historyPage++;
+loadSurveyHistory();
+}
+});
+renderIcons();
+}catch(error){
+console.error("Survey history error:",error);
+container.innerHTML = `
+<div class="error-box">
+<p>Unable to load survey audit history.</p>
+<button class="btn btn-primary" id="retryHistoryBtn">Retry</button>
+</div>`;
+$("retryHistoryBtn").addEventListener("click",loadSurveyHistory);
+}finally{
+historyLoading = false;
+}
+}
+/* ======================================
+   APPROVE SURVEY
+====================================== */
+async function approveSelectedSurvey(){
+if(actionInProgress || !selectedSurveyId) return;
+if(!hasPermission("surveys.manage")){
+toast("You do not have permission to approve surveys.","error");
+return;
+}
+if(selectedSurvey?.status !== "pending_approval"){
+toast("Only surveys pending approval can be approved.","error");
+return;
+}
+const confirmed = confirm(
+"Approve this survey? It will become active and may start receiving respondents."
+);
+if(!confirmed) return;
+const button = $("approveSurveyBtn");
+actionInProgress = true;
+if(button){
+button.disabled = true;
+button.textContent = "Approving...";
+}
+try{
+await callSurveys(
+"survey_approve",
+{survey_id:selectedSurveyId}
+);
+toast("Survey approved successfully.","success");
+closeModal("surveyModal");
+await loadSurveys();
+}catch(error){
+console.error("Survey approval error:",error);
+if(error.message === "SURVEY_NOT_PENDING_APPROVAL"){
+toast("This survey is no longer pending approval. Refresh the list.","error");
+}else if(error.message === "INSUFFICIENT_PERMISSION"){
+toast("You do not have permission to approve surveys.","error");
+}else{
+toast("Survey approval failed. Please try again.","error");
+}
+}finally{
+actionInProgress = false;
+}
+}
+/* ======================================
+   REJECT SURVEY
+====================================== */
+function openRejectModal(){
+if(!hasPermission("surveys.manage")){
+toast("You do not have permission to reject surveys.","error");
+return;
+}
+if(selectedSurvey?.status !== "pending_approval"){
+toast("Only surveys pending approval can be rejected.","error");
+return;
+}
+$("rejectionReason").value = "";
+openModal("rejectModal");
+}
+async function confirmRejectSurvey(){
+if(actionInProgress || !selectedSurveyId) return;
+const reason = $("rejectionReason").value.trim();
+if(reason.length < 5){
+toast("Please provide a rejection reason of at least 5 characters.","error");
+$("rejectionReason").focus();
+return;
+}
+if(reason.length > 1000){
+toast("The rejection reason is too long.","error");
+return;
+}
+if(!hasPermission("surveys.manage")){
+toast("You do not have permission to reject surveys.","error");
+return;
+}
+const button = $("confirmRejectBtn");
+actionInProgress = true;
+button.disabled = true;
+button.textContent = "Rejecting...";
+try{
+await callSurveys(
+"survey_reject",
+{
+survey_id:selectedSurveyId,
+reason
+}
+);
+closeModal("rejectModal");
+closeModal("surveyModal");
+toast("Survey rejected. Reason recorded in audit history.","success");
+await loadSurveys();
+}catch(error){
+console.error("Survey rejection error:",error);
+if(error.message === "SURVEY_NOT_PENDING_APPROVAL"){
+toast("This survey is no longer pending approval. Refresh the list.","error");
+}else if(error.message === "INSUFFICIENT_PERMISSION"){
+toast("You do not have permission to reject surveys.","error");
+}else{
+toast("Survey rejection failed. Please try again.","error");
+}
+}finally{
+actionInProgress = false;
+button.disabled = false;
+button.innerHTML = '<i data-lucide="x-circle"></i>Reject survey';
+renderIcons();
+}
+}
+/* ======================================
+   FILTER EVENTS
+====================================== */
 $("filterGroup").addEventListener("click",event=>{
-
 const button = event.target.closest("[data-status]");
-
 if(!button) return;
-
 const status = button.dataset.status;
-
 if(status === currentStatus) return;
-
 currentStatus = status;
 currentPage = 1;
-
 document.querySelectorAll(".filter-btn").forEach(item=>{
-
-item.classList.toggle(
-"active",
-item === button
-);
-
+item.classList.toggle("active",item === button);
 });
-
 loadSurveys();
-
 });
-
-
 /* ======================================
    SEARCH EVENTS
 ====================================== */
-
 $("searchInput").addEventListener("input",()=>{
-
 clearTimeout(searchTimer);
-
 searchTimer = setTimeout(()=>{
-
 applySearch();
-
 },180);
-
 });
-
-
 /* ======================================
    MODALS
 ====================================== */
-
 function openModal(id){
-
 $(id).classList.add("show");
-
 document.body.style.overflow = "hidden";
-
 }
-
 function closeModal(id){
-
 $(id).classList.remove("show");
-
 if(!document.querySelector(".modal.show")){
-
 document.body.style.overflow = "";
-
 }
-
 }
-
 document.querySelectorAll("[data-close]").forEach(button=>{
-
 button.addEventListener("click",()=>{
-
 closeModal(button.dataset.close);
-
 });
-
 });
-
 document.querySelectorAll(".modal").forEach(modal=>{
-
 modal.addEventListener("click",event=>{
-
 if(event.target === modal){
-
 closeModal(modal.id);
-
 }
-
 });
-
 });
-
-/* Escape closes the currently open modal. */
-
 document.addEventListener("keydown",event=>{
-
 if(event.key !== "Escape") return;
-
-const openModalElement =
-document.querySelector(".modal.show");
-
-if(openModalElement){
-
-closeModal(openModalElement.id);
-
+const openElement = document.querySelector(".modal.show");
+if(openElement){
+closeModal(openElement.id);
 }
-
 });
-
-
+$("confirmRejectBtn").addEventListener("click",confirmRejectSurvey);
 /* ======================================
    NAVIGATION
 ====================================== */
-
 function closeSidebar(){
-
 $("sidebar").classList.remove("open");
-
 $("sidebarOverlay").classList.remove("show");
-
 }
-
 $("menuBtn").addEventListener("click",()=>{
-
 $("sidebar").classList.add("open");
-
 $("sidebarOverlay").classList.add("show");
-
 });
-
 $("sidebarOverlay").addEventListener("click",closeSidebar);
-
 document.querySelectorAll(".sidebar .nav-link").forEach(link=>{
-
 link.addEventListener("click",()=>{
-
 if(window.innerWidth <= 760){
-
 closeSidebar();
-
 }
-
 });
-
 });
-
-
 /* ======================================
    BUTTON EVENTS
 ====================================== */
-
 $("refreshBtn").addEventListener("click",async()=>{
-
 if(loading) return;
-
 const button = $("refreshBtn");
-
 button.disabled = true;
-
 try{
-
 const success = await loadSurveys();
-
 if(success){
-
 toast("Survey list refreshed.","success");
-
 }
-
 }finally{
-
 button.disabled = false;
-
 }
-
 });
-
 $("logoutBtn").addEventListener("click",()=>{
-
 if(confirm("Are you sure you want to sign out?")){
-
 forceLogout();
-
 }
-
 });
-
 $("deniedLogout").addEventListener("click",()=>{
-
 forceLogout();
-
 });
-
-
 /* ======================================
    SESSION EVENTS
 ====================================== */
-
 client.auth.onAuthStateChange((event,session)=>{
-
 if(event === "SIGNED_OUT"){
-
 window.location.replace(LOGIN_URL);
-
 return;
-
 }
-
 if(event === "TOKEN_REFRESHED" && !session){
-
-forceLogout(
-"Your administrator session has expired."
-);
-
+forceLogout("Your administrator session has expired.");
 }
-
 });
-
-
 /* ======================================
    START
 ====================================== */
-
-if(window.lucide){
-
-lucide.createIcons();
-
-}
-
+renderIcons();
 updateDate();
-
 initializeAdmin();
-
 </script>
-
 </body>
 </html>
