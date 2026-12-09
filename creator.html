@@ -352,16 +352,21 @@ $('recentList').addEventListener('click',onCard);
 function mediaOk(url,type){try{let u=new URL(url.trim());if(u.protocol!=='https:')return false;let h=u.hostname.toLowerCase(),yt=h==='youtube.com'||h.endsWith('.youtube.com')||h==='youtu.be'||h.endsWith('.youtu.be'),dr=h==='drive.google.com'||h.endsWith('.drive.google.com')||h==='docs.google.com'||h.endsWith('.docs.google.com');if(type==='image'||type==='audio')return dr;if(type==='video')return yt||dr;return false}catch{return false}}
 function mediaEmbed(url,type){
 let u=url.trim();
+// Paste link only - extract File ID from ANY Drive format:
+// /file/d/ID/view , /open?id=ID , ?id=ID , /uc?id=ID
 let m=u.match(/\/d\/([A-Za-z0-9_-]+)/) || u.match(/[?&]id=([A-Za-z0-9_-]+)/);
 let fileId=m?m[1]:null;
+// IMAGE - thumbnail is strongest for <img>, works by pasting link only
 if(type==='image'){
-if(fileId) return 'https://drive.google.com/uc?export=view&id='+fileId;
+if(fileId) return 'https://drive.google.com/thumbnail?id='+fileId+'&sz=w1000';
 return u;
 }
+// AUDIO - direct stream, paste link only
 if(type==='audio'){
 if(fileId) return 'https://drive.google.com/uc?export=view&id='+fileId;
 return u;
 }
+// VIDEO - paste link only
 if(type==='video'){
 let y=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);
 if(y) return 'https://www.youtube.com/embed/'+y[1];
@@ -374,9 +379,9 @@ return u;
 function mediaHTML(m){
 if(!m||!m.type||!m.urls?.length)return'';
 let urls=m.urls,labels=m.labels||[];
-if(m.type==='image'){if(urls.length===1)return `<div class="media-box"><img src="${esc(mediaEmbed(urls[0],'image'))}"><small>${esc(labels[0]||'Image A')}</small></div>`;return `<div class="media-box"><div class="media-2">${urls.map((u,i)=>`<div><img src="${esc(mediaEmbed(u,'image'))}"><small>${esc(labels[i]||'Image '+(i?'B':'A'))}</small></div>`).join('')}</div></div>`}
+if(m.type==='image'){if(urls.length===1)return `<div class="media-box"><img src="${esc(mediaEmbed(urls[0],'image'))}" onerror="this.onerror=null;this.src='${esc(urls[0])}';this.style.display='none';this.nextElementSibling.style.display='block'"><small>${esc(labels[0]||'Image A')}</small><small style="display:none;color:#be123c">Image cannot load. Make Drive file Anyone with link.</small></div>`;return `<div class="media-box"><div class="media-2">${urls.map((u,i)=>`<div><img src="${esc(mediaEmbed(u,'image'))}"><small>${esc(labels[i]||'Image '+(i?'B':'A'))}</small></div>`).join('')}</div></div>`}
 if(m.type==='video')return `<div class="media-box"><iframe src="${esc(mediaEmbed(urls[0],'video'))}" allowfullscreen></iframe><small><a href="${esc(urls[0])}" target="_blank" rel="noopener">Open in YouTube / Drive</a></small></div>`;
-return `<div class="media-box"><audio controls src="${esc(mediaEmbed(urls[0],'audio'))}"></audio><small><a href="${esc(urls[0])}" target="_blank" rel="noopener">Open in Drive</a></small></div>`;
+return `<div class="media-box"><audio controls preload="metadata" src="${esc(mediaEmbed(urls[0],'audio'))}"></audio><small><a href="${esc(urls[0])}" target="_blank" rel="noopener">Open in Drive</a> — if audio no play, make file Anyone with link.</small></div>`;
 }
 function syncList(c,arr){
 [...c.querySelectorAll('.question')].forEach((el,i)=>{
@@ -399,9 +404,9 @@ let mediaBlock='';
 if(!scr){
 mediaBlock=`<div class="media-box"><label class="media-title">Media for this ${isP?'passage':'question'} (optional, FREE)</label>
 <div class="two"><div class="field"><label>Type</label><select class="q-media-type"><option value="" ${!med?'selected':''}>No media</option><option value="image" ${med?.type==='image'?'selected':''}>Image — Drive only (max 2)</option><option value="video" ${med?.type==='video'?'selected':''}>Video — YouTube / Drive (max 1)</option><option value="audio" ${med?.type==='audio'?'selected':''}>Audio — Drive only (max 1)</option></select></div><div class="field"><label>Label 1</label><input class="q-media-label" value="${esc(med?.labels?.[0]||'Image A')}" placeholder="Image A"></div></div>
-<div class="field"><label>Link 1</label><input class="q-media-url" value="${esc(med?.urls?.[0]||'')}" placeholder="https://drive.google.com/... or https://youtube.com/..."></div>
-<div class="field" style="${med?.type==='image'?'':'display:none'}"><label>Link 2 (Image only)</label><input class="q-media-url" value="${esc(med?.urls?.[1]||'')}" placeholder="Second image link"><label class="q-label2">Label 2</label><input class="q-media-label" value="${esc(med?.labels?.[1]||'Image B')}"></div>
-<div class="media-preview">${mediaHTML(med)}</div><small>Only youtube.com, youtu.be, drive.google.com, docs.google.com. Drive /view → /preview.</small></div>`;
+<div class="field"><label>Link 1</label><input class="q-media-url" value="${esc(med?.urls?.[0]||'')}" placeholder="Paste Drive / YouTube link here — no need to change it"></div>
+<div class="field" style="${med?.type==='image'?'':'display:none'}"><label>Link 2 (Image only)</label><input class="q-media-url" value="${esc(med?.urls?.[1]||'')}" placeholder="Second image link — paste only"><label class="q-label2">Label 2</label><input class="q-media-label" value="${esc(med?.labels?.[1]||'Image B')}"></div>
+<div class="media-preview">${mediaHTML(med)}</div><small>Just paste link. Make Drive file Anyone with link. Image = Drive, Video = YouTube / Drive, Audio = Drive.</small></div>`;
 }
 return `<div class="question"><div class="question-top"><strong>${scr?'Screening':'Question'} ${i+1} · Q${i+1}</strong><button type="button" class="btn btn-danger remove-question">Remove</button></div>
 <div class="field"><label>Question type</label><select class="q-type">${typeOpts}</select></div>
