@@ -157,6 +157,7 @@ main{max-width:1180px;margin:auto;padding:22px 18px 110px}
 </section>
 <section class="hero"><div><h2>Create a survey. Collect responses. Get insights.</h2><p>Build research, choose audience and target, track progress in one place.</p><div class="actions"><button class="btn btn-primary" id="heroCreateBtn">＋ Create survey</button><button class="btn btn-secondary" id="howBtn">How it works →</button></div></div></section>
 <div class="tabs"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="surveys">My Surveys</button><button class="tab" data-tab="create">Create Survey</button><button class="tab" data-tab="results">Results</button></div>
+
 <section class="panel active" id="overview">
 <div class="grid">
 <div class="card"><div class="stat-label">Total surveys</div><div class="stat-value" id="statTotal">—</div><div class="stat-foot">Surveys you created</div></div>
@@ -233,6 +234,7 @@ main{max-width:1180px;margin:auto;padding:22px 18px 110px}
 <div class="modal" id="viewSurveyModal"><div class="modal-box"><div class="modal-head"><h2 id="viewSurveyTitle">Survey details</h2><button class="close" data-close="viewSurveyModal">×</button></div><div id="viewSurveyContent"></div></div></div>
 <div class="modal" id="confirmModal"><div class="modal-box"><div class="modal-head"><h2 id="confirmTitle">Please confirm</h2><button class="close" data-close="confirmModal">×</button></div><p id="confirmBody"></p><div class="actions"><button class="btn btn-danger" id="confirmOkBtn" type="button">Confirm</button><button class="btn btn-secondary" data-close="confirmModal">Cancel</button></div></div></div>
 <div class="modal" id="noticeModal"><div class="modal-box"><div class="modal-head"><h2 id="noticeTitle">Notice</h2><button class="close" data-close="noticeModal">×</button></div><div id="noticeBody"></div><div class="actions"><button class="btn btn-primary" data-close="noticeModal">Close</button></div></div></div>
+
 <style>
 .mt12{margin-top:12px}.mb10{margin-bottom:10px}.mt0{margin-top:0}.mt10{margin-top:10px}.mt13{margin-top:13px}.mb0{margin-bottom:0}.pl18{padding-left:18px}.lh18{line-height:1.8}.calc-title{font-size:19px;margin:5px 0 2px}.q-head{font-weight:700;margin:7px 0}.card-mt{margin-top:11px}.resp-row{border-top:1px solid #e1ece4;padding:11px 0}.muted-12{font-size:12px}.muted-11{font-size:11px}
 .mt5{margin-top:5px}
@@ -348,7 +350,27 @@ $('agreeTerms').checked=false;$('payBtn').disabled=true;$('paymentMessage').inne
 $('surveyList').addEventListener('click',onCard);
 $('recentList').addEventListener('click',onCard);
 function mediaOk(url,type){try{let u=new URL(url.trim());if(u.protocol!=='https:')return false;let h=u.hostname.toLowerCase(),yt=h==='youtube.com'||h.endsWith('.youtube.com')||h==='youtu.be'||h.endsWith('.youtu.be'),dr=h==='drive.google.com'||h.endsWith('.drive.google.com')||h==='docs.google.com'||h.endsWith('.docs.google.com');if(type==='image'||type==='audio')return dr;if(type==='video')return yt||dr;return false}catch{return false}}
-function mediaEmbed(url,type){let u=url.trim();if(type==='video'){let m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);if(m)return 'https://www.youtube.com/embed/'+m[1];if(u.includes('/view'))return u.replace('/view','/preview').split('?')[0];return u}if(u.includes('/view'))return u.replace('/view','/preview').split('?')[0];return u}
+function mediaEmbed(url,type){
+let u=url.trim();
+let m=u.match(/\/d\/([A-Za-z0-9_-]+)/) || u.match(/[?&]id=([A-Za-z0-9_-]+)/);
+let fileId=m?m[1]:null;
+if(type==='image'){
+if(fileId) return 'https://drive.google.com/uc?export=view&id='+fileId;
+return u;
+}
+if(type==='audio'){
+if(fileId) return 'https://drive.google.com/uc?export=view&id='+fileId;
+return u;
+}
+if(type==='video'){
+let y=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);
+if(y) return 'https://www.youtube.com/embed/'+y[1];
+if(fileId) return 'https://drive.google.com/file/d/'+fileId+'/preview';
+if(u.includes('/view')) return u.replace('/view','/preview').split('?')[0];
+return u;
+}
+return u;
+}
 function mediaHTML(m){
 if(!m||!m.type||!m.urls?.length)return'';
 let urls=m.urls,labels=m.labels||[];
