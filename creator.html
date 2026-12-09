@@ -366,7 +366,7 @@ let o=el.querySelector('.q-options');if(o)q.options=o.value.split('\n').map(x=>x
 let r=el.querySelector('.q-required');if(r)q.required=r.checked;
 let sp=el.querySelectorAll('.q-special');if(sp.length){q.special_options={};sp.forEach(s=>q.special_options[s.dataset.k]=s.checked)}
 let mt=el.querySelector('.q-media-type');
-if(mt){let type=mt.value,urls=[...el.querySelectorAll('.q-media-url')].map(x=>x.value.trim()).filter(Boolean),labels=[...el.querySelectorAll('.q-media-label')].map(x=>x.value.trim());if(urls.length)q.media={type,urls,labels};else delete q.media}
+if(mt){let type=mt.value,urls=[...el.querySelectorAll('.q-media-url')].map(x=>x.value.trim()).filter(Boolean),labels=[...el.querySelectorAll('.q-media-label')].map(x=>x.value.trim());if(type){q.media={type,urls,labels}}else if(urls.length){q.media={type:'image',urls,labels}}else{delete q.media}}
 let corr=el.querySelector('.q-correct');if(corr){let v=corr.value.trim();if(v!=='')q.correct_answer=v;else delete q.correct_answer}
 });
 }
@@ -424,7 +424,10 @@ if(type==='reading_passage')return{type,prompt,content:String(q.content!==undefi
 let out={type,prompt,required:q.required!==undefined?q.required:(type!=='long_text')};
 if(['single_choice','multiple_choice','dropdown'].includes(type))out.options=Array.isArray(q.options)?q.options:[];
 if(q.special_options&&['single_choice','multiple_choice','dropdown'].includes(type)&&arr!==screening)out.special_options={all_of_above:!!q.special_options.all_of_above,none_of_above:!!q.special_options.none_of_above,other:!!q.special_options.other,prefer_not_to_say:!!q.special_options.prefer_not_to_say};
-if(q.media&&arr!==screening)out.media={type:q.media.type,urls:q.media.urls,labels:q.media.labels||[]};
+if(q.media&&arr!==screening){
+let m={type:q.media.type,urls:q.media.urls||[],labels:q.media.labels||[]};
+if(m.urls.length)out.media=m;
+}
 if(q.id)out.id=q.id;
 if(q.correct_answer)out.correct_answer=q.correct_answer;
 return out;
