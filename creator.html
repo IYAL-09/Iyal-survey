@@ -378,9 +378,15 @@ return u;
 function mediaHTML(m){
 if(!m||!m.type||!m.urls?.length)return'';
 let urls=m.urls,labels=m.labels||[];
-if(m.type==='image'){if(urls.length===1)return `<div class="media-box"><img src="${esc(mediaEmbed(urls[0],'image'))}"><small>${esc(labels[0]||'Image A')}</small></div>`;return `<div class="media-box"><div class="media-2">${urls.map((u,i)=>`<div><img src="${esc(mediaEmbed(u,'image'))}"><small>${esc(labels[i]||'Image '+(i?'B':'A'))}</small></div>`).join('')}</div></div>`}
-if(m.type==='video')return `<div class="media-box"><iframe src="${esc(mediaEmbed(urls[0],'video'))}" allowfullscreen></iframe><small><a href="${esc(urls[0])}" target="_blank" rel="noopener">Open in YouTube / Drive</a></small></div>`;
-return `<div class="media-box"><iframe src="${esc(mediaEmbed(urls[0],'audio'))}" style="width:100%;height:80px;border:0;border-radius:9px"></iframe><small><a href="${esc(urls[0])}" target="_blank" rel="noopener">Open in Drive</a> — make file Anyone with link.</small></div>`;
+if(m.type==='image'){if(urls.length===1)return `<div class="media-box"><img src="${esc(mediaEmbed(urls[0],'image'))}" style="width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000;border-radius:9px;display:block"><small>${esc(labels[0]||'Image A')}</small></div>`;return `<div class="media-box"><div class="media-2">${urls.map((u,i)=>`<div><img src="${esc(mediaEmbed(u,'image'))}" style="width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000;border-radius:9px;display:block"><small>${esc(labels[i]||'Image '+(i?'B':'A'))}</small></div>`).join('')}</div></div>`}
+if(m.type==='video'){
+let u=urls[0];
+let isYT=u.includes('youtube.com')||u.includes('youtu.be');
+if(isYT) return `<div class="media-box"><iframe src="${esc(mediaEmbed(u,'video'))}" allowfullscreen></iframe><small><a href="${esc(u)}" target="_blank" rel="noopener">Open in YouTube / Drive</a></small></div>`;
+let fid=(u.match(/\/d\/([A-Za-z0-9_-]+)/)||u.match(/[?&]id=([A-Za-z0-9_-]+)/)||[])[1]||'';
+return `<div class="media-box"><video controls playsinline style="width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000;border-radius:9px" src="https://drive.google.com/uc?export=view&id=${esc(fid)}"></video><small><a href="${esc(u)}" target="_blank" rel="noopener">Open in Drive</a></small></div>`;
+}
+return `<div class="media-box"><iframe src="${esc(mediaEmbed(urls[0],'audio'))}" style="width:100%;height:80px;border:0;border-radius:9px" allow="autoplay"></iframe><small><a href="${esc(urls[0])}" target="_blank" rel="noopener">Open in Drive</a> — make file Anyone with link.</small></div>`;
 }
 function syncList(c,arr){
 [...c.querySelectorAll('.question')].forEach((el,i)=>{
