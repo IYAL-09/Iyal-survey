@@ -1,554 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>Marketplace | Iyal Surveys</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#ffffff"><title>Marketplace | Iyal Surveys</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  color-scheme: light;
-  --dark:#ffffff;
-  --dark2:#f1f5f2;
-  --green:#0A8A4A;
-  --green-dark:#08743e;
-  --gray-bg:#E9E9E9;
-  --text:#17231b;
-  --muted:#68776d;
-  --white:#ffffff;
-  --surface:#ffffff;
-  --surface-2:#f8faf9;
-  --surface-3:#eef4ef;
-  --border:#e3eae5;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--gray-bg);
-  color:var(--text);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  min-height:100vh;
-}
-button, input, textarea, select { font:inherit; }
-button { cursor:pointer; }
-button:disabled { opacity:.5; cursor:not-allowed; }
-.topbar {
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  color:var(--text);
-  height:68px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 6%;
-  position:sticky;
-  top:0;
-  z-index:100;
-  border-bottom:1px solid var(--border);
-  box-shadow:0 4px 20px rgba(23,35,27,.04);
-}
-.brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:#17231b;
-  text-decoration:none;
-  font-size:20px;
-  font-weight:800;
-  letter-spacing:-.2px;
-}
-.brand img {
-  width:47px;height:47px;border-radius:16px;border:1px solid rgba(74,222,128,.45);object-fit:cover;box-shadow:0 5px 18px rgba(34,197,94,.15)}
-.header-actions { display:flex; align-items:center; gap:14px; }
-.icon-btn {
-  width:44px; height:44px; border:1px solid var(--border); border-radius:12px; background:#ffffff; color:#17231b;
-  display:grid; place-items:center; font-size:0; position:relative; box-shadow:0 2px 8px rgba(0,0,0,.04); transition:.2s ease;
-}
-.icon-btn:hover { background:#f1f5f2; border-color:#cfe8d6; }
-.icon-btn:active { transform:scale(.96); }
-.icon-btn::before, .icon-btn::after {
-  content:""; position:absolute; left:13px; right:13px; height:2px; background:#17231b; border-radius:2px;
-}
-.icon-btn::before { top:16px; box-shadow:0 6px 0 #17231b; }
-.icon-btn::after { bottom:16px; }
-.menu-wrap { position:relative; }
-.dropdown {
-  display:block; position:absolute; right:0; top:54px; width:248px; background:white; color:var(--text);
-  border-radius:16px; padding:8px; box-shadow:0 20px 45px rgba(23,35,27,.14), 0 2px 8px rgba(23,35,27,.06);
-  border:1px solid var(--border); z-index:200; opacity:0; visibility:hidden; transform:translateY(-6px) scale(.98);
-  transform-origin:top right; transition:opacity .18s ease, transform .18s ease, visibility .18s;
-}
-.dropdown.show { opacity:1; visibility:visible; transform:translateY(0) scale(1); }
-.dropdown a, .dropdown button {
-  display:flex; align-items:center; gap:10px; width:100%; border:0; background:transparent; padding:12px 12px;
-  text-align:left; text-decoration:none; color:var(--text); border-radius:10px; font-size:14px; font-weight:500; transition:.15s ease;
-}
-.dropdown a::before, .dropdown button::before { content:""; width:6px; height:6px; border-radius:50%; background:#d9e5dc; flex-shrink:0; }
-.dropdown a:hover, .dropdown button:hover { background:#eef6f0; color:#15803d; }
-.dropdown a:hover::before, .dropdown button:hover::before { background:#16a34a; }
-.dropdown hr { border:0; border-top:1px solid #eef1ee; margin:8px 4px; }
-.dropdown a[href="marketplace.html"] { display:none; }
-.page { max-width:1100px; margin:auto; padding:42px 24px 110px; }
-.page-heading { margin-bottom:30px; }
-.page-heading h1 { margin:0 0 8px; font-size:30px; font-weight:800; color:#17231b; }
-.page-heading p { color:#68776d; margin:0; line-height:1.6; }
-.survey-list { display:flex; flex-direction:column; gap:16px; }
-.survey-card {
-  position:relative; overflow:hidden; background:#ffffff; max-width:920px; width:100%; margin:auto;
-  padding:19px 22px; display:grid; grid-template-columns:minmax(0,1fr) auto 48px; align-items:center; gap:18px;
-  border:1px solid #e3eae5; border-radius:14px 14px 100px 14px; box-shadow:0 3px 12px rgba(0,0,0,.045);
-  cursor:pointer; transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
-}
-.survey-card::after {
-  content:""; position:absolute; top:0; right:0; width:55px; height:55px; background:#0A8A4A; border-radius:0 0 0 55px; pointer-events:none;
-}
-.survey-card:hover { border-color:#a7d9b5; box-shadow:0 8px 22px rgba(0,0,0,.075); transform:translateY(-2px); }
-.survey-card:active { transform:scale(.99); }
-.survey-card:focus-visible { outline:3px solid rgba(10,138,74,.25); outline-offset:3px; }
-.survey-title { font-size:20px; line-height:1.35; font-weight:700; color:#17231b; margin:0; overflow-wrap:anywhere; }
-.survey-new {
-  display:inline-flex; align-items:center; justify-content:center; background:#e8f5ed; color:#0A8A4A;
-  border:1px solid #c7e8d2; border-radius:20px; padding:4px 9px; font-size:10px; font-weight:800; letter-spacing:.4px; margin-bottom:7px;
-}
-.survey-meta { margin-top:7px; display:flex; align-items:center; gap:6px; color:#68776d; font-size:13px; }
-.survey-meta svg { width:17px; height:17px; flex-shrink:0; }
-.reward-box { text-align:center; white-space:nowrap; }
-.reward-amount { font-size:27px; font-weight:800; color:#0A8A4A; line-height:1; }
-.reward-label { margin-top:5px; color:#68776d; font-size:12px; }
-.start-circle {
-  width:44px; height:44px; border:none; border-radius:50%; background:#0A8A4A; color:white;
-  display:grid; place-items:center; flex-shrink:0; transition:background .2s ease,transform .2s ease;
-}
-.start-circle:hover { background:#08743e; transform:scale(1.06); }
-.start-circle:active { transform:scale(.94); }
-.start-circle svg { width:22px; height:22px; }
-.skeleton-card {
-  position:relative; background:#ffffff; max-width:920px; width:100%; margin:auto; padding:19px 22px;
-  border:1px solid #e3eae5; border-radius:14px 14px 100px 14px; display:grid;
-  grid-template-columns:minmax(0,1fr) auto 48px; gap:18px; align-items:center;
-  box-shadow:0 3px 12px rgba(0,0,0,.045); overflow:hidden;
-}
-.skeleton-card::after {
-  content:""; position:absolute; top:0; right:0; width:55px; height:55px; background:#0A8A4A; border-radius:0 0 0 55px; opacity:.18; pointer-events:none;
-}
-.skeleton { background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%); background-size:200% 100%; animation:shimmer 1.3s infinite; border-radius:8px; }
-.skeleton-title { height:22px; width:65%; }
-.skeleton-small { height:13px; width:35%; margin-top:10px; }
-.skeleton-reward { height:25px; width:85px; }
-.skeleton-circle { height:44px; width:44px; border-radius:50%; }
-@keyframes shimmer { to { background-position:-200% 0; } }
-.state-box { max-width:600px; margin:55px auto; text-align:center; padding:35px 22px; }
-.state-emoji { font-size:48px; margin-bottom:15px; }
-.state-box h2 { font-size:22px; margin:0 0 10px; }
-.state-box p { color:#68776d; line-height:1.7; margin:0 0 22px; }
-.primary-btn, .secondary-btn { border:0; border-radius:10px; padding:14px 22px; font-weight:700; font-size:15px; }
-.primary-btn { background:var(--green); color:white; }
-.primary-btn:hover { background:var(--green-dark); }
-.secondary-btn { background:#e9eeea; color:#333; }
-.full-btn { width:100%; }
-.resume-card {
-  max-width:920px; margin:0 auto 20px; background:#e8f5ed; border:1px solid #b9e1c8; padding:20px;
-  border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:15px;
-}
-.resume-card h3 { margin:0 0 5px; font-size:16px; }
-.resume-card p { margin:0; color:#53705e; font-size:13px; }
-.journey { display:none; max-width:760px; margin:10px auto; background:white; padding:32px; border-radius:16px; box-shadow:0 12px 35px rgba(0,0,0,.09); animation:panelIn .25s ease; }
-.journey.active { display:block; }
-@keyframes panelIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-.journey h2 { font-size:25px; margin:0 0 12px; }
-.journey-description { color:#666; line-height:1.7; margin-bottom:25px; }
-.step-label { color:var(--green); font-size:13px; font-weight:700; margin-bottom:12px; text-transform:uppercase; letter-spacing:.5px; }
-.form-group { margin:22px 0; }
-.form-group label { display:block; font-weight:600; margin-bottom:12px; line-height:1.5; }
-.form-control { width:100%; padding:14px; border:1px solid #d6d9de; border-radius:9px; outline:none; background:white; color:#222; }
-.form-control:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(10,138,74,.1); }
-.option-list { display:flex; flex-direction:column; gap:10px; }
-.option { display:flex; align-items:center; gap:12px; border:1px solid #ddd; padding:14px; border-radius:9px; cursor:pointer; line-height:1.5; }
-.option:hover { border-color:var(--green); background:#f7fcf8; }
-.option input { accent-color:var(--green); width:18px; height:18px; flex-shrink:0; }
-.journey-actions { display:flex; gap:12px; margin-top:28px; }
-.journey-actions button { flex:1; }
-.consent-note { background:#f5f7f6; border-left:4px solid var(--green); padding:16px; border-radius:7px; line-height:1.7; color:#555; font-size:14px; margin:20px 0; }
-.consent-check { display:flex; align-items:flex-start; gap:12px; line-height:1.6; font-size:14px; margin:20px 0; }
-.consent-check input { width:19px; height:19px; accent-color:var(--green); margin-top:2px; flex-shrink:0; }
-.consent-check a { color:var(--green); font-weight:600; }
-.question-progress { width:100%; height:8px; background:#e9ecef; border-radius:20px; overflow:hidden; margin:18px 0 12px; }
-.question-progress-fill { height:100%; background:var(--green); width:0%; transition:width .3s ease; }
-.question-counter { font-size:13px; color:#777; margin-bottom:25px; }
-.question-prompt { font-size:21px; font-weight:700; line-height:1.5; margin-bottom:22px; }
-.reading-content { background:#f5f6f7; border-radius:10px; padding:20px; line-height:1.8; white-space:pre-wrap; }
-.likert-options { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
-.likert-choice { border:1px solid #ddd; background:white; padding:15px 5px; border-radius:9px; font-weight:700; }
-.likert-choice.selected { border-color:var(--green); background:#e8f5ed; color:var(--green); }
-.question-transition { animation:questionIn .3s ease; }
-@keyframes questionIn { from { opacity:0; transform:translateX(-25px); } to { opacity:1; transform:translateX(0); } }
-.result-panel { text-align:center; padding:25px 5px; }
-.result-icon { font-size:55px; margin-bottom:15px; }
-.result-panel h2 { margin:0 0 12px; }
-.result-panel p { color:#666; line-height:1.8; margin-bottom:25px; }
-.modal-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,.58); z-index:500; align-items:center; justify-content:center; padding:20px; }
-.modal-backdrop.show { display:flex; }
-.modal { width:100%; max-width:420px; background:white; border-radius:18px; padding:30px 24px; text-align:center; animation:panelIn .2s ease; }
-.modal h2 { margin:0 0 10px; }
-.modal p { color:#666; line-height:1.7; }
-.modal-reward { font-size:38px; color:var(--green); font-weight:800; margin:15px 0 22px; }
-.toast { position:fixed; left:50%; bottom:95px; transform:translateX(-50%); background:#222; color:white; padding:13px 18px; border-radius:9px; z-index:800; font-size:13px; max-width:calc(100% - 30px); text-align:center; display:none; }
-.toast.show { display:block; }
-.bottom-nav {
-  position:fixed; bottom:12px; left:50%; transform:translateX(-50%); width:min(430px, calc(100% - 24px)); height:64px;
-  background:rgba(255,255,255,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-  display:flex; justify-content:space-around; align-items:center; z-index:100; padding:6px 8px calc(6px + env(safe-area-inset-bottom));
-  border:1px solid var(--border); border-radius:22px; box-shadow:0 12px 30px rgba(23,35,27,.12), 0 2px 8px rgba(23,35,27,.06);
-}
-.bottom-nav a, .bottom-nav button {
-  flex:1; border:0; background:transparent; color:#68776d; text-decoration:none; font-size:11px; font-weight:600;
-  display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 2px 6px; border-radius:14px; transition:.15s ease;
-}
-.bottom-nav a:hover, .bottom-nav button:hover { background:#eef6f0; color:#15803d; }
-.bottom-nav a:active, .bottom-nav button:active { transform:scale(.96); }
-.bottom-nav span { font-size:21px; line-height:1; color:#16a34a; width:36px; height:26px; display:grid; place-items:center; border-radius:999px; background:#eef6f0; }
-@media (max-width:640px) {
-  .topbar { height:64px; padding:0 16px; }
-  .brand { font-size:18px; }
-  .page { padding:28px 14px 110px; }
-  .page-heading h1 { font-size:25px; }
-  .survey-card { padding:15px; grid-template-columns:minmax(0,1fr) auto 40px; gap:10px; border-radius:12px 12px 75px 12px; }
-  .survey-title { font-size:17px; }
-  .survey-meta { font-size:12px; margin-top:6px; }
-  .survey-meta svg { width:16px; height:16px; }
-  .reward-amount { font-size:23px; }
-  .reward-label { font-size:11px; margin-top:5px; }
-  .start-circle { width:40px; height:40px; }
-  .start-circle svg { width:19px; height:19px; }
-  .skeleton-card { padding:15px; grid-template-columns:minmax(0,1fr) auto 40px; gap:10px; border-radius:12px 12px 75px 12px; }
-  .skeleton-title { height:19px; width:65%; }
-  .skeleton-small { height:12px; width:35%; margin-top:8px; }
-  .skeleton-reward { width:70px; height:23px; }
-  .skeleton-circle { width:40px; height:40px; }
-  .journey { padding:25px 19px; }
-  .journey h2 { font-size:22px; }
-  .question-prompt { font-size:19px; }
-  .resume-card { align-items:flex-start; flex-direction:column; }
-  .dropdown { width:min(260px, calc(100vw - 28px)); right:-4px; }
-  .bottom-nav { width:calc(100% - 20px); bottom:10px; }
-}
-@media (max-width:420px) {
-  .survey-card { grid-template-columns:minmax(0,1fr) auto; gap:9px; border-radius:12px 12px 65px 12px; }
-  .survey-title { font-size:17px; }
-  .reward-box { grid-column:1; grid-row:2; text-align:left; }
-  .start-circle { grid-column:2; grid-row:1 / span 2; }
-  .skeleton-card { grid-template-columns:minmax(0,1fr) auto; gap:9px; border-radius:12px 12px 65px 12px; }
-  .skeleton-reward { grid-column:1; grid-row:2; width:70px; }
-  .skeleton-circle { grid-column:2; grid-row:1 / span 2; }
-  .likert-options { gap:5px; }
-  .likert-choice { padding:13px 2px; }
-  .journey-actions { flex-direction:column; }
-}
-</style>
-</head>
-<body>
-<header class="topbar">
-<a href="dashboard.html" class="brand"><img src="iyallogo.png" alt="Iyal Surveys"><span>Iyal Surveys</span></a>
-<div class="header-actions"><div class="menu-wrap"><button class="icon-btn" id="menuButton" aria-label="Open menu">☰</button><div class="dropdown" id="menuDropdown"><a href="dashboard.html">Dashboard</a><a href="creator.html">Creator Studio</a><a href="marketplace.html">Marketplace</a><a href="leaderboard.html">Leaderboard</a><a href="referrals.html">Referrals</a><a href="withdraw.html">Cash Out</a><hr><a href="terms.html">Terms & Conditions</a><a href="privacy.html">Privacy Policy</a><a href="about.html">About Us</a><a href="disclaimer.html">Disclaimer</a><a href="support.html">Support</a><a href="settings.html">Settings</a><a href="profile.html">Profile</a><hr><button id="logoutButton">Log out</button></div></div></div>
-</header>
-<main class="page">
-<div id="marketplaceView"><div class="page-heading"><h1>Survey Marketplace</h1><p>Find surveys that match you and earn rewards for sharing your opinions.</p></div><div id="resumeContainer"></div><div class="survey-list" id="surveyList"></div><div id="marketplaceState"></div></div>
-<section class="journey" id="screeningView"><div class="step-label">Eligibility check</div><h2>Let's see if you qualify</h2><p class="journey-description">Please answer the following questions honestly. Your answers help us determine whether this survey is suitable for you.</p><div id="screeningQuestions"></div><div class="journey-actions"><button class="secondary-btn" id="screeningBack">Back</button><button class="primary-btn" id="screeningContinue">Continue</button></div></section>
-<section class="journey" id="screenoutView"><div class="result-panel"><div class="result-icon">💚</div><h2 id="screenoutTitle">This survey isn't the right match for you.</h2><p id="screenoutMessage">Thank you for taking the time to answer those questions. The research partner is currently looking for a different audience, so you won't be able to continue with this particular survey. This doesn't mean you've done anything wrong.</p><button class="primary-btn full-btn" id="screenoutButton">Find More Surveys</button></div></section>
-<section class="journey" id="consentView"><div class="step-label">Before you begin</div><h2>Survey information and consent</h2><p class="journey-description">Please read the information below before deciding whether to participate in this survey.</p><div class="consent-note">By participating, you agree to answer the survey questions honestly. Please review our <a href="terms.html" target="_blank">Terms & Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a> to understand the rules of participation and how information submitted through Iyal Surveys is handled.<br><br>You may decline participation. If you decline, this survey attempt will be closed and cannot be restarted.</div><label class="consent-check"><input type="checkbox" id="consentCheckbox"><span>I have read the information above and agree to participate in this survey.</span></label><div class="journey-actions"><button class="secondary-btn" id="declineConsent">Decline</button><button class="primary-btn" id="acceptConsent" disabled>Continue</button></div></section>
-<section class="journey" id="preparingView"><div class="result-panel"><div class="result-icon">⏳</div><h2>Preparing your survey...</h2><p>Please wait while we prepare your questions.</p></div></section>
-<section class="journey" id="questionView"><div class="step-label">Survey in progress</div><h2 id="questionHeading">Your Questions</h2><div class="question-progress"><div class="question-progress-fill" id="progressFill"></div></div><div class="question-counter" id="questionCounter"></div><div id="questionContent" class="question-transition"></div><div class="journey-actions"><button class="primary-btn full-btn" id="nextQuestionButton" disabled>Next</button></div><p id="inactivityWarning" style="display:none;color:#b36b00;font-size:13px;margin-top:18px;">Your survey session will expire soon due to inactivity. Please continue to keep your session active.</p></section>
-<section class="journey" id="completionView"><div class="result-panel"><div class="result-icon">🎉</div><h2>Congratulations!</h2><p>You've successfully reached the end of this survey. Continue below so we can verify your answers and process your reward.</p><button class="primary-btn full-btn" id="completeSurveyButton">Continue to get your reward</button></div></section>
-<section class="journey" id="errorView"><div class="result-panel"><div class="result-icon">⚠️</div><h2 id="errorTitle">Something went wrong</h2><p id="errorMessage">We couldn't complete your request. Please try again.</p><button class="primary-btn full-btn" id="errorRetryButton">Try Again</button><button class="secondary-btn full-btn" style="margin-top:10px" id="errorMarketplaceButton">Back to Marketplace</button></div></section>
-</main>
+:root{--bg:#F7F9F8;--card:#fff;--border:#E7ECE9;--muted:#69766F;--green:#0A8A4A;--green-dark:#08743e;--text:#17231b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.topbar{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;color:#17231b;text-decoration:none;font-size:20px;font-weight:800}.brand img{width:47px;height:47px;border-radius:16px;object-fit:cover}
+.header-actions{display:flex;gap:14px}.icon-btn{width:44px;height:44px;border:1px solid var(--border);border-radius:12px;background:#fff;display:grid;place-items:center;position:relative}.icon-btn::before,.icon-btn::after{content:"";position:absolute;left:13px;right:13px;height:2px;background:#17231b}.icon-btn::before{top:16px;box-shadow:0 6px 0 #17231b}.icon-btn::after{bottom:16px}
+.menu-wrap{position:relative}.dropdown{position:absolute;right:0;top:54px;width:248px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 20px 45px rgba(0,0,0,.14);border:1px solid var(--border);z-index:200;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s}.dropdown.show{opacity:1;visibility:visible;transform:none}.dropdown a,.dropdown button{display:flex;gap:10px;width:100%;border:0;background:transparent;padding:12px;text-align:left;text-decoration:none;color:var(--text);border-radius:10px;font-size:14px;font-weight:500}.dropdown a:hover,.dropdown button:hover{background:#eef6f0;color:#15803d}.dropdown hr{border:0;border-top:1px solid #eef1ee;margin:8px 4px}.dropdown a[href="marketplace.html"]{display:none}
+.page{max-width:1100px;margin:auto;padding:42px 24px 110px}.page-heading{margin-bottom:30px}.page-heading h1{margin:0 0 8px;font-size:30px;font-weight:800}.page-heading p{color:var(--muted);margin:0;line-height:1.6}
+.survey-list{display:flex;flex-direction:column;gap:16px}
+.survey-card{background:#fff;max-width:920px;width:100%;margin:auto;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto 48px;align-items:center;gap:18px;border:1px solid var(--border);border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.04);cursor:pointer;transition:.2s}
+.survey-card:hover{border-color:#0A8A4A;transform:translateY(-2px)}.survey-title{font-size:18px;line-height:1.35;font-weight:700;margin:0}.survey-new{display:inline-flex;background:#e8f5ed;color:#0A8A4A;border:1px solid #c7e8d2;border-radius:20px;padding:4px 9px;font-size:12px;font-weight:800;margin-bottom:7px}
+.survey-meta{margin-top:7px;display:flex;gap:6px;color:var(--muted);font-size:14px}.reward-box{text-align:center;white-space:nowrap}.reward-amount{font-size:27px;font-weight:800;color:#0A8A4A}.reward-label{margin-top:5px;color:var(--muted);font-size:12px}.reward-pill{background:#E8F5ED;color:#0A8A4A;border-radius:999px;padding:4px 10px;font-weight:700}
+.start-circle{width:44px;height:44px;border:none;border-radius:50%;background:#0A8A4A;color:#fff;display:grid;place-items:center}.start-circle svg{width:22px;height:22px}
+.skeleton-card{background:#fff;max-width:920px;width:100%;margin:auto;padding:19px 22px;border:1px solid var(--border);border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) auto 48px;gap:18px}.skeleton{background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%);background-size:200% 100%;animation:shimmer 1.3s infinite;border-radius:8px}.skeleton-title{height:22px;width:65%}.skeleton-small{height:13px;width:35%;margin-top:10px}.skeleton-reward{height:25px;width:85px}.skeleton-circle{height:44px;width:44px;border-radius:50%}@keyframes shimmer{to{background-position:-200% 0}}
+.state-box{max-width:600px;margin:55px auto;text-align:center;padding:35px 22px}.state-box h2{font-size:22px;margin:0 0 10px}.state-box p{color:var(--muted);line-height:1.7;margin:0 0 22px}
+.primary-btn,.secondary-btn{border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:15px}.primary-btn{background:var(--green);color:#fff}.primary-btn:hover{background:var(--green-dark)}.secondary-btn{background:#e9eeea;color:#333}.full-btn{width:100%}
+.resume-card{max-width:920px;margin:0 auto 20px;background:#e8f5ed;border:1px solid #b9e1c8;padding:20px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:15px}.resume-card h3{margin:0 0 5px;font-size:16px}.resume-card p{margin:0;color:#53705e;font-size:14px}
+.journey{display:none;max-width:760px;margin:10px auto;background:#fff;padding:32px;border-radius:16px;box-shadow:0 12px 35px rgba(0,0,0,.09);animation:panelIn .25s ease}.journey.active{display:block}@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.journey h2{font-size:20px;font-weight:700;margin:0 0 12px}.journey-description{color:#666;line-height:1.7;margin-bottom:25px;font-size:15px}.step-label{color:var(--green);font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.form-group{margin:22px 0}.form-group label{display:block;font-weight:600;margin-bottom:12px;line-height:1.5;font-size:15px}.form-control{width:100%;padding:14px;border:1px solid #d6d9de;border-radius:12px;outline:none;background:#fff;font-size:15px}.form-control:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(10,138,74,.15)}
+.option-list{display:flex;flex-direction:column;gap:10px}.option{display:flex;align-items:center;gap:12px;border:1px solid var(--border);padding:14px;min-height:48px;border-radius:12px;cursor:pointer;transition:.15s;font-size:15px}.option:hover{border-color:var(--green);background:#f7fcf8}.option.selected{border-color:#16A34A;background:#E8F5ED}.option input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0}
+.journey-actions{display:flex;gap:12px;margin-top:28px}.journey-actions button{flex:1}
+.consent-note{background:#f5f7f6;border-left:4px solid var(--green);padding:16px;border-radius:7px;line-height:1.7;color:#555;font-size:14px;margin:20px 0}.consent-check{display:flex;gap:12px;line-height:1.6;font-size:15px;margin:20px 0}.consent-check input{width:19px;height:19px;accent-color:var(--green);margin-top:2px}.consent-section{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0}.consent-section label{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}.consent-section p{margin:6px 0 0;font-size:15px;line-height:1.6}.scroll-box{max-height:140px;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:6px;font-size:15px;line-height:1.6}.consent-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:14px}
+.question-progress{width:100%;height:6px;background:#e9ecef;border-radius:999px;overflow:hidden;margin:18px 0 12px}.question-progress-fill{height:100%;background:var(--green);width:0%;transition:width .3s}.question-counter{font-size:14px;color:#777;margin-bottom:25px}.question-prompt{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:22px}
+.reading-content{background:#f5f6f7;border-radius:12px;padding:20px;line-height:1.8;white-space:pre-wrap;font-size:15px}
+.likert-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.likert-btn{border:1px solid var(--border);background:#fff;padding:12px 4px;border-radius:12px;min-height:56px;display:flex;flex-direction:column;gap:4px;align-items:center}.likert-btn.selected{border-color:#16A34A;background:#E8F5ED}.lik-num{font-weight:800;font-size:15px}.lik-label{font-size:12px;line-height:1.2;text-align:center}.lik-selected{margin-top:8px;font-size:14px;font-weight:600;color:#0A8A4A}
+.yn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.yn-btn{border:1px solid var(--border);background:#fff;padding:16px;border-radius:12px;min-height:48px;font-weight:700;font-size:15px}.yn-btn.selected{border-color:#16A34A;background:#E8F5ED}
+.stars-row{display:flex;gap:8px}.star-btn{font-size:36px;background:none;border:0;color:#D1D5DB;cursor:pointer}.star-btn.filled{color:#F59E0B}.rating-label{margin-top:6px;font-size:14px;color:var(--muted)}.text-area{width:100%;padding:14px;border:1px solid #d6d9de;border-radius:12px;min-height:120px;font-size:15px}.char-count{text-align:right;font-size:13px;color:var(--muted);margin-top:4px}
+.other-box{margin-top:10px}.other-error{color:#DC2626;font-size:13px;margin-top:6px}.hint{font-size:14px;color:#B45309;background:#FEF3C7;border-radius:8px;padding:8px 10px;margin-top:8px}
+.media-block{margin-bottom:16px}.media-skeleton{height:220px;background:#E7ECE9;border-radius:12px;animation:shimmer 1.3s infinite;display:grid;place-items:center;color:var(--muted);font-size:14px}.media-block img,.media-block iframe{border-radius:12px;width:100%;display:block}
+.img-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.img-2>div{min-width:0}.img-2 img{width:100%;height:200px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:12px;cursor:zoom-in}.img-1 img{width:100%;max-height:420px;object-fit:contain;background:#000;border-radius:12px;cursor:zoom-in}.img-2 small,.img-1 small{display:block;text-align:center;color:var(--muted);margin-top:6px;font-size:13px}
+.video-thumb{position:relative;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}.video-thumb img{height:320px;object-fit:cover}.video-thumb .play-btn{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}.video-gate{margin-top:8px;font-size:14px;font-weight:600;color:#B45309;background:#FEF3C7;border-radius:8px;padding:10px;text-align:center}
+.question-transition{animation:questionIn .2s ease}@keyframes questionIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.result-panel{text-align:center;padding:25px 5px}.result-icon{width:64px;height:64px;margin:0 auto 15px;border-radius:50%;background:#E8F5ED;display:grid;place-items:center}.result-icon svg{width:32px;height:32px;stroke:#0A8A4A}.result-panel h2{margin:0 0 12px}.result-panel p{color:#666;line-height:1.8;margin-bottom:25px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:500;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:30px 24px;text-align:center}.modal h2{margin:0 0 10px}.modal p{color:#666;line-height:1.7}.modal-reward{font-size:38px;color:var(--green);font-weight:800;margin:15px 0 22px}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:900;align-items:center;justify-content:center;padding:20px}.lightbox.show{display:flex}.lightbox img{max-width:92vw;max-height:82vh;object-fit:contain;border-radius:12px;background:#fff}.lightbox button{position:absolute;top:18px;right:18px;background:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#222;color:#fff;padding:13px 18px;border-radius:9px;z-index:800;font-size:14px;max-width:calc(100% - 30px);text-align:center;display:none}.toast.show{display:block}
+.bottom-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(430px,calc(100% - 24px));height:64px;background:rgba(255,255,255,.96);display:flex;justify-content:space-around;align-items:center;z-index:100;padding:6px 8px;border:1px solid var(--border);border-radius:22px}.bottom-nav a,.bottom-nav button{flex:1;border:0;background:transparent;color:#68776d;text-decoration:none;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border-radius:14px}.bottom-nav a:hover,.bottom-nav button:hover{background:#eef6f0;color:#15803d}.bottom-nav span{font-size:21px;line-height:1;color:#16a34a;width:36px;height:26px;display:grid;place-items:center;border-radius:999px;background:#eef6f0}
+@media(max-width:640px){.topbar{height:64px;padding:0 16px}.page{padding:28px 14px 110px}.page-heading h1{font-size:25px}.survey-card{padding:15px;grid-template-columns:minmax(0,1fr) auto 40px;gap:10px}.survey-title{font-size:17px}.reward-amount{font-size:23px}.journey{padding:25px 19px}.journey h2{font-size:20px}.question-prompt{font-size:19px}.img-2{gap:8px;grid-template-columns:1fr 1fr}.img-2 img{height:150px}.journey-actions{flex-direction:column}.bottom-nav{width:calc(100% - 20px)}}
+@media(max-width:420px){.survey-card{grid-template-columns:minmax(0,1fr) auto}.likert-row{gap:5px}.lik-label{font-size:12px}}
+</style></head><body>
+<header class="topbar"><a href="dashboard.html" class="brand"><img src="iyallogo.png" alt="Iyal Surveys"><span>Iyal Surveys</span></a><div class="header-actions"><div class="menu-wrap"><button class="icon-btn" id="menuButton" aria-label="Open menu">☰</button><div class="dropdown" id="menuDropdown"><a href="dashboard.html">Dashboard</a><a href="creator.html">Creator Studio</a><a href="marketplace.html">Marketplace</a><a href="leaderboard.html">Leaderboard</a><a href="referrals.html">Referrals</a><a href="withdraw.html">Cash Out</a><hr><a href="terms.html">Terms & Conditions</a><a href="privacy.html">Privacy Policy</a><a href="about.html">About Us</a><a href="disclaimer.html">Disclaimer</a><a href="support.html">Support</a><a href="settings.html">Settings</a><a href="profile.html">Profile</a><hr><button id="logoutButton">Log out</button></div></div></div></header>
+<main class="page"><div id="marketplaceView"><div class="page-heading"><h1>Survey Marketplace</h1><p>Find surveys that match you and earn rewards for sharing your opinions.</p></div><div id="resumeContainer"></div><div class="survey-list" id="surveyList"></div><div id="marketplaceState"></div></div>
+<section class="journey" id="screeningView"><div class="step-label">Eligibility check</div><h2>Let's see if you qualify</h2><p class="journey-description">Please answer honestly.</p><div id="screeningQuestions"></div><div class="journey-actions"><button class="secondary-btn" id="screeningBack">Back</button><button class="primary-btn" id="screeningContinue">Continue</button></div></section>
+<section class="journey" id="screenoutView"><div class="result-panel"><div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div><h2 id="screenoutTitle">This survey isn't the right match for you.</h2><p id="screenoutMessage">Thank you for taking the time.</p><button class="primary-btn full-btn" id="screenoutButton">Find More Surveys</button></div></section>
+<section class="journey" id="consentView"><div class="step-label">Before you begin</div><h2>Survey information and consent</h2><div id="consentAbout"></div><div class="consent-note">By participating, you agree to answer honestly. Please review our <a href="terms.html" target="_blank">Terms & Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.<br><br>You may decline. If you decline, this attempt will be closed and cannot be restarted.</div><label class="consent-check"><input type="checkbox" id="consentCheckbox"><span>I have read the information above and agree to participate in this survey.</span></label><div class="journey-actions"><button class="secondary-btn" id="declineConsent">Decline</button><button class="primary-btn" id="acceptConsent" disabled>Continue</button></div></section>
+<section class="journey" id="preparingView"><div class="result-panel"><div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>Preparing your survey...</h2><p>Please wait.</p></div></section>
+<section class="journey" id="questionView"><div class="step-label">Survey in progress</div><h2 id="questionHeading">Your Questions</h2><div class="question-progress"><div class="question-progress-fill" id="progressFill"></div></div><div class="question-counter" id="questionCounter"></div><div id="questionContent" class="question-transition"></div><div class="journey-actions"><button class="primary-btn full-btn" id="nextQuestionButton" disabled>Next</button></div><p id="inactivityWarning" style="display:none;color:#b36b00;font-size:13px;margin-top:18px;">Your session will expire soon due to inactivity.</p></section>
+<section class="journey" id="completionView"><div class="result-panel"><div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div><h2>Congratulations!</h2><p>You've reached the end. Continue so we can verify and process your reward.</p><button class="primary-btn full-btn" id="completeSurveyButton">Continue to get your reward</button></div></section>
+<section class="journey" id="errorView"><div class="result-panel"><div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></div><h2 id="errorTitle">Something went wrong</h2><p id="errorMessage">We couldn't complete your request.</p><button class="primary-btn full-btn" id="errorRetryButton">Try Again</button><button class="secondary-btn full-btn" style="margin-top:10px" id="errorMarketplaceButton">Back to Marketplace</button></div></section></main>
 <nav class="bottom-nav"><a href="dashboard.html"><span>⌂</span>Home</a><a href="withdraw.html"><span>⇧</span>Cash Out</a><a href="referrals.html"><span>♧</span>Referrals</a><button id="bottomLogout"><span>⇥</span>Logout</button></nav>
-<div class="modal-backdrop" id="successModal"><div class="modal"><div class="result-icon">🎉</div><h2>Reward processed!</h2><p>Your survey has been successfully completed.</p><div class="modal-reward" id="successReward">₦0</div><button class="primary-btn full-btn" id="findMoreButton">Find More Surveys</button></div></div>
-<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="successModal"><div class="modal"><div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div><h2>Reward processed!</h2><p>Your survey has been completed.</p><div class="modal-reward" id="successReward">₦0</div><button class="primary-btn full-btn" id="findMoreButton">Find More Surveys</button></div></div>
+<div class="lightbox" id="lightbox"><button id="lightboxClose">✕</button><img id="lightboxImg" src="" alt="Enlarged image"></div><div class="toast" id="toast"></div>
 <script>
-(() => {
-"use strict";
-const SUPABASE_URL = "https://xkshzlfducmnglxfnxzk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg";
-const FUNCTION_URL = SUPABASE_URL + "/functions/v1/marketplace";
-const ACTIVITY_URL = SUPABASE_URL + "/functions/v1/activity-service";
-const RESUME_KEY = "iyal_marketplace_resume";
-const ACTIVITY_SESSION_PREFIX = "iyal_activity_session_";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser = null; let accessToken = null; let surveys = []; let currentSurvey = null; let attemptId = null;
-let screeningQuestions = []; let screeningAnswers = {}; let questions = []; let savedAnswers = {}; let attentionAnswers = {};
-let currentQuestionIndex = 0; let currentAnswer = null; let currentView = "marketplaceView"; let retryAction = null;
-let heartbeatTimer = null; let inactivityTimer = null; let activityTimer = null; let lastInteraction = Date.now(); let lastActivitySent = 0;
-let dashboardSessionId = null; let requestInProgress = false; let questionTransitioning = false; let sessionLocallyExpired = false;
-const $ = id => document.getElementById(id);
-const views = ["marketplaceView","screeningView","screenoutView","consentView","preparingView","questionView","completionView","errorView"];
-function money(value) { return "₦" + Number(value || 0).toLocaleString("en-NG", { maximumFractionDigits: 2 }); }
-function escapeHTML(value) { return String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" })[char]); }
-function showToast(message, duration = 3000) { const toast = $("toast"); toast.textContent = message; toast.classList.add("show"); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => { toast.classList.remove("show"); }, duration); }
-function showView(viewId) { views.forEach(id => { $(id).style.display = "none"; if (id !== "marketplaceView") { $(id).classList.remove("active"); } }); if (viewId === "marketplaceView") { $(viewId).style.display = "block"; } else { $(viewId).style.display = "block"; $(viewId).classList.add("active"); } currentView = viewId; window.scrollTo({ top:0, behavior:"smooth" }); }
-function setBusy(button, busy, text = "Please wait...") { if (!button) return; if (busy) { if (!button.dataset.originalText) { button.dataset.originalText = button.textContent; } button.textContent = text; button.disabled = true; } else { button.textContent = button.dataset.originalText || button.textContent; delete button.dataset.originalText; button.disabled = false; } }
-function syncConsentButton() { $("acceptConsent").disabled = !$("consentCheckbox").checked; }
-function getStoredResume() { try { const value = localStorage.getItem(RESUME_KEY); return value ? JSON.parse(value) : null; } catch { return null; } }
-function saveResume() { if (!attemptId || !currentSurvey) return; const resume = { attempt_id:attemptId, survey_id:currentSurvey.id, title:currentSurvey.title, reward:currentSurvey.reward, estimated_minutes:currentSurvey.estimated_minutes, saved_at:Date.now() }; localStorage.setItem(RESUME_KEY, JSON.stringify(resume)); renderResumeCard(); }
-function clearResume() { localStorage.removeItem(RESUME_KEY); $("resumeContainer").innerHTML = ""; }
-function clearTerminalAttempt() { attemptId = null; currentSurvey = null; }
-function resumeIsExpired(resume) { if (!resume || !resume.saved_at) return true; return Date.now() - Number(resume.saved_at) > 10*60*1000; }
-function renderResumeCard() {
-  const resume = getStoredResume();
-  if (!resume) { $("resumeContainer").innerHTML = ""; return; }
-  $("resumeContainer").innerHTML = `<div class="resume-card"><div><h3>Continue your unfinished survey</h3><p>${escapeHTML(resume.title || "Your survey")} · ${money(resume.reward)} reward</p></div><button class="primary-btn" id="resumeSurveyButton">Resume</button></div>`;
-  $("resumeSurveyButton").addEventListener("click", () => { resumeSurvey(resume); });
+(()=>{"use strict";
+const SUPABASE_URL="https://xkshzlfducmnglxfnxzk.supabase.co";const SUPABASE_KEY="sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg";const FUNCTION_URL=SUPABASE_URL+"/functions/v1/marketplace";const ACTIVITY_URL=SUPABASE_URL+"/functions/v1/activity-service";const RESUME_KEY="iyal_marketplace_resume";const ACTIVITY_SESSION_PREFIX="iyal_activity_session_";
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,accessToken=null,surveys=[],currentSurvey=null,attemptId=null,screeningQuestions=[],screeningAnswers={},questions=[],savedAnswers={},attentionAnswers={},currentQuestionIndex=0,currentAnswer=null,currentView="marketplaceView",retryAction=null,heartbeatTimer=null,inactivityTimer=null,activityTimer=null,lastInteraction=Date.now(),lastActivitySent=0,dashboardSessionId=null,requestInProgress=false,questionTransitioning=false,sessionLocallyExpired=false,surveyInfo=null,otherText="",videoPlayed=false,screeningAnswersMap={};
+const $=id=>document.getElementById(id);const views=["marketplaceView","screeningView","screenoutView","consentView","preparingView","questionView","completionView","errorView"];
+const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{maximumFractionDigits:2});
+const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+function showToast(m,d=3000){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),d)}
+function showView(id){views.forEach(v=>{$(v).style.display="none";if(v!=="marketplaceView")$(v).classList.remove("active")});$(id).style.display="block";if(id!=="marketplaceView")$(id).classList.add("active");currentView=id;window.scrollTo({top:0,behavior:"smooth"})}
+function setBusy(b,busy,text="Please wait..."){if(!b)return;if(busy){if(!b.dataset.originalText)b.dataset.originalText=b.textContent;b.textContent=text;b.disabled=true}else{b.textContent=b.dataset.originalText||b.textContent;delete b.dataset.originalText;b.disabled=false}}
+function syncConsentButton(){$("acceptConsent").disabled=!$("consentCheckbox").checked}
+function getStoredResume(){try{return JSON.parse(localStorage.getItem(RESUME_KEY)||"null")}catch{return null}}
+function saveResume(){if(!attemptId||!currentSurvey)return;localStorage.setItem(RESUME_KEY,JSON.stringify({attempt_id:attemptId,survey_id:currentSurvey.id,title:currentSurvey.title,reward:currentSurvey.reward,estimated_minutes:currentSurvey.estimated_minutes,saved_at:Date.now()}));renderResumeCard()}
+function clearResume(){localStorage.removeItem(RESUME_KEY);$("resumeContainer").innerHTML=""}
+function clearTerminalAttempt(){attemptId=null;currentSurvey=null}
+function renderResumeCard(){const r=getStoredResume();if(!r){$("resumeContainer").innerHTML="";return}$("resumeContainer").innerHTML=`<div class="resume-card"><div><h3>Continue your unfinished survey</h3><p>${escapeHTML(r.title||"Your survey")} · ${money(r.reward)} reward</p></div><button class="primary-btn" id="resumeSurveyButton">Resume</button></div>`;$("resumeSurveyButton").addEventListener("click",()=>resumeSurvey(r))}
+function isExpiredError(m){return /expired|cannot restart|already used your attempt/i.test(String(m||""))}
+function showError(m,retry=null,title="Something went wrong"){$("errorTitle").textContent=title;$("errorMessage").textContent=m||"Please try again.";retryAction=retry;$("errorRetryButton").style.display=retry?"block":"none";showView("errorView")}
+function resetConsent(){$("consentCheckbox").checked=false;$("acceptConsent").disabled=true}
+function openLightbox(src){$("lightboxImg").src=src;$("lightbox").classList.add("show")}
+$("lightboxClose").addEventListener("click",()=>{$("lightbox").classList.remove("show")});$("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")$("lightbox").classList.remove("show")});
+async function getFreshToken(){const {data,error}=await supabase.auth.getSession();if(error||!data?.session?.access_token){accessToken=null;currentUser=null;throw new Error("Your session has expired. Please sign in again.")}accessToken=data.session.access_token;currentUser=data.session.user;return accessToken}
+function startAuthListener(){supabase.auth.onAuthStateChange((e,s)=>{if(e==="SIGNED_OUT"||!s){window.location.href="login.html";return}accessToken=s.access_token;currentUser=s.user})}
+async function requireUser(){const {data,error}=await supabase.auth.getSession();if(error||!data.session){window.location.href="login.html";return false}currentUser=data.session.user;accessToken=data.session.access_token;startAuthListener();return true}
+async function api(action,payload={}){accessToken=await getFreshToken();if(!accessToken)throw new Error("Your session has expired. Please sign in again.");if(action==="heartbeat"&&attemptId&&!sessionLocallyExpired&&Date.now()-lastInteraction>=10*60*1000){expireLocalSession("Your session was paused after 10 minutes of inactivity.");throw new Error("Your survey session has expired because of 10 minutes of inactivity. You cannot restart this attempt.")}const c=new AbortController();const t=setTimeout(()=>c.abort(),25000);let res;try{res=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+accessToken},body:JSON.stringify({action,...payload}),signal:c.signal})}catch(e){if(e.name==="AbortError")throw new Error("The request took too long.");throw new Error("Network connection failed.")}finally{clearTimeout(t)}let r;try{r=await res.json()}catch{throw new Error("Server returned invalid response.")}if(r?.status==="disqualified"||r?.disqualified===true)return r;if(!res.ok||r.success===false)throw new Error(r.error||r.message||"Request could not be completed.");return r}
+async function loadMarketplace(){stopAttemptHeartbeat();showView("marketplaceView");$("marketplaceState").innerHTML="";$("surveyList").innerHTML=Array.from({length:3},()=>`<div class="skeleton-card"><div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-small"></div></div><div class="skeleton skeleton-reward"></div><div class="skeleton skeleton-circle"></div></div>`).join("");renderResumeCard();const st=Date.now();try{const res=await api("list_surveys");const rem=Math.max(0,4000-(Date.now()-st));if(rem)await new Promise(r=>setTimeout(r,rem));surveys=Array.isArray(res.surveys)?res.surveys:[];renderSurveys()}catch(e){const rem=Math.max(0,4000-(Date.now()-st));if(rem)await new Promise(r=>setTimeout(r,rem));$("surveyList").innerHTML="";$("marketplaceState").innerHTML=`<div class="state-box"><h2>Unable to load surveys</h2><p>${escapeHTML(e.message)}</p><button class="primary-btn" id="retryMarketplace">Try Again</button></div>`;$("retryMarketplace").addEventListener("click",loadMarketplace)}}
+function isNewSurvey(s){if(s.is_new===true||s.is_new===1)return true;if(s.new_until&&new Date(s.new_until).getTime()>Date.now())return true;if(s.created_at||s.published_at){const p=new Date(s.published_at||s.created_at).getTime();if(Number.isFinite(p)&&Date.now()-p<=48*60*60*1000&&p<=Date.now())return true}return false}
+function renderSurveys(){$("surveyList").innerHTML="";$("marketplaceState").innerHTML="";if(!surveys.length){$("marketplaceState").innerHTML=`<div class="state-box"><h2>No surveys available for you right now.</h2><p>Please check back soon.</p><button class="secondary-btn" id="refreshSurveys">Refresh</button></div>`;$("refreshSurveys").addEventListener("click",loadMarketplace);return}$("surveyList").innerHTML=surveys.map(s=>{const t=escapeHTML(s.title);const rw=Number(s.reward||0);const mins=Math.max(1,Number(s.estimated_minutes||1));const q=Number(s.question_count||0);const desc=escapeHTML(s.description||"");return `<article class="survey-card" data-survey-id="${escapeHTML(s.id)}" tabindex="0" role="button"><div>${isNewSurvey(s)?`<span class="survey-new">NEW</span>`:""}<h2 class="survey-title">${t}</h2>${desc?`<p style="margin:6px 0 0;color:#69766F;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${desc}</p>`:""}<div class="survey-meta"><span>${mins} min</span><span>•</span><span>${q} questions</span></div></div><div class="reward-box"><div class="reward-amount">+ ₦${rw.toLocaleString("en-NG",{maximumFractionDigits:0})}</div><div class="reward-label">Reward</div></div><button class="start-circle" aria-label="Start survey"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></article>`}).join("");document.querySelectorAll(".survey-card").forEach(card=>{const open=()=>{const sv=surveys.find(x=>x.id===card.dataset.surveyId);if(sv)startSurvey(sv)};card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})})}
+async function enrichSurveyFromList(survey){if(!survey)return survey;if(survey.purpose||survey.data_usage)return survey;const found=surveys.find(x=>x.id===survey.id);if(found)return {...found,...survey,purpose:found.purpose||survey.purpose,data_usage:found.data_usage||survey.data_usage,description:found.description||survey.description,anonymity_status:found.anonymity_status||survey.anonymity_status};try{const r=await api("list_surveys");surveys=Array.isArray(r.surveys)?r.surveys:surveys;const f=surveys.find(x=>x.id===survey.id);if(f)return {...survey,...f}}catch{}return survey}
+async function startSurvey(survey,isResume=false){if(requestInProgress)return;const ex=getStoredResume();if(!isResume&&ex&&ex.survey_id!==survey.id){showToast("Please finish or resume your unfinished survey first.");renderResumeCard();return}if(!isResume&&ex&&ex.survey_id===survey.id)isResume=true;requestInProgress=true;try{currentSurvey=await enrichSurveyFromList(survey);const r=await api("start_survey",{survey_id:survey.id});attemptId=r.attempt_id;screeningQuestions=Array.isArray(r.screening)?r.screening:[];screeningAnswers={};screeningAnswersMap={};sessionLocallyExpired=false;saveResume();startAttemptHeartbeat();if(r.status==="started")renderScreening();else if(r.status==="qualified"){if(r.consent_accepted)await prepareQuestions();else{currentSurvey=await enrichSurveyFromList(currentSurvey);renderConsent();showView("consentView")}}else throw new Error("This survey session is not active.")}catch(e){if(isExpiredError(e.message)){clearResume();clearTerminalAttempt();stopAttemptHeartbeat();showError(e.message,loadMarketplace,"Survey attempt unavailable")}else showError(e.message,()=>{const rr=getStoredResume();if(rr&&rr.survey_id===survey.id)resumeSurvey(rr);else startSurvey(survey,isResume)})}finally{requestInProgress=false}}
+async function resumeSurvey(r){if(!r){clearResume();await loadMarketplace();return}await startSurvey({id:r.survey_id,title:r.title,reward:r.reward,estimated_minutes:r.estimated_minutes},true)}
+function screeningControl(q){
+  const id=`screen_${q.id}`;
+  if(q.type==="number")return `<input class="form-control" type="number" id="${id}" placeholder="Enter your age">`;
+  if(q.type==="short_text")return `<input class="form-control" id="${id}" maxlength="100" placeholder="Type your answer">`;
+  if(q.type==="long_text")return `<textarea class="text-area" id="${id}" maxlength="1000" rows="4" placeholder="Type your answer"></textarea><div class="char-count">0/1000</div>`;
+  if(q.type==="yes_no")return `<div class="option-list">${["Yes","No"].map(o=>`<label class="option"><input type="radio" name="${id}" value="${o}"><span>${o}</span></label>`).join("")}</div>`;
+  if(q.type==="single_choice"||q.type==="dropdown"){if(q.type==="dropdown")return `<select class="form-control" id="${id}"><option value="">Select an option</option>${(q.options||[]).map(o=>`<option value="${escapeHTML(o)}">${escapeHTML(o)}</option>`).join("")}</select>`;return `<div class="option-list">${(q.options||[]).map(o=>`<label class="option"><input type="radio" name="${id}" value="${escapeHTML(o)}"><span>${escapeHTML(o)}</span></label>`).join("")}</div>`}
+  if(q.type==="multiple_choice")return `<div class="option-list">${(q.options||[]).map(o=>`<label class="option"><input type="checkbox" name="${id}" value="${escapeHTML(o)}"><span>${escapeHTML(o)}</span></label>`).join("")}</div>`;
+  if(q.type==="likert")return `<div class="likert-row">${[1,2,3,4,5].map(i=>`<button type="button" class="likert-btn" data-rating="${i}" data-screen="${id}"><span class="lik-num">${i}</span><span class="lik-label">${["","Strongly Disagree","Disagree","Neutral","Agree","Strongly Agree"][i]}</span></button>`).join("")}</div><div class="lik-selected" id="${id}_label">Select one</div>`;
+  if(q.type==="rating")return `<div class="stars-row">${[1,2,3,4,5].map(i=>`<button type="button" class="star-btn" data-v="${i}" data-screen="${id}">★</button>`).join("")}</div><div class="rating-label" id="${id}_label">1 Poor - 5 Excellent</div>`;
+  return `<input class="form-control" id="${id}" placeholder="Type your answer">`;
 }
-function isExpiredError(message) { return /expired|cannot restart|already used your attempt/i.test(String(message || "")); }
-function showError(message, retry = null, title = "Something went wrong") { $("errorTitle").textContent = title; $("errorMessage").textContent = message || "Please try again."; retryAction = retry; $("errorRetryButton").style.display = retry ? "block" : "none"; showView("errorView"); }
-function resetConsent() { $("consentCheckbox").checked = false; $("acceptConsent").disabled = true; }
-async function getFreshToken() {
-  try {
-    const { data, error } = await supabase.auth.getSession();
-    if (error || !data?.session?.access_token) { accessToken = null; currentUser = null; throw new Error("Your session has expired. Please sign in again."); }
-    accessToken = data.session.access_token; currentUser = data.session.user; return accessToken;
-  } catch (error) {
-    accessToken = null;
-    if (error.message === "Your session has expired. Please sign in again.") { throw error; }
-    throw new Error("Unable to verify your session. Please sign in again.");
+function renderScreening(){$("screeningQuestions").innerHTML="";if(!screeningQuestions.length){renderConsent();showView("consentView");return}screeningQuestions.forEach((q,i)=>{const g=document.createElement("div");g.className="form-group";g.innerHTML=`<label>${i+1}. ${escapeHTML(q.prompt)}</label>${screeningControl(q)}`;$("screeningQuestions").appendChild(g)});$("screeningQuestions").querySelectorAll(".likert-btn").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.screen;screeningAnswersMap[id]=Number(b.dataset.rating);b.closest(".form-group").querySelectorAll(".likert-btn").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const l=document.getElementById(id+"_label");if(l)l.textContent=["","Strongly Disagree","Disagree","Neutral","Agree","Strongly Agree"][Number(b.dataset.rating)]}));$("screeningQuestions").querySelectorAll(".star-btn").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.screen;screeningAnswersMap[id]=Number(b.dataset.v);b.closest(".form-group").querySelectorAll(".star-btn").forEach((x,idx)=>x.classList.toggle("filled",idx<Number(b.dataset.v)));const l=document.getElementById(id+"_label");if(l)l.textContent=Number(b.dataset.v)+" - "+["","Poor","Fair","Good","Very Good","Excellent"][Number(b.dataset.v)]}));showView("screeningView")}
+function collectScreeningAnswers(){const a={};for(const q of screeningQuestions){const id=`screen_${q.id}`;let v;if(q.type==="multiple_choice"){v=Array.from(document.querySelectorAll(`input[name="${CSS.escape(id)}"]:checked`)).map(x=>x.value);if(!v.length)throw new Error("Please answer all screening questions.");}else if(q.type==="likert"||q.type==="rating"){v=screeningAnswersMap[id];if(v===undefined||v===null||v==="")throw new Error("Please answer all screening questions.");}else if(q.type==="dropdown"){const sel=document.getElementById(id);v=sel?sel.value:"";if(!v)throw new Error("Please answer all screening questions.");}else if(q.type==="number"||q.type==="short_text"||q.type==="long_text"){const inp=document.getElementById(id);v=inp?inp.value.trim():"";if(!v)throw new Error("Please answer all screening questions.");}else{const sel=document.querySelector(`input[name="${CSS.escape(id)}"]:checked`);v=sel?sel.value:"";if(!v)throw new Error("Please answer all screening questions.");}a[q.id]=v}return a}
+async function submitScreening(){const btn=$("screeningContinue");if(requestInProgress)return;let ans;try{ans=collectScreeningAnswers()}catch(e){showToast(e.message);return}requestInProgress=true;setBusy(btn,true);try{const r=await api("submit_screening",{attempt_id:attemptId,answers:ans});screeningAnswers=ans;if(r.eligible===false){clearResume();clearTerminalAttempt();stopAttemptHeartbeat();showView("screenoutView");return}currentSurvey=await enrichSurveyFromList(currentSurvey);renderConsent();showView("consentView");saveResume()}catch(e){if(isExpiredError(e.message)){clearResume();clearTerminalAttempt();stopAttemptHeartbeat();showError(e.message,loadMarketplace)}else showToast(e.message)}finally{requestInProgress=false;setBusy(btn,false)}}
+function renderConsent(){const info=surveyInfo||currentSurvey||{};const title=escapeHTML(info.title||currentSurvey?.title||"Not provided");const desc=escapeHTML(info.description||currentSurvey?.description||"Not provided");const purpose=escapeHTML(info.purpose||currentSurvey?.purpose||"Not provided");const usage=escapeHTML(info.data_usage||currentSurvey?.data_usage||"Not provided");const anon=info.anonymity_status||currentSurvey?.anonymity_status||"anonymous";const priv=anon==="anonymous"?"Anonymous responses - No name/email shown to creator":"Confidential responses - Creator sees answers but not your identity";const reward=money(info.reward??currentSurvey?.reward??0);const mins=info.estimated_minutes||currentSurvey?.estimated_minutes||"?";const qc=info.question_count||currentSurvey?.question_count||questions.length||"?";$("consentAbout").innerHTML=`<h3 style="margin:20px 0 0">About this survey</h3><div class="consent-section"><label>Title</label><p>${title}</p></div><div class="consent-section"><label>Description</label><p>${desc}</p></div><div class="consent-section"><label>What creator wants to learn</label><div class="scroll-box">${purpose}</div></div><div class="consent-section"><label>How your answers will be used</label><div class="scroll-box">${usage}</div></div><div class="consent-section"><label>Privacy</label><p>${priv}</p></div><div class="consent-meta"><span class="reward-pill">${reward}</span><span>Estimated time: ${mins} min</span><span>Questions: ${qc}</span></div>`;resetConsent()}
+$("consentCheckbox").addEventListener("change",syncConsentButton);
+async function acceptConsent(){if(requestInProgress)return;if(!$("consentCheckbox").checked){showToast("Please accept the consent before continuing.");return}requestInProgress=true;setBusy($("acceptConsent"),true);let stage="accept_consent";try{await api("accept_consent",{attempt_id:attemptId});stage="prepare";saveResume();showView("preparingView");await new Promise(r=>setTimeout(r,1500));await prepareQuestions()}catch(e){if(isExpiredError(e.message)){clearResume();clearTerminalAttempt();stopAttemptHeartbeat();showError(e.message,loadMarketplace)}else showError(e.message,stage==="accept_consent"?acceptConsent:prepareQuestions)}finally{requestInProgress=false;setBusy($("acceptConsent"),false);syncConsentButton()}}
+async function declineConsent(){if(requestInProgress)return;requestInProgress=true;setBusy($("declineConsent"),true);try{await api("decline_consent",{attempt_id:attemptId});clearResume();clearTerminalAttempt();stopAttemptHeartbeat();showToast("This survey attempt has been closed.");await loadMarketplace()}catch(e){showToast(e.message)}finally{requestInProgress=false;setBusy($("declineConsent"),false)}}
+async function prepareQuestions(){showView("preparingView");const r=await api("get_questions",{attempt_id:attemptId});questions=Array.isArray(r.questions)?r.questions:[];savedAnswers=r.answers||{};attentionAnswers=r.attention_check_answers||{};currentQuestionIndex=Number(r.current_question_index||0);if(r.survey_info){surveyInfo=r.survey_info;currentSurvey={...currentSurvey,...r.survey_info,reward:r.survey_info.reward}}if(!questions.length)throw new Error("This survey does not contain any questions.");if(currentQuestionIndex>=questions.length){showView("completionView");return}renderQuestion();startAttemptHeartbeat()}
+function getCurrentQuestion(){return questions[currentQuestionIndex]}
+function getAnswerForQuestion(q){if(q.type==="attention_check")return attentionAnswers[q.id]??null;return savedAnswers[q.id]??null}
+function driveThumb(m){if(!m)return[];if(Array.isArray(m.thumbUrls)&&m.thumbUrls.length)return m.thumbUrls;return m.urls||[]}
+function ytId(u){const mm=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([^?&]+)/);return mm?mm[1]:""}
+function drivePreview(u){if(!u) return u; if(u.includes("drive.google.com")||u.includes("docs.google.com")){ if(u.includes("/preview")) return u.split("?")[0]; if(u.includes("/view")) return u.replace("/view","/preview").split("?")[0]; if(u.includes("/file/d/")){ const id=u.match(/\/d\/([^\/]+)/)?.[1]; if(id) return `https://drive.google.com/file/d/${id}/preview`; } } return u;}
+function mediaEmbed(u){if(u.includes("youtube.com")||u.includes("youtu.be"))return `https://www.youtube.com/embed/${ytId(u)}?autoplay=1&rel=0`;return drivePreview(u)}
+function renderMediaBlock(m){
+  if(!m||!m.type)return "";
+  const urls=m.urls||[];const ok=urls.every(u=>u.includes("youtube.com")||u.includes("youtu.be")||u.includes("drive.google.com")||u.includes("docs.google.com"));if(!ok)return "";
+  let inner="";
+  if(m.type==="image"){
+    const thumbs=driveThumb(m);const labels=m.labels||[];
+    if(thumbs.length===1)inner=`<div class="img-1"><img src="${escapeHTML(thumbs[0])}" alt="Question image" onclick="openLightbox('${escapeHTML(thumbs[0])}')" onerror="this.outerHTML='<a href=&quot;${escapeHTML(urls[0])}&quot; target=&quot;_blank&quot;>Image cannot load, tap to open in Drive</a>'"><small>${escapeHTML(labels[0]||"")}</small></div>`;
+    else inner=`<div class="img-2">${thumbs.map((t,i)=>`<div><img src="${escapeHTML(t)}" alt="Question image ${i+1}" onclick="openLightbox('${escapeHTML(t)}')" onerror="this.outerHTML='<a href=&quot;${escapeHTML(urls[i]||urls[0])}&quot; target=&quot;_blank&quot;>Image cannot load, tap to open in Drive</a>'"><small>${escapeHTML(labels[i]||(i===0?"Image A":"Image B"))}</small></div>`).join("")}</div>`;
+  } else if(m.type==="video"){
+    const u=drivePreview(urls[0]);const thumb=urls[0].includes("youtube")?`https://i.ytimg.com/vi/${ytId(urls[0])}/hqdefault.jpg`:`https://drive.google.com/thumbnail?id=${urls[0].match(/\/d\/([^\/]+)/)?.[1]||urls[0].match(/[?&]id=([^&]+)/)?.[1]||""}&sz=w1000`;
+    inner=`<div class="video-thumb" id="videoThumb" onclick="playVideo('${escapeHTML(mediaEmbed(urls[0]))}')"><img src="${escapeHTML(thumb)}" onerror="this.style.display='none'"><span class="play-btn">▶</span></div><div class="video-gate" id="videoGate">Play video to continue</div>`;
+  } else if(m.type==="audio"){
+    const u=drivePreview(urls[0]);inner=`<iframe src="${escapeHTML(u)}" style="height:80px;border:0" allow="encrypted-media"></iframe>`;
   }
+  return `<div class="media-block"><div class="media-skeleton">Loading media...</div><div class="media-inner" style="display:none">${inner}</div></div>`;
 }
-function startAuthListener() {
-  supabase.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT" || !session) { window.location.href = "login.html"; return; }
-    accessToken = session.access_token; currentUser = session.user;
-  });
+function playVideo(embed){const th=$("videoThumb");if(th)th.outerHTML=`<iframe src="${embed}" style="height:420px;max-height:80vh;border:0;border-radius:12px" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;videoPlayed=true;const g=$("videoGate");if(g){g.textContent="Video played — you can continue";g.style.background="#E8F5ED";g.style.color="#0A8A4A"}const q=getCurrentQuestion();if(q)updateNextButton(q)}
+function renderQuestion(){
+  const q=getCurrentQuestion();if(!q){showView("completionView");return}
+  currentAnswer=getAnswerForQuestion(q);otherText="";videoPlayed=false;
+  const realTotal=questions.filter(x=>x.type!=="attention_check").length||questions.length;
+  const realNum=questions.slice(0,currentQuestionIndex+1).filter(x=>x.type!=="attention_check").length;
+  const prog=Math.round((realNum/realTotal)*100);
+  $("progressFill").style.width=prog+"%";$("questionCounter").textContent=`Question ${realNum} of ${realTotal} · ${prog}% complete`;$("questionHeading").textContent="Your Questions";
+  $("questionContent").classList.remove("question-transition");void $("questionContent").offsetWidth;$("questionContent").classList.add("question-transition");
+  let html=renderMediaBlock(q.media)+`<div class="question-prompt">${escapeHTML(q.prompt)}</div>`;
+  switch(q.type){case "short_text":html+=renderShortText(q);break;case "long_text":html+=renderLongText(q);break;case "yes_no":html+=renderYesNo(q);break;case "rating":html+=renderRating(q);break;case "single_choice":case "attention_check":html+=renderSingleChoice(q);break;case "multiple_choice":html+=renderMultipleChoice(q);break;case "dropdown":html+=renderDropdown(q);break;case "likert":html+=renderLikert(q);break;case "reading_passage":html+=renderReadingPassage(q);break;default:stopAttemptHeartbeat();showError("This survey contains an unsupported question type.",loadMarketplace);return}
+  if(["single_choice","multiple_choice","dropdown"].includes(q.type)&&q.special_options?.other)html+=`<div class="other-box" id="otherBox" style="display:none"><input class="form-control" id="otherInput" placeholder="Please specify" value=""><div class="other-error" id="otherError" style="display:none">Please specify for Other</div></div>`;
+  $("questionContent").innerHTML=html;
+  const skel=$("questionContent").querySelector(".media-skeleton");const inner=$("questionContent").querySelector(".media-inner");if(skel&&inner){const im=inner.querySelector("img,iframe");if(im){im.addEventListener("load",()=>{skel.style.display="none";inner.style.display="block"});setTimeout(()=>{skel.style.display="none";inner.style.display="block"},2500)}else{skel.style.display="none";inner.style.display="block"}}
+  attachQuestionListeners(q);updateNextButton(q);showView("questionView");
 }
-async function requireUser() { const { data, error } = await supabase.auth.getSession(); if (error || !data.session) { window.location.href = "login.html"; return false; } currentUser = data.session.user; accessToken = data.session.access_token; startAuthListener(); return true; }
-async function api(action, payload = {}) {
-  accessToken = await getFreshToken();
-  if (!accessToken) { throw new Error("Your session has expired. Please sign in again."); }
-  if (action === "heartbeat" && attemptId && !sessionLocallyExpired && Date.now() - lastInteraction >= 10*60*1000) { expireLocalSession("Your session was paused after 10 minutes of inactivity. Your progress is saved. Use Resume to check if your session is still active."); throw new Error("Your survey session has expired because of 10 minutes of inactivity. You cannot restart this attempt."); }
-  const controller = new AbortController(); const timeout = setTimeout(() => { controller.abort(); }, 25000);
-  let response;
-  try { response = await fetch(FUNCTION_URL, { method:"POST", headers:{ "Content-Type":"application/json", "apikey":SUPABASE_KEY, "Authorization":"Bearer " + accessToken }, body:JSON.stringify({ action, ...payload }), signal:controller.signal }); }
-  catch (error) { if (error.name === "AbortError") { throw new Error("The request took too long. Check your connection and try again."); } throw new Error("Network connection failed. Please check your internet and try again."); }
-  finally { clearTimeout(timeout); }
-  let result; try { result = await response.json(); } catch { throw new Error("The server returned an invalid response. Please try again."); }
-  if (result?.status === "disqualified" || result?.disqualified === true) { return result; }
-  if (!response.ok || result.success === false) { throw new Error(result.error || result.message || "Your request could not be completed."); }
-  return result;
+function renderShortText(q){return `<input class="form-control" id="shortTextAnswer" maxlength="100" placeholder="Type your answer here..." value="${escapeHTML(currentAnswer??"")}"><div class="char-count">${String(currentAnswer??"").length}/100</div>`}
+function renderLongText(q){const v=String(currentAnswer??"");return `<textarea class="text-area" id="longTextAnswer" maxlength="1000" rows="5" placeholder="Type your answer here...">${escapeHTML(v)}</textarea><div class="char-count">${v.length}/1000</div>`}
+function renderYesNo(q){const v=currentAnswer??"";return `<div class="yn-row"><button type="button" class="yn-btn ${v==="Yes"?"selected":""}" data-v="Yes">Yes</button><button type="button" class="yn-btn ${v==="No"?"selected":""}" data-v="No">No</button></div>`}
+function renderRating(q){const v=Number(currentAnswer||0);const labels=["","Poor","Fair","Good","Very Good","Excellent"];return `<div class="stars-row">${[1,2,3,4,5].map(i=>`<button type="button" class="star-btn ${v>=i?"filled":""}" data-v="${i}">★</button>`).join("")}</div><div class="rating-label">${v?`${v} - ${labels[v]}`:"1 Poor - 5 Excellent"}</div>`}
+function optsFor(q){return q.display_options||q.options||[]}
+function renderSingleChoice(q){const v=currentAnswer??"";const isOther=typeof v==="string"&&v.startsWith("Other:");return `<div class="option-list">${optsFor(q).map(o=>{const checked=(v===o||(o==="Other"&&isOther));return `<label class="option ${checked?"selected":""}"><input type="radio" name="questionChoice" value="${escapeHTML(o)}" ${checked?"checked":""}><span>${escapeHTML(o)}</span></label>`}).join("")}</div>`}
+function renderMultipleChoice(q){const sel=Array.isArray(currentAnswer)?currentAnswer:[];return `<div class="option-list">${optsFor(q).map(o=>{const checked=sel.includes(o)||(o==="Other"&&sel.some(x=>typeof x==="string"&&x.startsWith("Other:")));return `<label class="option ${checked?"selected":""}"><input type="checkbox" name="multipleChoice" value="${escapeHTML(o)}" ${checked?"checked":""}><span>${escapeHTML(o)}</span></label>`}).join("")}</div><div class="hint" id="multiHint" style="display:none">You cannot pick this with other options.</div>`}
+function renderDropdown(q){const v=currentAnswer??"";return `<select class="form-control" id="dropdownAnswer"><option value="">Select an option</option>${optsFor(q).map(o=>`<option value="${escapeHTML(o)}" ${v===o||(o==="Other"&&typeof v==="string"&&v.startsWith("Other:"))?"selected":""}>${escapeHTML(o)}</option>`).join("")}</select>`}
+function renderLikert(q){const labels=["","Strongly Disagree","Disagree","Neutral","Agree","Strongly Agree"];const v=currentAnswer===null?"":String(currentAnswer);return `<div class="likert-row">${[1,2,3,4,5].map(i=>`<button type="button" class="likert-btn ${v===String(i)?"selected":""}" data-rating="${i}"><span class="lik-num">${i}</span><span class="lik-label">${labels[i]}</span></button>`).join("")}</div><div class="lik-selected">${v?labels[Number(v)]:"Select one"}</div>`}
+function renderReadingPassage(q){return `<div class="reading-content">${escapeHTML(q.content||q.prompt)}</div>`}
+function syncOtherBox(q){const box=$("otherBox");if(!box)return;const show=typeof currentAnswer==="string"&&currentAnswer.startsWith("Other:")||currentAnswer==="Other"||(Array.isArray(currentAnswer)&&currentAnswer.some(x=>x==="Other"||(typeof x==="string"&&x.startsWith("Other:"))));box.style.display=show?"block":"none";if(show){const inp=$("otherInput");if(inp&&!inp.value){const src=typeof currentAnswer==="string"?currentAnswer:currentAnswer.find(x=>typeof x==="string"&&x.startsWith("Other:"))||"";inp.value=src.replace("Other:","").trim();otherText=inp.value}}}
+function attachQuestionListeners(q){
+  const c=$("questionContent");
+  c.querySelectorAll('input[name="questionChoice"]').forEach(inp=>{inp.addEventListener("change",()=>{c.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"));inp.closest(".option")?.classList.add("selected");currentAnswer=inp.value;syncOtherBox(q);updateNextButton(q)})});
+  c.querySelectorAll('input[name="multipleChoice"]').forEach(inp=>{inp.addEventListener("change",()=>{
+    const allCbs=Array.from(c.querySelectorAll('input[name="multipleChoice"]'));
+    let checked=allCbs.filter(x=>x.checked).map(x=>x.value);
+    const excl=["None of the above","Prefer not to say"];
+    if(checked.some(v=>excl.includes(v))){
+      const keep=checked.filter(v=>excl.includes(v)).slice(-1);
+      allCbs.forEach(cb=>{
+        if(!keep.includes(cb.value)){cb.checked=false;cb.disabled=true;cb.closest(".option")?.classList.remove("selected");}
+        else{cb.checked=true;cb.disabled=false;cb.closest(".option")?.classList.add("selected");}
+      });
+      checked=keep;
+      const h=$("multiHint");if(h)h.style.display="block";
+    }else{
+      allCbs.forEach(cb=>cb.disabled=false);
+      const h=$("multiHint");if(h)h.style.display="none";
+      allCbs.forEach(cb=>{cb.closest(".option")?.classList.toggle("selected",cb.checked)});
+    }
+    currentAnswer=checked;syncOtherBox(q);updateNextButton(q)})});
+  const st=$("shortTextAnswer");if(st)st.addEventListener("input",()=>{currentAnswer=st.value;const cc=c.querySelector(".char-count");if(cc)cc.textContent=st.value.length+"/100";updateNextButton(q)});
+  const lt=$("longTextAnswer");if(lt)lt.addEventListener("input",()=>{currentAnswer=lt.value;const cc=c.querySelector(".char-count");if(cc)cc.textContent=lt.value.length+"/1000";updateNextButton(q)});
+  const dd=$("dropdownAnswer");if(dd)dd.addEventListener("change",()=>{currentAnswer=dd.value;syncOtherBox(q);updateNextButton(q)});
+  c.querySelectorAll(".likert-btn").forEach(b=>{if(b.dataset.screen)return;b.addEventListener("click",()=>{currentAnswer=Number(b.dataset.rating);c.querySelectorAll(".likert-btn").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const ls=c.querySelector(".lik-selected");if(ls)ls.textContent=["","Strongly Disagree","Disagree","Neutral","Agree","Strongly Agree"][currentAnswer];updateNextButton(q)})});
+  c.querySelectorAll(".yn-btn").forEach(b=>{b.addEventListener("click",()=>{currentAnswer=b.dataset.v;c.querySelectorAll(".yn-btn").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");updateNextButton(q)})});
+  c.querySelectorAll(".star-btn").forEach(b=>{if(b.dataset.screen)return;b.addEventListener("click",()=>{const v=Number(b.dataset.v);currentAnswer=v;c.querySelectorAll(".star-btn").forEach((x,i)=>x.classList.toggle("filled",i<v));const rl=c.querySelector(".rating-label");if(rl)rl.textContent=v+" - "+["","Poor","Fair","Good","Very Good","Excellent"][v];updateNextButton(q)})});
+  const oi=$("otherInput");if(oi)oi.addEventListener("input",()=>{otherText=oi.value;if(Array.isArray(currentAnswer)){const base=currentAnswer.filter(x=>x!=="Other"&&!(typeof x==="string"&&x.startsWith("Other:")));currentAnswer=[...base,"Other: "+oi.value]}else currentAnswer="Other: "+oi.value;updateNextButton(q)});
+  syncOtherBox(q);
 }
-async function loadMarketplace() {
-  stopAttemptHeartbeat(); showView("marketplaceView"); $("marketplaceState").innerHTML = "";
-  $("surveyList").innerHTML = Array.from({ length:3 }, () => `<div class="skeleton-card"><div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-small"></div></div><div class="skeleton skeleton-reward"></div><div class="skeleton skeleton-circle"></div></div>`).join("");
-  renderResumeCard();
-  const loadingStartedAt = Date.now();
-  try {
-    const result = await api("list_surveys");
-    const elapsed = Date.now() - loadingStartedAt;
-    const remaining = Math.max(0, 4000 - elapsed);
-    if (remaining > 0) { await new Promise(resolve => setTimeout(resolve, remaining)); }
-    surveys = Array.isArray(result.surveys) ? result.surveys : []; renderSurveys();
-  }
-  catch (error) {
-    const elapsed = Date.now() - loadingStartedAt;
-    const remaining = Math.max(0, 4000 - elapsed);
-    if (remaining > 0) { await new Promise(resolve => setTimeout(resolve, remaining)); }
-    $("surveyList").innerHTML = ""; $("marketplaceState").innerHTML = `<div class="state-box"><div class="state-emoji">⚠️</div><h2>Unable to load surveys</h2><p>${escapeHTML(error.message)}</p><button class="primary-btn" id="retryMarketplace">Try Again</button></div>`; $("retryMarketplace").addEventListener("click", loadMarketplace);
-  }
-}
-function isNewSurvey(survey) {
-  if (survey.is_new === true || survey.is_new === 1) return true;
-  if (survey.new_until) { const expiry = new Date(survey.new_until).getTime(); if (Number.isFinite(expiry) && expiry > Date.now()) return true; }
-  if (survey.created_at || survey.published_at) {
-    const published = new Date(survey.published_at || survey.created_at).getTime();
-    if (Number.isFinite(published) && Date.now() - published <= 48 * 60 * 60 * 1000 && published <= Date.now()) return true;
-  }
-  return false;
-}
-function renderSurveys() {
-  $("surveyList").innerHTML = ""; $("marketplaceState").innerHTML = "";
-  if (!surveys.length) { $("marketplaceState").innerHTML = `<div class="state-box"><div class="state-emoji">😊</div><h2>No surveys available for you right now.</h2><p>Please check back in a few minutes. New survey opportunities may become available soon.</p><button class="secondary-btn" id="refreshSurveys">Refresh</button></div>`; $("refreshSurveys").addEventListener("click", loadMarketplace); return; }
-  $("surveyList").innerHTML = surveys.map(survey => {
-    const title = escapeHTML(survey.title); const reward = Number(survey.reward || 0); const minutes = Math.max(1, Number(survey.estimated_minutes || 1));
-    const newBadge = isNewSurvey(survey) ? `<span class="survey-new">NEW</span>` : "";
-    return `<article class="survey-card" data-survey-id="${escapeHTML(survey.id)}" tabindex="0" role="button" aria-label="Start survey: ${title}"><div>${newBadge}<h2 class="survey-title">${title}</h2><div class="survey-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>${minutes} min</span></div></div><div class="reward-box"><div class="reward-amount">+ ₦${reward.toLocaleString("en-NG", { maximumFractionDigits:0 })}</div><div class="reward-label">Reward</div></div><button class="start-circle" aria-label="Start survey"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></article>`;
-  }).join("");
-  document.querySelectorAll(".survey-card").forEach(card => { const open = () => { const survey = surveys.find(item => item.id === card.dataset.surveyId); if (survey) startSurvey(survey); }; card.addEventListener("click", open); card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } }); });
-}
-async function startSurvey(survey, isResume = false) {
-  if (requestInProgress) return;
-  const existingResume = getStoredResume();
-  if (!isResume && existingResume && existingResume.survey_id !== survey.id) { showToast("Please finish or resume your unfinished survey first."); renderResumeCard(); return; }
-  if (!isResume && existingResume && existingResume.survey_id === survey.id) { isResume = true; }
-  requestInProgress = true;
-  try {
-    const result = await api("start_survey", { survey_id:survey.id });
-    currentSurvey = survey; attemptId = result.attempt_id; screeningQuestions = Array.isArray(result.screening) ? result.screening : []; screeningAnswers = {}; sessionLocallyExpired = false; saveResume(); startAttemptHeartbeat();
-    if (result.status === "started") { renderScreening(); }
-    else if (result.status === "qualified") { if (result.consent_accepted) { await prepareQuestions(); } else { resetConsent(); showView("consentView"); } }
-    else { throw new Error("This survey session is not active."); }
-  } catch (error) {
-    if (isExpiredError(error.message)) { clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat(); showError(error.message, loadMarketplace, "Survey attempt unavailable"); }
-    else { showError(error.message, () => { const r = getStoredResume(); if (r && r.survey_id === survey.id) { resumeSurvey(r); } else { startSurvey(survey, isResume); } }); }
-  } finally { requestInProgress = false; }
-}
-async function resumeSurvey(resume) {
-  if (!resume) { clearResume(); await loadMarketplace(); return; }
-  const survey = { id:resume.survey_id, title:resume.title, reward:resume.reward, estimated_minutes:resume.estimated_minutes };
-  await startSurvey(survey, true);
-}
-function renderScreening() {
-  $("screeningQuestions").innerHTML = "";
-  if (!screeningQuestions.length) { resetConsent(); showView("consentView"); return; }
-  screeningQuestions.forEach((question, index) => {
-    const group = document.createElement("div"); group.className = "form-group"; let control = "";
-    if (question.type === "number") { control = `<input class="form-control" type="number" id="screen_${escapeHTML(question.id)}" placeholder="Enter your age">`; }
-    else { control = `<div class="option-list">${(question.options || []).map(option => `<label class="option"><input type="radio" name="screen_${escapeHTML(question.id)}" value="${escapeHTML(option)}"><span>${escapeHTML(option)}</span></label>`).join("")}</div>`; }
-    group.innerHTML = `<label>${index + 1}. ${escapeHTML(question.prompt)}</label>${control}`; $("screeningQuestions").appendChild(group);
-  });
-  showView("screeningView");
-}
-function collectScreeningAnswers() { const answers = {}; for (const question of screeningQuestions) { let value; if (question.type === "number") { const input = $("screen_" + question.id); value = input ? input.value.trim() : ""; } else { const selected = document.querySelector(`input[name="screen_${CSS.escape(question.id)}"]:checked`); value = selected ? selected.value : ""; } if (value === "") { throw new Error("Please answer all screening questions."); } answers[question.id] = value; } return answers; }
-async function submitScreening() {
-  const button = $("screeningContinue"); if (requestInProgress) return; let answers; try { answers = collectScreeningAnswers(); } catch (error) { showToast(error.message); return; }
-  requestInProgress = true; setBusy(button, true);
-  try { const result = await api("submit_screening", { attempt_id:attemptId, answers }); screeningAnswers = answers; if (result.eligible === false) { clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat(); showView("screenoutView"); return; } resetConsent(); showView("consentView"); saveResume(); }
-  catch (error) { if (isExpiredError(error.message)) { clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat(); showError(error.message, loadMarketplace); } else { showToast(error.message); } }
-  finally { requestInProgress = false; setBusy(button, false); }
-}
-$("consentCheckbox").addEventListener("change", event => { syncConsentButton(); });
-async function acceptConsent() {
-  if (requestInProgress) return; if (!$("consentCheckbox").checked) { showToast("Please accept the consent before continuing."); return; }
-  requestInProgress = true; setBusy($("acceptConsent"), true);
-  let stage = "accept_consent";
-  try {
-    await api("accept_consent", { attempt_id:attemptId });
-    stage = "prepare";
-    saveResume(); showView("preparingView"); await new Promise(resolve => setTimeout(resolve, 3000)); await prepareQuestions();
-  } catch (error) {
-    if (isExpiredError(error.message)) { clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat(); showError(error.message, loadMarketplace); }
-    else { showError(error.message, stage === "accept_consent" ? acceptConsent : prepareQuestions); }
-  } finally { requestInProgress = false; setBusy($("acceptConsent"), false); syncConsentButton(); }
-}
-async function declineConsent() {
-  if (requestInProgress) return; requestInProgress = true; setBusy($("declineConsent"), true);
-  try { await api("decline_consent", { attempt_id:attemptId }); clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat(); showToast("This survey attempt has been closed."); await loadMarketplace(); }
-  catch (error) { showToast(error.message); } finally { requestInProgress = false; setBusy($("declineConsent"), false); }
-}
-async function prepareQuestions() {
-  showView("preparingView"); const result = await api("get_questions", { attempt_id:attemptId });
-  questions = Array.isArray(result.questions) ? result.questions : []; savedAnswers = result.answers || {}; attentionAnswers = result.attention_check_answers || {}; currentQuestionIndex = Number(result.current_question_index || 0);
-  if (!questions.length) { throw new Error("This survey does not contain any questions."); }
-  if (currentQuestionIndex < 0 || currentQuestionIndex > questions.length) { throw new Error("Invalid survey progress. Please contact support."); }
-  if (currentQuestionIndex >= questions.length) { showView("completionView"); return; }
-  renderQuestion();
-  startAttemptHeartbeat();
-}
-function getCurrentQuestion() { return questions[currentQuestionIndex]; }
-function getAnswerForQuestion(question) { if (question.type === "attention_check") { return attentionAnswers[question.id] ?? null; } return savedAnswers[question.id] ?? null; }
-function renderQuestion() {
-  const question = getCurrentQuestion(); if (!question) { showView("completionView"); return; }
-  currentAnswer = getAnswerForQuestion(question); const total = questions.length; const number = currentQuestionIndex + 1; const progress = Math.round((number / total) * 100);
-  $("progressFill").style.width = progress + "%"; $("questionCounter").textContent = `Question ${number} of ${total}`; $("questionHeading").textContent = question.type === "attention_check" ? "Attention check" : "Your Questions";
-  $("questionContent").classList.remove("question-transition"); void $("questionContent").offsetWidth; $("questionContent").classList.add("question-transition");
-  let html = `<div class="question-prompt">${escapeHTML(question.prompt)}</div>`;
-  switch (question.type) { case "short_text": html += renderShortText(question); break; case "single_choice": case "attention_check": html += renderSingleChoice(question); break; case "multiple_choice": html += renderMultipleChoice(question); break; case "dropdown": html += renderDropdown(question); break; case "likert": html += renderLikert(question); break; case "reading_passage": html += renderReadingPassage(question); break; default: stopAttemptHeartbeat(); showError("This survey contains an unsupported question type.", loadMarketplace); return; }
-  $("questionContent").innerHTML = html; attachQuestionListeners(question); updateNextButton(question); showView("questionView");
-}
-function renderShortText(question) { return `<textarea class="form-control" id="shortTextAnswer" rows="5" maxlength="${Number(question.max_length || 5000)}" placeholder="Type your answer here...">${escapeHTML(currentAnswer ?? "")}</textarea>`; }
-function renderSingleChoice(question) { const value = currentAnswer ?? ""; return `<div class="option-list">${(question.options || []).map(option => `<label class="option"><input type="radio" name="questionChoice" value="${escapeHTML(option)}" ${value === option ? "checked" : ""}><span>${escapeHTML(option)}</span></label>`).join("")}</div>`; }
-function renderMultipleChoice(question) { const selected = Array.isArray(currentAnswer) ? currentAnswer : []; return `<div class="option-list">${(question.options || []).map(option => `<label class="option"><input type="checkbox" name="multipleChoice" value="${escapeHTML(option)}" ${selected.includes(option) ? "checked" : ""}><span>${escapeHTML(option)}</span></label>`).join("")}</div>`; }
-function renderDropdown(question) { const value = currentAnswer ?? ""; return `<select class="form-control" id="dropdownAnswer"><option value="">Select an option</option>${(question.options || []).map(option => `<option value="${escapeHTML(option)}" ${value === option ? "selected" : ""}>${escapeHTML(option)}</option>`).join("")}</select>`; }
-function renderLikert(question) { const scale = Number(question.scale || 5); const value = currentAnswer === null ? "" : String(currentAnswer); return `<div class="likert-options">${Array.from({ length:scale }, (_, index) => { const number = index + 1; return `<button type="button" class="likert-choice ${value === String(number) ? "selected" : ""}" data-rating="${number}">${number}</button>`; }).join("")}</div>`; }
-function renderReadingPassage(question) { return `<div class="reading-content">${escapeHTML(question.content || question.prompt)}</div>`; }
-function attachQuestionListeners(question) {
-  const content = $("questionContent");
-  content.querySelectorAll('input[name="questionChoice"]').forEach(input => { input.addEventListener("change", () => { currentAnswer = input.value; updateNextButton(question); }); });
-  content.querySelectorAll('input[name="multipleChoice"]').forEach(input => { input.addEventListener("change", () => { currentAnswer = Array.from(content.querySelectorAll('input[name="multipleChoice"]:checked')).map(item => item.value); updateNextButton(question); }); });
-  const textInput = $("shortTextAnswer"); if (textInput) { textInput.addEventListener("input", () => { currentAnswer = textInput.value; updateNextButton(question); }); }
-  const dropdown = $("dropdownAnswer"); if (dropdown) { dropdown.addEventListener("change", () => { currentAnswer = dropdown.value; updateNextButton(question); }); }
-  content.querySelectorAll(".likert-choice").forEach(button => { button.addEventListener("click", () => { currentAnswer = Number(button.dataset.rating); content.querySelectorAll(".likert-choice").forEach(item => { item.classList.remove("selected"); }); button.classList.add("selected"); updateNextButton(question); }); });
-}
-function answerIsValid(question) {
-  if (question.type === "reading_passage") { return true; }
-  if (question.type === "multiple_choice") { return Array.isArray(currentAnswer) && currentAnswer.length > 0; }
-  if (currentAnswer === null || currentAnswer === undefined || currentAnswer === "") { return question.required === false; }
+function answerIsValid(q){
+  if(q.media?.type==="video" && !videoPlayed) return false;
+  if(q.type==="reading_passage") return true;
+  if(q.type==="multiple_choice"){if(!Array.isArray(currentAnswer)||!currentAnswer.length)return false;if(currentAnswer.some(x=>typeof x==="string"&&x.startsWith("Other:")&&!x.replace("Other:","").trim()))return false;return true}
+  if(["single_choice","dropdown"].includes(q.type)){if(currentAnswer==="Other")return false;if(typeof currentAnswer==="string"&&currentAnswer.startsWith("Other:")&&!currentAnswer.replace("Other:","").trim())return false;if(currentAnswer===null||currentAnswer===undefined||currentAnswer==="")return q.required===false;return true}
+  if(q.type==="short_text"){if(currentAnswer===null||currentAnswer==="")return q.required===false;return String(currentAnswer).length<=100}
+  if(q.type==="long_text"){if(currentAnswer===null||currentAnswer==="")return q.required===false;return String(currentAnswer).length<=1000}
+  if(currentAnswer===null||currentAnswer===undefined||currentAnswer==="")return q.required===false;
   return true;
 }
-function updateNextButton(question) { $("nextQuestionButton").disabled = !answerIsValid(question) || questionTransitioning; $("nextQuestionButton").textContent = currentQuestionIndex === questions.length - 1 ? "Finish" : "Next"; }
-async function nextQuestion() {
-  if (questionTransitioning || requestInProgress) return; const question = getCurrentQuestion(); if (!question) return;
-  if (!answerIsValid(question)) { showToast(question.type === "multiple_choice" ? "Please select at least one option." : "Please answer this question before continuing."); return; }
-  const button = $("nextQuestionButton"); questionTransitioning = true; requestInProgress = true; setBusy(button, true, "Saving...");
-  try {
-    await api("save_answer", { attempt_id:attemptId, question_id:question.id, answer:question.type === "reading_passage" ? "" : currentAnswer, question_index:currentQuestionIndex });
-    if (question.type === "attention_check") { attentionAnswers[question.id] = currentAnswer; } else if (question.type !== "reading_passage") { savedAnswers[question.id] = currentAnswer; }
-    currentQuestionIndex++; saveResume();
-    if (currentQuestionIndex >= questions.length) { $("progressFill").style.width = "100%"; showView("completionView"); } else { await new Promise(resolve => setTimeout(resolve, 1500)); renderQuestion(); }
-  } catch (error) { if (isExpiredError(error.message)) { clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat(); showError(error.message, loadMarketplace, "Survey session expired"); } else { showToast(error.message); } }
-  finally { requestInProgress = false; questionTransitioning = false; if (currentView === "questionView") { setBusy(button, false); updateNextButton(getCurrentQuestion()); } }
-}
-async function completeSurvey() {
-  if (requestInProgress) return; requestInProgress = true; setBusy($("completeSurveyButton"), true, "Verifying completion...");
-  try {
-    const result = await api("complete_survey", { attempt_id:attemptId });
-    if (result.status === "disqualified" || result.disqualified === true) { clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat(); $("screenoutTitle").textContent = "This survey attempt has been closed."; $("screenoutMessage").textContent = result.message || "The required attention checks were not passed. Thank you for your time."; showView("screenoutView"); return; }
-    if (result.success !== true) { throw new Error(result.error || result.message || "Your survey could not be completed."); }
-    clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat();
-    $("successReward").textContent = money(result.reward); $("successModal").classList.add("show");
-  } catch (error) { if (isExpiredError(error.message)) { clearResume(); clearTerminalAttempt(); stopAttemptHeartbeat(); showError(error.message, loadMarketplace, "Survey session expired"); } else { showError(error.message, completeSurvey, "Unable to verify completion"); } }
-  finally { requestInProgress = false; setBusy($("completeSurveyButton"), false); }
-}
-function recordInteraction() { lastInteraction = Date.now(); if (attemptId && !sessionLocallyExpired && currentView !== "marketplaceView") { saveResume(); } }
-function startAttemptHeartbeat() {
-  stopAttemptHeartbeat(); sessionLocallyExpired = false; lastInteraction = Date.now(); lastActivitySent = 0;
-  heartbeatTimer = setInterval(async () => {
-    if (!attemptId || sessionLocallyExpired) return; if (document.hidden) return;
-    if (Date.now() - lastInteraction >= 10*60*1000) { expireLocalSession("Your session was paused after 10 minutes of inactivity. Your progress is saved. Use Resume to check if your session is still active."); return; }
-    if (Date.now() - lastInteraction > 5*60*1000) { return; } if (Date.now() - lastActivitySent < 25000) { return; }
-    lastActivitySent = Date.now();
-    try { await api("heartbeat", { attempt_id:attemptId }); saveResume(); } catch (error) { if (isExpiredError(error.message)) { expireLocalSession(error.message); } }
-  }, 30000);
-  inactivityTimer = setInterval(() => {
-    if (!attemptId || sessionLocallyExpired) return; const inactiveFor = Date.now() - lastInteraction;
-    if (inactiveFor >= 9*60*1000) { $("inactivityWarning").style.display = currentView === "questionView" ? "block" : "none"; } else { $("inactivityWarning").style.display = "none"; }
-    if (inactiveFor >= 10*60*1000) { expireLocalSession("Your session was paused after 10 minutes of inactivity. Your progress is saved. Use Resume to check if your session is still active."); }
-  }, 5000);
-}
-function expireLocalSession(message) {
-  if (sessionLocallyExpired) return; sessionLocallyExpired = true; stopAttemptHeartbeat();
-  saveResume();
-  showError(message, loadMarketplace, "Session paused — check to resume");
-}
-function stopAttemptHeartbeat() { clearInterval(heartbeatTimer); clearInterval(inactivityTimer); heartbeatTimer = null; inactivityTimer = null; $("inactivityWarning").style.display = "none"; }
-async function sendDashboardActivity(eventType, keepalive = false) { if (!currentUser || !accessToken) return; try { await fetch(ACTIVITY_URL, { method:"POST", headers:{ "Content-Type":"application/json", "apikey":SUPABASE_KEY, "Authorization":"Bearer " + accessToken }, body:JSON.stringify({ event_type:eventType, session_id:dashboardSessionId }), keepalive }); } catch {} }
-function startDashboardActivity() {
-  if (!currentUser) return; const key = ACTIVITY_SESSION_PREFIX + currentUser.id; dashboardSessionId = sessionStorage.getItem(key); if (!dashboardSessionId) { dashboardSessionId = crypto.randomUUID(); sessionStorage.setItem(key, dashboardSessionId); }
-  sendDashboardActivity("dashboard_visit"); let lastUserAction = Date.now(); const updateUserAction = () => { lastUserAction = Date.now(); };
-  ["click","scroll","keydown","touchstart","pointerdown"].forEach(event => { document.addEventListener(event, updateUserAction, { passive:true }); });
-  activityTimer = setInterval(() => { if (document.hidden) return; if (Date.now() - lastUserAction > 5*60*1000) { return; } sendDashboardActivity("heartbeat"); }, 10000);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { sendDashboardActivity("heartbeat", true); return; }
-    if (attemptId && !sessionLocallyExpired && Date.now() - lastInteraction >= 10*60*1000) { expireLocalSession("Your session was paused after 10 minutes of inactivity. Your progress is saved. Use Resume to check if your session is still active."); }
-  });
-  window.addEventListener("pagehide", () => { sendDashboardActivity("heartbeat", true); });
-}
-async function returnToMarketplace() { if (attemptId && currentView !== "marketplaceView") { const confirmed = confirm("Leave this survey for now? Your unfinished attempt will remain saved, and you can resume it while the session is still active."); if (!confirmed) return; } stopAttemptHeartbeat(); await loadMarketplace(); }
-async function logout() { stopAttemptHeartbeat(); if (activityTimer) { clearInterval(activityTimer); } await supabase.auth.signOut(); window.location.href = "login.html"; }
-$("menuButton").addEventListener("click", () => { $("menuDropdown").classList.toggle("show"); });
-document.addEventListener("click", event => { if (!$("menuButton").contains(event.target) && !$("menuDropdown").contains(event.target)) { $("menuDropdown").classList.remove("show"); } });
-$("logoutButton").addEventListener("click", logout); $("bottomLogout").addEventListener("click", logout);
-$("screeningContinue").addEventListener("click", submitScreening); $("screeningBack").addEventListener("click", returnToMarketplace);
-$("screenoutButton").addEventListener("click", loadMarketplace); $("acceptConsent").addEventListener("click", acceptConsent); $("declineConsent").addEventListener("click", declineConsent);
-$("nextQuestionButton").addEventListener("click", nextQuestion); $("completeSurveyButton").addEventListener("click", completeSurvey);
-$("findMoreButton").addEventListener("click", async () => { $("successModal").classList.remove("show"); currentSurvey = null; attemptId = null; await loadMarketplace(); });
-$("errorRetryButton").addEventListener("click", async () => { if (typeof retryAction === "function") { await retryAction(); } });
-$("errorMarketplaceButton").addEventListener("click", loadMarketplace);
-["click","keydown","input","change","scroll","touchstart","pointerdown"].forEach(event => { document.addEventListener(event, () => { if (attemptId) { recordInteraction(); } }, { passive:true }); });
-async function initialize() { const authenticated = await requireUser(); if (!authenticated) return; startDashboardActivity(); await loadMarketplace(); renderResumeCard(); }
-initialize();
+function updateNextButton(q){const btn=$("nextQuestionButton");const valid=answerIsValid(q);btn.disabled=!valid||questionTransitioning;if(q?.media?.type==="video" && !videoPlayed) btn.textContent="Play video to continue";else btn.textContent=currentQuestionIndex===questions.length-1?"Finish":"Next"}
+async function nextQuestion(){if(questionTransitioning||requestInProgress)return;const q=getCurrentQuestion();if(!q)return;if(q.media?.type==="video" && !videoPlayed){showToast("Play video to continue");return}if(!answerIsValid(q)){showToast(q.type==="multiple_choice"?"Please select at least one option.":"Please answer this question before continuing.");return}const btn=$("nextQuestionButton");questionTransitioning=true;requestInProgress=true;setBusy(btn,true,"Saving...");try{let ans=q.type==="reading_passage"?"":currentAnswer;if(Array.isArray(ans)){ans=ans.map(x=>x==="Other"?"Other: "+otherText:x)}await api("save_answer",{attempt_id:attemptId,question_id:q.id,answer:ans,question_index:currentQuestionIndex});if(q.type==="attention_check")attentionAnswers[q.id]=ans;else if(q.type!=="reading_passage")savedAnswers[q.id]=ans;currentQuestionIndex++;saveResume();if(currentQuestionIndex>=questions.length){$("progressFill").style.width="100%";showView("completionView")}else{await new Promise(r=>setTimeout(r,300));renderQuestion()}}catch(e){if(isExpiredError(e.message)){clearResume();clearTerminalAttempt();stopAttemptHeartbeat();showError(e.message,loadMarketplace,"Survey session expired")}else showToast(e.message)}finally{requestInProgress=false;questionTransitioning=false;if(currentView==="questionView"){setBusy(btn,false);updateNextButton(getCurrentQuestion())}}}
+async function completeSurvey(){if(requestInProgress)return;requestInProgress=true;setBusy($("completeSurveyButton"),true,"Verifying completion...");try{const r=await api("complete_survey",{attempt_id:attemptId});if(r.status==="disqualified"||r.disqualified===true){clearResume();clearTerminalAttempt();stopAttemptHeartbeat();$("screenoutTitle").textContent="This survey attempt has been closed.";$("screenoutMessage").textContent=r.message||"The required attention checks were not passed.";showView("screenoutView");return}if(r.success!==true)throw new Error(r.error||r.message||"Your survey could not be completed.");clearResume();clearTerminalAttempt();stopAttemptHeartbeat();$("successReward").textContent=money(r.reward);$("successModal").classList.add("show")}catch(e){if(isExpiredError(e.message)){clearResume();clearTerminalAttempt();stopAttemptHeartbeat();showError(e.message,loadMarketplace,"Survey session expired")}else showError(e.message,completeSurvey,"Unable to verify completion")}finally{requestInProgress=false;setBusy($("completeSurveyButton"),false)}}
+function recordInteraction(){lastInteraction=Date.now();if(attemptId&&!sessionLocallyExpired&&currentView!=="marketplaceView")saveResume()}
+function startAttemptHeartbeat(){stopAttemptHeartbeat();sessionLocallyExpired=false;lastInteraction=Date.now();lastActivitySent=0;heartbeatTimer=setInterval(async()=>{if(!attemptId||sessionLocallyExpired)return;if(document.hidden)return;if(Date.now()-lastInteraction>=10*60*1000){expireLocalSession("Your session was paused after 10 minutes of inactivity.");return}if(Date.now()-lastInteraction>5*60*1000)return;if(Date.now()-lastActivitySent<25000)return;lastActivitySent=Date.now();try{await api("heartbeat",{attempt_id:attemptId});saveResume()}catch(e){if(isExpiredError(e.message))expireLocalSession(e.message)}},30000);inactivityTimer=setInterval(()=>{if(!attemptId||sessionLocallyExpired)return;const inf=Date.now()-lastInteraction;if(inf>=9*60*1000)$("inactivityWarning").style.display=currentView==="questionView"?"block":"none";else $("inactivityWarning").style.display="none";if(inf>=10*60*1000)expireLocalSession("Your session was paused after 10 minutes of inactivity.")},5000)}
+function expireLocalSession(m){if(sessionLocallyExpired)return;sessionLocallyExpired=true;stopAttemptHeartbeat();saveResume();showError(m,loadMarketplace,"Session paused — check to resume")}
+function stopAttemptHeartbeat(){clearInterval(heartbeatTimer);clearInterval(inactivityTimer);heartbeatTimer=null;inactivityTimer=null;$("inactivityWarning").style.display="none"}
+async function sendDashboardActivity(t,keepalive=false){if(!currentUser||!accessToken)return;try{await fetch(ACTIVITY_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+accessToken},body:JSON.stringify({event_type:t,session_id:dashboardSessionId}),keepalive})}catch{}}
+function startDashboardActivity(){if(!currentUser)return;const k=ACTIVITY_SESSION_PREFIX+currentUser.id;dashboardSessionId=sessionStorage.getItem(k);if(!dashboardSessionId){dashboardSessionId=crypto.randomUUID();sessionStorage.setItem(k,dashboardSessionId)}sendDashboardActivity("dashboard_visit");let last=Date.now();const upd=()=>{last=Date.now()};["click","scroll","keydown","touchstart","pointerdown"].forEach(e=>{document.addEventListener(e,upd,{passive:true})});activityTimer=setInterval(()=>{if(document.hidden)return;if(Date.now()-last>5*60*1000)return;sendDashboardActivity("heartbeat")},10000);document.addEventListener("visibilitychange",()=>{if(document.hidden){sendDashboardActivity("heartbeat",true);return}if(attemptId&&!sessionLocallyExpired&&Date.now()-lastInteraction>=10*60*1000)expireLocalSession("Your session was paused after 10 minutes of inactivity.")});window.addEventListener("pagehide",()=>{sendDashboardActivity("heartbeat",true)})}
+async function returnToMarketplace(){if(attemptId&&currentView!=="marketplaceView"){if(!confirm("Leave this survey for now? Your unfinished attempt will remain saved."))return}stopAttemptHeartbeat();await loadMarketplace()}
+async function logout(){stopAttemptHeartbeat();if(activityTimer)clearInterval(activityTimer);await supabase.auth.signOut();window.location.href="login.html"}
+$("menuButton").addEventListener("click",()=>{$("menuDropdown").classList.toggle("show")});document.addEventListener("click",e=>{if(!$("menuButton").contains(e.target)&&!$("menuDropdown").contains(e.target))$("menuDropdown").classList.remove("show")});$("logoutButton").addEventListener("click",logout);$("bottomLogout").addEventListener("click",logout);$("screeningContinue").addEventListener("click",submitScreening);$("screeningBack").addEventListener("click",returnToMarketplace);$("screenoutButton").addEventListener("click",loadMarketplace);$("acceptConsent").addEventListener("click",acceptConsent);$("declineConsent").addEventListener("click",declineConsent);$("nextQuestionButton").addEventListener("click",nextQuestion);$("completeSurveyButton").addEventListener("click",completeSurvey);$("findMoreButton").addEventListener("click",async()=>{$("successModal").classList.remove("show");currentSurvey=null;attemptId=null;await loadMarketplace()});$("errorRetryButton").addEventListener("click",async()=>{if(typeof retryAction==="function")await retryAction()});$("errorMarketplaceButton").addEventListener("click",loadMarketplace);["click","keydown","input","change","scroll","touchstart","pointerdown"].forEach(e=>{document.addEventListener(e,()=>{if(attemptId)recordInteraction()},{passive:true})});
+async function initialize(){const ok=await requireUser();if(!ok)return;startDashboardActivity();await loadMarketplace();renderResumeCard()}initialize();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
