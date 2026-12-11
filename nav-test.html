@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:Arial}
+.topbar{height:66px;background:#0B1F17;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 16px}
+.menu-btn{width:42px;height:42px;background:#ffffff22;color:#fff;border:0;border-radius:12px;font-size:22px}
+.menu-panel{position:absolute;right:12px;top:60px;width:220px;background:#fff;border:1px solid #ddd;border-radius:15px;padding:8px;display:none;box-shadow:0 8px 24px #0002}
+.menu-panel.show{display:block!important;z-index:100}
+.menu-panel a{display:block;padding:12px;text-decoration:none;color:#000}
+</style>
+</head>
+<body>
+<header class="topbar">
+<span>Iyal Surveys</span>
+<button class="menu-btn" id="menuBtn">☰</button>
+<div class="menu-panel" id="menuPanel">
+<a href="dashboard.html">Dashboard</a>
+<a href="#">Logout Test</a>
+</div>
+</header>
+<p style="padding:20px">If this hamburger works, your phone/browser is fine. Problem na predict.html file.</p>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const menuPanel=document.getElementById('menuPanel');
+menuBtn.addEventListener('click',function(e){
+ e.preventDefault();
+ e.stopPropagation();
+ menuPanel.classList.toggle('show');
+});
+document.addEventListener('click',function(e){
+ if(!menuBtn.contains(e.target)&&!menuPanel.contains(e.target)){
+  menuPanel.classList.remove('show');
+ }
+});
+</script>
+</body>
+</html>
