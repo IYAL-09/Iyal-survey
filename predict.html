@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B1F17">
 <title>Predict & Win Airtime | Iyal Surveys</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,7 +158,7 @@ a{color:inherit;text-decoration:none}
 </header>
 <main class="page">
  <div id="topAd" class="ad-slot"><div class="ad-placeholder">Advertisement</div></div>
- <div id="loading"><div class="skeleton skeleton-hero"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
+ <div id="loading"><div class="skeleton skeleton-hero"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
  <div id="app" hidden>
   <section class="hero"><div class="live"><span class="live-dot"></span> FREE WEEKLY GAME</div><h1>Predict &amp; Win Airtime</h1><div class="hero-sub">Win up to ₦200 Airtime</div><div class="hero-note">Free to play • No staking</div><div class="stats"><div class="stat"><small>MAX WIN</small><strong>₦200</strong></div><div class="stat"><small>MATCHES</small><strong>5</strong></div><div class="stat"><small>ENDS IN</small><strong class="countdown" id="countdown">--:--:--</strong></div></div></section>
   <section class="section"><div class="section-head"><h2>Our Sponsors</h2><span>Powered by our partners</span></div><div class="sponsor-wrap"><div class="sponsor-track" id="sponsorTrack"></div><div class="dots" id="sponsorDots"></div></div></section>
@@ -198,9 +198,9 @@ const SUPABASE_URL='https://xkshzlfducmnglxfnxzk.supabase.co';
 const SUPABASE_KEY='sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg';
 const PREDICT_ENDPOINT=SUPABASE_URL+'/functions/v1/predict-client';
 const SUPPORT_EMAIL='support@iyalsurveys.online';
-const SUPPORT_WHATSAPP='https://wa.me/2340000000000?text=Hi%20Iyal%20Surveys%2C%20I%20want%20to%20sponsor%20Predict%20%26%20Win';
+const SUPPORT_WHATSAPP='https://wa.me/2349045776340?text=Hi%20Iyal%20Surveys%2C%20I%20want%20to%20sponsor%20Predict%20%26%20Win';
 const API_TIMEOUT=15000;
-const LOADING_LIMIT=10000;
+const LOADING_LIMIT=4000;
 const $=id=>document.getElementById(id);
 let supabase=null;
 let session=null,user=null,week=null,matches=[],entry=null,result=null,claim=null;
@@ -233,7 +233,7 @@ function isSessionError(message,status){const m=String(message||'').toLowerCase(
 function redirectToLogin(){location.href='login.html';}
 async function api(action,payload={}){
  if(!supabase)throw new Error('SUPABASE_UNAVAILABLE');
- const {data:sessionData,[STRIPPED] supabase.auth.getSession();
+ const {data:sessionData, error:sessionError} = await supabase.auth.getSession();
  if(sessionError)throw sessionError;
  const token=sessionData?.session?.access_token;
  if(!token)throw new Error('SESSION_EXPIRED');
@@ -252,11 +252,21 @@ function finishLoading(){loadingFinished=true;clearTimeout(loadingTimer);}
 function startLoadingGuard(){loadingFinished=false;clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{if(!loadingFinished){showError('Taking longer than expected','The page is still waiting for a response. Please check your connection and try again.');$('retryBtn').textContent='Try Again';}},LOADING_LIMIT);}
 async function logout(){if(supabase)await supabase.auth.signOut().catch(()=>{});redirectToLogin();}
 function setupNavigation(){
- $('menuBtn').addEventListener('click',()=>{const open=$('menuPanel').classList.toggle('show');$('menuBtn').setAttribute('aria-expanded',String(open));});
- document.addEventListener('click',e=>{if(!$('menuPanel').contains(e.target)&&!$('menuBtn').contains(e.target)){$('menuPanel').classList.remove('show');$('menuBtn').setAttribute('aria-expanded','false');}});
+ const menuBtn=$('menuBtn');
+ const menuPanel=$('menuPanel');
+ function closeMenu(){menuPanel.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');}
+ menuBtn.addEventListener('click',e=>{
+  e.stopPropagation();
+  const open=!menuPanel.classList.contains('show');
+  menuPanel.classList.toggle('show',open);
+  menuBtn.setAttribute('aria-expanded',String(open));
+ });
+ menuPanel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+ document.addEventListener('click',e=>{if(!menuPanel.contains(e.target)&&!menuBtn.contains(e.target)){closeMenu();}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
  $('logoutBtn').onclick=logout;
  $('navLogout').onclick=e=>{e.preventDefault();logout();};
- $('retryBtn').onclick=()=>{location.reload();};
+ $('retryBtn').onclick=()=>location.reload();
 }
 setupNavigation();
 function extractWeek(data){return data?.week||data?.active_week||data?.current_week||data?.weeks?.[0]||null;}
@@ -269,6 +279,9 @@ function countdownTarget(){return week?.first_match_time||week?.end_date;}
 function updateCountdown(){const target=dateValue(countdownTarget());if(!target){$('countdown').textContent='--:--:--';return;}let seconds=Math.max(0,Math.floor((target-Date.now())/1000));const h=Math.floor(seconds/3600);const m=Math.floor(seconds%3600/60);const s=seconds%60;$('countdown').textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':');}
 function startCountdown(){clearInterval(countdownTimer);updateCountdown();countdownTimer=setInterval(updateCountdown,1000);}
 function safeExternalURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch(e){return null;}}
+function sponsorPlaceholderHTML(){
+ return `<div class="sponsor-placeholder"><div class="sponsor-placeholder-inner"><div class="sponsor-icon">＋</div><h3>Your Ad Here</h3><p>Reach 500+ students weekly. Contact us to place your ad here.</p><a href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener">Chat on WhatsApp</a><a href="mailto:${SUPPORT_EMAIL}?subject=Sponsor%20Predict%20%26%20Win" style="background:#fff;color:#0A8A4A;border:1px solid #0A8A4A">Email Us</a><span class="sponsor-alt">WhatsApp: 09045776340 • Email: support@iyalsurveys.online</span></div></div>`;
+}
 function renderSponsors(){
  let ads=Array.isArray(week?.sponsor_ads)?week.sponsor_ads:[];
  ads=ads.filter(a=>a&&safeExternalURL(a.imageUrl));
@@ -276,10 +289,11 @@ function renderSponsors(){
  if(ads.length<5)ads.push({placeholder:true});
  const track=$('sponsorTrack');const dots=$('sponsorDots');
  track.innerHTML=ads.map((ad,i)=>{
-  if(ad.placeholder){return `<div class="sponsor-slide"><div class="sponsor-placeholder"><div class="sponsor-placeholder-inner"><div class="sponsor-icon">＋</div><h3>Your Ad Here</h3><p>Reach 500+ students weekly. Contact us to place your ad here.</p><a href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener">Chat on WhatsApp</a><a href="mailto:${SUPPORT_EMAIL}?subject=Sponsor%20Predict%20%26%20Win" style="background:#fff;color:#0A8A4A;border:1px solid #0A8A4A">Email Us</a><span class="sponsor-alt">WhatsApp or Email — Admin will set real contact in Admin Panel</span></div></div></div>`;}
+  if(ad.placeholder){return `<div class="sponsor-slide">${sponsorPlaceholderHTML()}</div>`;}
   const image=esc(safeExternalURL(ad.imageUrl));const url=safeExternalURL(ad.url||ad.link);
-  return `<div class="sponsor-slide">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ad.title||'Sponsor')}">`:''}<img src="${image}" alt="${esc(ad.title||'Sponsor')}" loading="${i?'lazy':'eager'}">${url?'</a>':''}</div>`;
+  return `<div class="sponsor-slide">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ad.title||'Sponsor')}">`:''}<img src="${image}" alt="${esc(ad.title||'Sponsor')}" loading="${i?'lazy':'eager'}" onerror="this.closest('.sponsor-slide').innerHTML = window.__sponsorFallback || ''">${url?'</a>':''}</div>`;
  }).join('');
+ window.__sponsorFallback = sponsorPlaceholderHTML();
  dots.innerHTML=ads.map((_,i)=>`<button class="dot ${i===0?'active':''}" aria-label="Slide ${i+1}" data-index="${i}"></button>`).join('');
  dots.querySelectorAll('button').forEach(b=>{b.onclick=()=>goSlide(Number(b.dataset.index));});
  carouselIndex=0;goSlide(0);startCarousel();
@@ -294,21 +308,18 @@ function initials(name){return String(name||'?').trim().split(/\s+/).slice(0,2).
 function logoHTML(url,name){const safe=safeExternalURL(url);return `<div class="team-logo">${safe?`<img src="${esc(safe)}" alt="" data-fallback="${esc(initials(name))}">`:esc(initials(name))}</div>`;}
 function matchResultValue(m){const r=m?.result;if(typeof r==='string')return r;if(r&&typeof r==='object')return r.outcome||r.result||r.winner||'';return '';}
 function resultLabel(v){const map={Home:'Home Win',Draw:'Draw',Away:'Away Win'};return map[v]||v||'Not published';}
-function formatEditHistory(){
- if(!entry) return '';
- const h=entry.edit_history;
- if(!Array.isArray(h)||!h.length) return '';
- return h.map((e,i)=>{const t=e?.editAt||e?.edited_at||e?.at||e?.edit_at;return `Edit ${i+1}: ${t?formatDate(t):'—'}`;}).join('<br>');
-}
 function renderMatches(){
  $('matches').innerHTML=matches.map((m,i)=>{
-  const home=m.homeName||m.home||'Home Team';const away=m.awayName||m.away||'Away Team';const chosen=picks[i]||'';const published=isResultsPublished(week);const actual=matchResultValue(m);
+  const home=m.homeName||m.home||'Home Team';const away=m.awayName||m.away||'Away Team';
+  let homeLogo=m.homeLogoUrl, awayLogo=m.awayLogoUrl;
+  if(homeLogo && homeLogo===awayLogo){awayLogo='';}
+  const chosen=picks[i]||'';const published=isResultsPublished(week);const actual=matchResultValue(m);
   const locked=published||!isWeekOpen(week)||!isBefore(week.first_match_time)||(!editing&&!!entry);
   const options=['Home','Draw','Away'];
   const buttons=options.map(v=>`<button class="pick-btn ${chosen===v?'selected':''}" data-match="${i}" data-pick="${v}" ${locked?'disabled':''}>${v}</button>`).join('');
   let resultHTML='';
   if(published&&actual){const correct=chosen===actual;resultHTML=`<div class="result-line">Your pick: ${esc(resultLabel(chosen))} &nbsp;·&nbsp; Result: ${esc(resultLabel(actual))} <span class="${correct?'correct':'wrong'}">${correct?'✓ Correct':'✕ Wrong'}</span></div>`;}
-  return `<article class="match-card" style="animation-delay:${i*.07}s"><div class="match-top"><span class="match-label">MATCH ${i+1} · ${esc(m.league||'Football')}</span><span class="match-time">${esc(m.timeLabel||m.kickoffTime||'Fixture')}</span></div><div class="teams"><div class="team">${logoHTML(m.homeLogoUrl,home)}<div class="team-name">${esc(home)}</div></div><div class="vs">VS</div><div class="team">${logoHTML(m.awayLogoUrl,away)}<div class="team-name">${esc(away)}</div></div></div><div class="pick-label">${published?'YOUR PREDICTION':'Choose the match outcome'}</div><div class="pick-row">${buttons}</div>${resultHTML}</article>`;
+  return `<article class="match-card" style="animation-delay:${i*.07}s"><div class="match-top"><span class="match-label">MATCH ${i+1} · ${esc(m.league||'Football')}</span><span class="match-time">${esc(m.timeLabel||m.kickoffTime||'Fixture')}</span></div><div class="teams"><div class="team">${logoHTML(homeLogo,home)}<div class="team-name">${esc(home)}</div></div><div class="vs">VS</div><div class="team">${logoHTML(awayLogo,away)}<div class="team-name">${esc(away)}</div></div></div><div class="pick-label">${published?'YOUR PREDICTION':'Choose the match outcome'}</div><div class="pick-row">${buttons}</div>${resultHTML}</article>`;
  }).join('');
  $('matches').querySelectorAll('.team-logo img').forEach(img=>{img.addEventListener('error',()=>{const fallback=img.dataset.fallback||'?';img.parentElement.textContent=fallback;},{once:true});});
  $('matches').querySelectorAll('.pick-btn').forEach(btn=>{btn.addEventListener('click',()=>{if(busy||(!editing&&entry)||isResultsPublished(week)||!isWeekOpen(week)||!isBefore(week.first_match_time))return;const i=Number(btn.dataset.match);picks[i]=btn.dataset.pick;renderMatches();updateProgress();});});
@@ -322,9 +333,9 @@ function updateProgress(){
 }
 function renderEntryStatus(){
  const box=$('entryStatus');if(!entry){box.innerHTML='';return;}
- const remaining=Math.max(0,2-Number(entry.edit_count||0));
- const historyHTML=formatEditHistory();
- let html=`<div class="status-card"><strong style="font-size:13px">Your prediction is saved ✓</strong><p style="font-size:11px;color:#718078;margin:7px 0 12px">You fit edit ${remaining} time${remaining===1?'':'s'}.</p>${historyHTML?`<p style="font-size:11px;color:#617168;line-height:1.7">Edit history:<br>${historyHTML}</p>`:''}`;
+ const used=Number(entry.edit_count||0);
+ const remaining=Math.max(0,2-used);
+ let html=`<div class="status-card"><strong style="font-size:13px">Your prediction is saved ✓</strong><p style="font-size:11px;color:#718078;margin:7px 0 12px">You have used ${used} of 2 edits. You fit edit ${remaining} time${remaining===1?'':'s'}.</p>`;
  if(canEdit()){html+=`<p style="font-size:11px;color:#617168">Edit deadline: <strong>${esc(formatDate(week.edit_deadline))}</strong></p><button class="primary-btn" id="editBtn" style="width:100%;margin-top:9px">Edit Prediction (${remaining} left) →</button>`;}
  else if(remaining===0){html+=`<p style="font-size:11px;color:#718078">You don use your 2 edits for this week. Your predictions are locked.</p>`;}
  else if(!dateValue(week.edit_deadline)||!dateValue(week.first_match_time)){html+=`<p style="font-size:11px;color:#b84b43">Editing is unavailable because the match schedule is incomplete.</p>`;}
@@ -387,7 +398,7 @@ async function performSubmit(){
  try{if(wasEditing){await api('edit_prediction',{week_id:week.id,picks});}else{await api('submit_prediction',{week_id:week.id,picks});}}catch(e){submitError=e;}
  if(submitError){busy=false;if(isSessionError(submitError.message)){redirectToLogin();return;}toast(friendlyError(submitError.message));btn.disabled=false;btn.textContent=old;return;}
  editing=false;
- entry={...(entry||{}),id:entry?.id||'saved-pending-refresh',picks:picks.slice(),edit_count:wasEditing?prevEditCount+1:0,edit_history:entry?.edit_history||[]};
+ entry={...(entry||{}),id:entry?.id||'saved-pending-refresh',picks:picks.slice(),edit_count:wasEditing?prevEditCount+1:0};
  renderMatches();renderEntryStatus();
  $('stickyBar').hidden=false;$('mainAction').textContent='View Saved ✓';$('mainAction').disabled=true;busy=false;
  toast(wasEditing?'Your changes have been saved!':'Your predictions have been submitted!');
