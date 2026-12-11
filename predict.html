@@ -53,9 +53,9 @@ a{color:inherit;text-decoration:none}
 .section-head span{font-size:10px;color:var(--muted);font-weight:600}
 .sponsor-wrap{position:relative;overflow:hidden;border-radius:20px;background:#fff;box-shadow:var(--shadow)}
 .sponsor-track{display:flex;transition:transform .4s ease-out;touch-action:pan-y}
-.sponsor-slide{flex:0 0 100%;min-width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#eaf1ed}
-.sponsor-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.sponsor-slide>a{display:block;width:100%;height:100%}
+.sponsor-slide{flex:0 0 100%;min-width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.sponsor-slide img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.sponsor-slide>a{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
 .sponsor-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(145deg,#e7f5eb,#f8fbf9)}
 .sponsor-placeholder-inner{max-width:280px}
 .sponsor-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:19px;background:#d3eddd;color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:900}
@@ -321,17 +321,17 @@ function renderSponsors(){
  }).join('');
  window.__sponsorFallback = sponsorPlaceholderHTML();
  dots.innerHTML=ads.map((_,i)=>`<button class="dot ${i===0?'active':''}" aria-label="Slide ${i+1}" data-index="${i}"></button>`).join('');
- dots.querySelectorAll('button').forEach(b=>{b.onclick=()=>{goSlide(Number(b.dataset.index));restartCarousel();};});
+ dots.querySelectorAll('button').forEach(b=>{b.onclick=()=>{goSlide(Number(b.dataset.index));pauseForReading();};});
  carouselIndex=0;goSlide(0);startCarousel();
 }
 function goSlide(i){const count=$('sponsorTrack').children.length;if(!count)return;carouselIndex=(i+count)%count;$('sponsorTrack').style.transform=`translateX(-${carouselIndex*100}%)`;$('sponsorDots').querySelectorAll('.dot').forEach((d,n)=>{d.classList.toggle('active',n===carouselIndex);});}
-function startCarousel(){clearInterval(carouselTimer);if($('sponsorTrack').children.length>1){carouselTimer=setInterval(()=>goSlide(carouselIndex+1),5000);}}
-function restartCarousel(){startCarousel();}
-function pauseCarousel(){clearInterval(carouselTimer);}
+let userHolding=false, resumeTimer=null;
+function startCarousel(){clearInterval(carouselTimer);if($('sponsorTrack').children.length>1 && !userHolding){carouselTimer=setInterval(()=>goSlide(carouselIndex+1),5000);}}
+function pauseForReading(){userHolding=true;clearInterval(carouselTimer);clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{userHolding=false;startCarousel();},20000);}
 const sponsorTrack=$('sponsorTrack');let touchStart=0,touchDelta=0;
-sponsorTrack.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX;touchDelta=0;pauseCarousel();},{passive:true});
+sponsorTrack.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX;touchDelta=0;pauseForReading();},{passive:true});
 sponsorTrack.addEventListener('touchmove',e=>{touchDelta=e.touches[0].clientX-touchStart;},{passive:true});
-sponsorTrack.addEventListener('touchend',()=>{if(Math.abs(touchDelta)>40){goSlide(carouselIndex+(touchDelta<0?1:-1));}restartCarousel();});
+sponsorTrack.addEventListener('touchend',()=>{if(Math.abs(touchDelta)>40){goSlide(carouselIndex+(touchDelta<0?1:-1));}pauseForReading();});
 function initials(name){return String(name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();}
 function logoHTML(url,name){const safe=safeExternalURL(url);return `<div class="team-logo">${safe?`<img src="${esc(safe)}" alt="" data-fallback="${esc(initials(name))}">`:esc(initials(name))}</div>`;}
 function matchResultValue(m){const r=m?.result;if(typeof r==='string')return r;if(r&&typeof r==='object')return r.outcome||r.result||r.winner||'';return '';}
