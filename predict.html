@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}
 .menu-btn{width:42px;height:42px;border:0;border-radius:12px;background:#ffffff12;color:#fff;display:grid;place-items:center}
 .menu-btn svg{width:23px;height:23px}
 .menu-panel{position:absolute;right:12px;top:59px;width:220px;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:15px;padding:8px;box-shadow:var(--shadow);display:none}
-.menu-panel.show{display:block;animation:drop .18s ease}
+.menu-panel.show{display:block!important;z-index:100;animation:drop .18s ease}
 .menu-panel a,.menu-panel button{width:100%;display:block;padding:12px;border:0;background:none;text-align:left;border-radius:9px;font-size:13px;font-weight:600}
 .menu-panel a:hover,.menu-panel button:hover{background:#f1f6f3}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
@@ -250,23 +250,49 @@ function showLoading(show){$('loading').hidden=!show;$('app').hidden=show;$('pag
 function showError(title,message){$('loading').hidden=true;$('app').hidden=true;$('stickyBar').hidden=true;$('pageError').hidden=false;$('errorTitle').textContent=title;$('errorMessage').textContent=message;}
 function finishLoading(){loadingFinished=true;clearTimeout(loadingTimer);}
 function startLoadingGuard(){loadingFinished=false;clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{if(!loadingFinished){showError('Taking longer than expected','The page is still waiting for a response. Please check your connection and try again.');$('retryBtn').textContent='Try Again';}},LOADING_LIMIT);}
-async function logout(){if(supabase)await supabase.auth.signOut().catch(()=>{});redirectToLogin();}
+async function logout(){
+ try{
+  if(supabase){
+   await supabase.auth.signOut();
+  }
+ }catch(error){
+  console.error('Logout error:',error);
+ }
+ location.replace('login.html');
+}
 function setupNavigation(){
  const menuBtn=$('menuBtn');
  const menuPanel=$('menuPanel');
- function closeMenu(){menuPanel.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');}
- menuBtn.addEventListener('click',e=>{
+ if(!menuBtn||!menuPanel){
+  console.error('Navigation elements not found');
+  return;
+ }
+ menuBtn.addEventListener('click',function(e){
+  e.preventDefault();
   e.stopPropagation();
-  const open=!menuPanel.classList.contains('show');
-  menuPanel.classList.toggle('show',open);
-  menuBtn.setAttribute('aria-expanded',String(open));
+  const isOpen=menuPanel.classList.toggle('show');
+  menuBtn.setAttribute('aria-expanded',String(isOpen));
  });
- menuPanel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
- document.addEventListener('click',e=>{if(!menuPanel.contains(e.target)&&!menuBtn.contains(e.target)){closeMenu();}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
- $('logoutBtn').onclick=logout;
- $('navLogout').onclick=e=>{e.preventDefault();logout();};
- $('retryBtn').onclick=()=>location.reload();
+ document.addEventListener('click',function(e){
+  if(!menuBtn.contains(e.target)&&!menuPanel.contains(e.target)){
+   menuPanel.classList.remove('show');
+   menuBtn.setAttribute('aria-expanded','false');
+  }
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+   menuPanel.classList.remove('show');
+   menuBtn.setAttribute('aria-expanded','false');
+  }
+ });
+ $('logoutBtn').addEventListener('click',logout);
+ $('navLogout').addEventListener('click',function(e){
+  e.preventDefault();
+  logout();
+ });
+ $('retryBtn').addEventListener('click',function(){
+  location.reload();
+ });
 }
 setupNavigation();
 function extractWeek(data){return data?.week||data?.active_week||data?.current_week||data?.weeks?.[0]||null;}
