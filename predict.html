@@ -42,7 +42,11 @@ a{color:inherit;text-decoration:none}
 .hero h1{position:relative;z-index:1;font-size:26px;line-height:1.17;letter-spacing:-1px;margin:14px 0 6px;font-weight:900}
 .hero-sub{position:relative;z-index:1;color:#d3e9dc;font-size:13px;font-weight:600}
 .hero-note{position:relative;z-index:1;color:#b7d4c2;font-size:10px;margin-top:6px}
-.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.hero-actions{position:relative;z-index:1;display:flex;gap:8px;margin-top:16px}
+.how-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0B1F17;border:0;border-radius:30px;padding:10px 14px;font-size:12px;font-weight:800;box-shadow:0 6px 14px #0002}
+.how-btn span{width:20px;height:20px;border-radius:50%;background:#0A8A4A;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900}
+.how-btn small{font-weight:600;color:#5a6b5f}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .stat{background:#ffffff12;border:1px solid #ffffff17;border-radius:13px;padding:11px 8px;min-width:0}
 .stat small{display:block;color:#c2d9cb;font-size:9px;font-weight:700;margin-bottom:6px}
 .stat strong{display:block;font-size:16px;font-weight:900;white-space:nowrap}
@@ -148,6 +152,16 @@ a{color:inherit;text-decoration:none}
 @keyframes fall{to{transform:translateY(100vh) rotate(650deg);opacity:0}}
 .claim-pulse{animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px #16c46b18,0 8px 20px #0a8a4a45}}
+.how-step{display:flex;gap:12px;margin-bottom:14px}
+.how-num{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#eaf7ef;color:#0A8A4A;display:grid;place-items:center;font-size:13px;font-weight:900}
+.how-step b{font-size:13px;color:#17231b;display:block;margin-bottom:3px}
+.how-step p{font-size:12px;line-height:1.6;color:#718078;margin:0}
+.reward-table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:12px}
+.reward-table td{padding:11px 10px;border-bottom:1px solid #eef1ef}
+.reward-table td:last-child{text-align:right;font-weight:900;color:#0A8A4A}
+.reward-table tr:last-child td{border-bottom:0}
+.warn-box{background:#fff7e6;border:1px solid #f5d98a;border-radius:13px;padding:13px;font-size:12px;line-height:1.6;color:#7a5a00;margin-top:12px}
+.warn-box b{color:#7a5a00}
 @media(min-width:600px){body{padding-bottom:0}.page{padding-top:20px}.topbar{padding-left:max(16px,calc((100% - 430px)/2));padding-right:max(16px,calc((100% - 430px)/2))}}
 </style>
 </head>
@@ -155,13 +169,13 @@ a{color:inherit;text-decoration:none}
 <header class="topbar">
  <a class="brand" href="dashboard.html"><img src="iyallogo.png" alt="Iyal Surveys" onerror="this.style.display='none'"><span>Iyal Surveys</span></a>
  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
- <div class="menu-panel" id="menuPanel"><a href="dashboard.html">Dashboard</a><a href="creator.html">Creator Studio</a><a href="leaderboard.html">Leaderboard</a><a href="referrals.html">Referrals</a><a href="withdraw.html">Cash Out</a><a href="profile.html">Profile</a><a href="settings.html">Settings</a><button id="logoutBtn">Log out</button></div>
+ <div class="menu-panel" id="menuPanel"><a href="dashboard.html">Dashboard</a><a href="marketplace.html">Iyal Surveys</a><a href="leaderboard.html">Leaderboard</a><a href="referrals.html">Referrals</a><a href="withdraw.html">Cash Out</a><a href="profile.html">Profile</a><a href="settings.html">Settings</a><button id="logoutBtn">Log out</button></div>
 </header>
 <main class="page">
  <div id="topAd" class="ad-slot"><div class="ad-placeholder">Advertisement</div></div>
  <div id="loading"><div class="skeleton skeleton-hero"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
  <div id="app" hidden>
-  <section class="hero"><div class="live"><span class="live-dot"></span> FREE WEEKLY GAME</div><h1>Predict &amp; Win Airtime</h1><div class="hero-sub">Win up to ₦200 Airtime</div><div class="hero-note">Free to play • No staking</div><div class="stats"><div class="stat"><small>MAX WIN</small><strong>₦200</strong></div><div class="stat"><small>MATCHES</small><strong>5</strong></div><div class="stat"><small>ENDS IN</small><strong class="countdown" id="countdown">--:--:--</strong></div></div></section>
+  <section class="hero"><div class="live"><span class="live-dot"></span> FREE WEEKLY GAME</div><h1>Predict &amp; Win Airtime</h1><div class="hero-sub">Win up to ₦200 Airtime</div><div class="hero-note">Free to play • No staking</div><div class="hero-actions"><button class="how-btn" id="howBtn"><span>?</span> How it works <small>• Rules & Rewards</small></button></div><div class="stats"><div class="stat"><small>MAX WIN</small><strong>₦200</strong></div><div class="stat"><small>MATCHES</small><strong>5</strong></div><div class="stat"><small>ENDS IN</small><strong class="countdown" id="countdown">--:--:--</strong></div></div></section>
   <section class="section"><div class="section-head"><h2>Our Sponsors</h2><span>Powered by our partners</span></div><div class="sponsor-wrap" id="sponsorWrap"><div class="sponsor-track" id="sponsorTrack"></div><div class="dots" id="sponsorDots"></div></div></section>
   <section class="section"><div class="section-head"><h2>This Week's Matches</h2><span id="weekLabel">5 matches</span></div><div id="matches"></div></section>
   <div id="middleAd" class="ad-slot"><div class="ad-placeholder">Advertisement</div></div>
@@ -178,6 +192,25 @@ a{color:inherit;text-decoration:none}
  <a class="nav-item" href="referrals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6"/></svg>Referrals</a>
  <a class="nav-item" href="#" id="navLogout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Logout</a>
 </nav>
+<div class="overlay" id="howOverlay">
+ <div class="modal">
+  <div class="modal-head"><h2>How Predict &amp; Win Works</h2><button class="close-btn" id="closeHow" aria-label="Close">×</button></div>
+  <p style="color:#17231b;font-weight:700;font-size:13px">Free to play. No staking. Just predict and win airtime.</p>
+  <div class="how-step"><div class="how-num">1</div><div><b>Pick all 5 matches</b><p>For each match, choose Home Win, Draw or Away Win. You must pick all 5 before you submit.</p></div></div>
+  <div class="how-step"><div class="how-num">2</div><div><b>Submit before it closes</b><p>Submit before the countdown ends. After the first match starts, predictions close. Admin will close the week and no one can submit again.</p></div></div>
+  <div class="how-step"><div class="how-num">3</div><div><b>Edit — only 2 times</b><p>You fit edit your predictions 2 times only, before the edit deadline. After you use your 2 edits, your predictions lock.</p></div></div>
+  <div class="how-step"><div class="how-num">4</div><div><b>Admin publishes results</b><p>After all matches finish, admin will enter the final scores and publish results. Come back to this page to see your score.</p></div></div>
+  <div class="how-step"><div class="how-num">5</div><div><b>Claim your airtime</b><p>If you win, a Claim button go show. Tap am, select your network, enter your phone number and confirm. Admin will send your airtime.</p></div></div>
+  <h3 style="font-size:14px;margin:18px 0 4px">Your Rewards</h3>
+  <p style="margin:0">You need at least 3 correct to win.</p>
+  <table class="reward-table"><tr><td>✅ 3 correct predictions</td><td>₦100 Airtime</td></tr><tr><td>✅ 4 correct predictions</td><td>₦100 Airtime</td></tr><tr><td>🏆 5 correct predictions</td><td>₦200 Airtime</td></tr><tr><td>❌ 0, 1 or 2 correct</td><td>₦0 — Try again next week</td></tr></table>
+  <h3 style="font-size:14px;margin:14px 0 4px">Payment — How You Get Paid</h3>
+  <p>We pay with <b style="color:#17231b">airtime only</b>, not cash. After you claim, your claim go show as <b style="color:#17231b">Pending</b>. Admin will check am and send airtime to the number you provided, then mark am as Paid. If your number wrong, admin cannot resend easily.</p>
+  <div class="warn-box"><b>⚠️ VERY IMPORTANT — Your Phone Number</b><br>Provide a <b>correct, active phone number that belongs to you</b>. Make sure e get network and e dey work. <b>You cannot change or edit your phone number after you submit your claim.</b> If you enter wrong number, your airtime go go to wrong person and we cannot recover am. Check am well before you tap Confirm Claim.</div>
+  <p style="margin-top:14px">One claim per week. One phone number per week. If you win again next week, you go claim again with your number.</p>
+  <button class="primary-btn modal-action" id="gotItBtn">Got It, Let's Play →</button>
+ </div>
+</div>
 <div class="overlay" id="claimOverlay">
  <div class="modal">
   <div class="modal-head"><h2>Claim Your Airtime</h2><button class="close-btn" id="closeClaim" aria-label="Close">×</button></div>
@@ -406,6 +439,10 @@ function openClaim(){
 function closeClaim(){$('claimOverlay').classList.remove('show');}
 $('closeClaim').onclick=closeClaim;
 $('claimOverlay').addEventListener('click',e=>{if(e.target===$('claimOverlay'))closeClaim();});
+$('howBtn').onclick=()=>{$('howOverlay').classList.add('show');};
+$('closeHow').onclick=()=>{$('howOverlay').classList.remove('show');};
+$('gotItBtn').onclick=()=>{$('howOverlay').classList.remove('show');};
+$('howOverlay').addEventListener('click',e=>{if(e.target===$('howOverlay'))$('howOverlay').classList.remove('show');});
 document.querySelectorAll('.network-btn').forEach(btn=>{btn.onclick=()=>{selectedNetwork=btn.dataset.network;document.querySelectorAll('.network-btn').forEach(b=>{b.classList.toggle('selected',b===btn);});$('claimNetwork').textContent=selectedNetwork;};});
 $('claimPhone').addEventListener('input',()=>{$('claimPhone').value=$('claimPhone').value.replace(/\D/g,'').slice(0,11);$('claimPhonePreview').textContent=$('claimPhone').value||'Not entered';});
 $('confirmClaim').onclick=async()=>{
