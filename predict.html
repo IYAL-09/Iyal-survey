@@ -202,7 +202,7 @@ const SUPPORT_WHATSAPP='https://wa.me/2349045776340?text=Hi%20Iyal%20Surveys%2C%
 const API_TIMEOUT=15000;
 const LOADING_LIMIT=4000;
 const $=id=>document.getElementById(id);
-let supabase=null;
+let sb=null;
 let session=null,user=null,week=null,matches=[],entry=null,result=null,claim=null;
 let picks=[],editing=false,selectedNetwork='',claimRewardAmount=0;
 let carouselIndex=0,carouselTimer=null,countdownTimer=null,loadingTimer=null,toastTimer=null;
@@ -232,8 +232,8 @@ function friendlyError(message){
 function isSessionError(message,status){const m=String(message||'').toLowerCase();return status===401||m.includes('session_expired')||m.includes('jwt expired')||m.includes('invalid jwt')||m.includes('invalid token')||m.includes('expired token');}
 function redirectToLogin(){location.href='login.html';}
 async function api(action,payload={}){
- if(!supabase)throw new Error('SUPABASE_UNAVAILABLE');
- const {data:sessionData, error:sessionError} = await supabase.auth.getSession();
+ if(!sb)throw new Error('SUPABASE_UNAVAILABLE');
+ const {data:sessionData, error:sessionError} = await sb.auth.getSession();
  if(sessionError)throw sessionError;
  const token=sessionData?.session?.access_token;
  if(!token)throw new Error('SESSION_EXPIRED');
@@ -242,7 +242,7 @@ async function api(action,payload={}){
  let response,json={};
  try{response=await fetch(PREDICT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'apikey':SUPABASE_KEY},body:JSON.stringify({action,...payload}),signal:controller.signal});try{json=await response.json()}catch(e){json={};}}catch(e){if(e.name==='AbortError')throw new Error('REQUEST_TIMEOUT');throw e;}finally{clearTimeout(timeout);}
  const errorMessage=json.error||json.message||'Request failed';
- if(isSessionError(errorMessage,response.status)){await supabase.auth.signOut().catch(()=>{});throw new Error('SESSION_EXPIRED');}
+ if(isSessionError(errorMessage,response.status)){await sb.auth.signOut().catch(()=>{});throw new Error('SESSION_EXPIRED');}
  if(!response.ok||json.error||json.success===false){throw new Error(errorMessage);}
  return json.data??json;
 }
@@ -252,8 +252,8 @@ function finishLoading(){loadingFinished=true;clearTimeout(loadingTimer);}
 function startLoadingGuard(){loadingFinished=false;clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{if(!loadingFinished){showError('Taking longer than expected','The page is still waiting for a response. Please check your connection and try again.');$('retryBtn').textContent='Try Again';}},LOADING_LIMIT);}
 async function logout(){
  try{
-  if(supabase){
-   await supabase.auth.signOut();
+  if(sb){
+   await sb.auth.signOut();
   }
  }catch(error){
   console.error('Logout error:',error);
@@ -466,10 +466,10 @@ async function loadWeekData(){
 }
 async function init(){
  if(initRunning)return;initRunning=true;
- if(!supabase){showError('Connection unavailable','The Supabase library could not load. Check your connection and refresh the page.');initRunning=false;return;}
+ if(!sb){showError('Connection unavailable','The Supabase library could not load. Check your connection and refresh the page.');initRunning=false;return;}
  showLoading(true);startLoadingGuard();
  try{
-  const {data,error}=await supabase.auth.getSession();
+  const {data,error}=await sb.auth.getSession();
   if(error)throw error;
   session=data?.session;
   if(!session){finishLoading();redirectToLogin();return;}
@@ -481,7 +481,10 @@ async function init(){
 if(!window.supabase||typeof window.supabase.createClient!=='function'){
  showError('Connection unavailable','The Supabase library could not load. Check your connection and refresh the page.');
 }else{
- try{supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);init();}
+ try{
+  sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  init();
+ }
  catch(e){console.error('Supabase initialization error:',e);showError('Connection unavailable','We could not initialize the connection. Please refresh the page.');}
 }
 </script>
