@@ -61,12 +61,14 @@ a{color:inherit;text-decoration:none}
 .sponsor-slide{flex:0 0 100%;min-width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#eaf1ed}
 .sponsor-slide img{width:100%;height:100%;object-fit:cover;display:block}
 .sponsor-slide>a{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
-.sponsor-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(145deg,#e7f5eb,#f8fbf9)}
-.sponsor-placeholder-inner{max-width:280px}
-.sponsor-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:19px;background:#d3eddd;color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:900}
-.sponsor-placeholder h3{font-size:22px;letter-spacing:-.8px;margin:0 0 9px;color:#153d28}
-.sponsor-placeholder p{font-size:12px;line-height:1.6;color:#64756a;margin:0 0 17px}
-.sponsor-placeholder a{display:inline-flex;background:var(--green);color:#fff;border-radius:12px;padding:12px 17px;font-size:12px;font-weight:800;margin:4px}
+.sponsor-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(145deg,#e7f5eb,#f8fbf9)}
+.sponsor-placeholder-inner{max-width:290px}
+.sponsor-slot-badge{display:inline-block;background:#0B1F17;color:#fff;font-size:10px;font-weight:800;letter-spacing:.6px;padding:7px 11px;border-radius:20px;margin-bottom:12px}
+.sponsor-slot-badge.premium{background:#0A8A4A}
+.sponsor-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:19px;background:#d3eddd;color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:900}
+.sponsor-placeholder h3{font-size:21px;letter-spacing:-.7px;margin:0 0 8px;color:#153d28}
+.sponsor-placeholder p{font-size:12px;line-height:1.6;color:#64756a;margin:0 0 14px}
+.sponsor-placeholder a{display:inline-flex;background:var(--green);color:#fff;border-radius:12px;padding:12px 16px;font-size:12px;font-weight:800;margin:4px}
 .sponsor-placeholder .sponsor-alt{display:block;margin-top:10px;font-size:11px;color:#64756a}
 .dots{display:flex;justify-content:center;align-items:center;gap:7px;padding:12px}
 .dot{height:8px;width:8px;border:0;border-radius:20px;background:#cbd5ce;padding:0;transition:all .25s}
@@ -169,14 +171,14 @@ a{color:inherit;text-decoration:none}
 <header class="topbar">
  <a class="brand" href="dashboard.html"><img src="iyallogo.png" alt="Iyal Surveys" onerror="this.style.display='none'"><span>Iyal Surveys</span></a>
  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
- <div class="menu-panel" id="menuPanel"><a href="dashboard.html">Dashboard</a><a href="marketplace.html">Iyal Surveys</a><a href="leaderboard.html">Leaderboard</a><a href="referrals.html">Referrals</a><a href="withdraw.html">Cash Out</a><a href="profile.html">Profile</a><a href="settings.html">Settings</a><button id="logoutBtn">Log out</button></div>
+ <div class="menu-panel" id="menuPanel"><a href="dashboard.html">Dashboard</a><a href="creator.html">Creator Studio</a><a href="leaderboard.html">Leaderboard</a><a href="referrals.html">Referrals</a><a href="withdraw.html">Cash Out</a><a href="profile.html">Profile</a><a href="settings.html">Settings</a><button id="logoutBtn">Log out</button></div>
 </header>
 <main class="page">
  <div id="topAd" class="ad-slot"><div class="ad-placeholder">Advertisement</div></div>
  <div id="loading"><div class="skeleton skeleton-hero"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
  <div id="app" hidden>
   <section class="hero"><div class="live"><span class="live-dot"></span> FREE WEEKLY GAME</div><h1>Predict &amp; Win Airtime</h1><div class="hero-sub">Win up to ₦200 Airtime</div><div class="hero-note">Free to play • No staking</div><div class="hero-actions"><button class="how-btn" id="howBtn"><span>?</span> How it works <small>• Rules & Rewards</small></button></div><div class="stats"><div class="stat"><small>MAX WIN</small><strong>₦200</strong></div><div class="stat"><small>MATCHES</small><strong>5</strong></div><div class="stat"><small>ENDS IN</small><strong class="countdown" id="countdown">--:--:--</strong></div></div></section>
-  <section class="section"><div class="section-head"><h2>Our Sponsors</h2><span>Powered by our partners</span></div><div class="sponsor-wrap" id="sponsorWrap"><div class="sponsor-track" id="sponsorTrack"></div><div class="dots" id="sponsorDots"></div></div></section>
+  <section class="section"><div class="section-head"><h2>Our Sponsors</h2><span>5 slots • Swipe to see all</span></div><div class="sponsor-wrap" id="sponsorWrap"><div class="sponsor-track" id="sponsorTrack"></div><div class="dots" id="sponsorDots"></div></div></section>
   <section class="section"><div class="section-head"><h2>This Week's Matches</h2><span id="weekLabel">5 matches</span></div><div id="matches"></div></section>
   <div id="middleAd" class="ad-slot"><div class="ad-placeholder">Advertisement</div></div>
   <div class="progress-card" id="progressCard"><div class="progress-top"><span id="progressText">0 of 5 picked</span><span id="progressPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="potential" id="potentialText">Pick all 5 matches to submit your predictions.</div></div>
@@ -339,21 +341,24 @@ function countdownTarget(){return week?.first_match_time||week?.end_date;}
 function updateCountdown(){const target=dateValue(countdownTarget());if(!target){$('countdown').textContent='--:--:--';return;}let seconds=Math.max(0,Math.floor((target-Date.now())/1000));const h=Math.floor(seconds/3600);const m=Math.floor(seconds%3600/60);const s=seconds%60;$('countdown').textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':');}
 function startCountdown(){clearInterval(countdownTimer);updateCountdown();countdownTimer=setInterval(updateCountdown,1000);}
 function safeExternalURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch(e){return null;}}
-function sponsorPlaceholderHTML(){
- return `<div class="sponsor-placeholder"><div class="sponsor-placeholder-inner"><div class="sponsor-icon">＋</div><h3>Your Brand Here</h3><p>Put your business in front of players every week — right where they look before they play. Claim this spot before another brand takes it.</p><a href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener">Chat on WhatsApp</a><a href="mailto:${SUPPORT_EMAIL}?subject=Advertise%20on%20Predict%20%26%20Win" style="background:#fff;color:#0A8A4A;border:1px solid #0A8A4A">Email Us</a><span class="sponsor-alt">WhatsApp: 09045776340 • Email: support@iyalsurveys.online</span></div></div>`;
+function sponsorPlaceholderHTML(slot){
+ const labels={1:'SLOT 1 • PREMIUM • SHOWS FIRST',2:'SLOT 2 • SHOWS SECOND',3:'SLOT 3',4:'SLOT 4',5:'SLOT 5'};
+ const label=labels[slot]||('SLOT '+slot);
+ const isPremium=slot===1;
+ return `<div class="sponsor-placeholder"><div class="sponsor-placeholder-inner"><span class="sponsor-slot-badge ${isPremium?'premium':''}">${label}</span><div class="sponsor-icon">＋</div><h3>Your Brand Here — Slot ${slot}</h3><p>Put your business in front of players every week — right where they look before they play. This slot is still available. Claim it before another brand takes it.</p><a href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener">Claim Slot ${slot} on WhatsApp</a><a href="mailto:${SUPPORT_EMAIL}?subject=Claim%20Sponsor%20Slot%20${slot}%20-%20Predict%20%26%20Win" style="background:#fff;color:#0A8A4A;border:1px solid #0A8A4A">Email Us</a><span class="sponsor-alt">WhatsApp: 09045776340 • support@iyalsurveys.online</span></div></div>`;
 }
 function renderSponsors(){
  let ads=Array.isArray(week?.sponsor_ads)?week.sponsor_ads:[];
  ads=ads.filter(a=>a&&safeExternalURL(a.imageUrl));
  ads=ads.slice(0,5);
- if(ads.length<5)ads.push({placeholder:true});
+ while(ads.length<5){ads.push({placeholder:true,slot:ads.length+1});}
  const track=$('sponsorTrack');const dots=$('sponsorDots');
  track.innerHTML=ads.map((ad,i)=>{
-  if(ad.placeholder){return `<div class="sponsor-slide">${sponsorPlaceholderHTML()}</div>`;}
+  if(ad.placeholder){return `<div class="sponsor-slide">${sponsorPlaceholderHTML(ad.slot||i+1)}</div>`;}
   const image=esc(safeExternalURL(ad.imageUrl));const url=safeExternalURL(ad.url||ad.link);
   return `<div class="sponsor-slide">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ad.title||'Sponsor')}">`:''}<img src="${image}" alt="${esc(ad.title||'Sponsor')}" loading="${i?'lazy':'eager'}" draggable="false" onerror="this.closest('.sponsor-slide').innerHTML = window.__sponsorFallback || ''">${url?'</a>':''}</div>`;
  }).join('');
- window.__sponsorFallback = sponsorPlaceholderHTML();
+ window.__sponsorFallback = sponsorPlaceholderHTML(1);
  dots.innerHTML=ads.map((_,i)=>`<button class="dot ${i===0?'active':''}" aria-label="Slide ${i+1}" data-index="${i}"></button>`).join('');
  dots.querySelectorAll('button').forEach(b=>{b.onclick=()=>{goSlide(Number(b.dataset.index));pauseForReading();};});
  carouselIndex=0;goSlide(0);startCarousel();
@@ -361,7 +366,7 @@ function renderSponsors(){
 function goSlide(i){const count=$('sponsorTrack').children.length;if(!count)return;carouselIndex=(i+count)%count;$('sponsorTrack').style.transform=`translateX(-${carouselIndex*100}%)`;$('sponsorDots').querySelectorAll('.dot').forEach((d,n)=>{d.classList.toggle('active',n===carouselIndex);});}
 let userHolding=false, resumeTimer=null;
 function startCarousel(){clearInterval(carouselTimer);if($('sponsorTrack').children.length>1 && !userHolding){carouselTimer=setInterval(()=>goSlide(carouselIndex+1),5000);}}
-function pauseForReading(){userHolding=true;clearInterval(carouselTimer);clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{userHolding=false;startCarousel();},30000);}
+function pauseForReading(){userHolding=true;clearInterval(carouselTimer);clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{userHolding=false;startCarousel();},10000);}
 const sponsorWrap=$('sponsorWrap');const sponsorTrack=$('sponsorTrack');let touchStart=0,touchDelta=0,isDragging=false,dragMoved=false;
 sponsorWrap.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX;touchDelta=0;isDragging=true;dragMoved=false;pauseForReading();sponsorTrack.classList.add('dragging');},{passive:true});
 sponsorWrap.addEventListener('touchmove',e=>{if(!isDragging)return;touchDelta=e.touches[0].clientX-touchStart;if(Math.abs(touchDelta)>10)dragMoved=true;const base=-carouselIndex*sponsorTrack.clientWidth;sponsorTrack.style.transform=`translateX(${base+touchDelta}px)`;},{passive:true});
