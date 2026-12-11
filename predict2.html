@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1F17">
+<title>Predict & Win Airtime | Iyal Surveys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--dark:#0B1F17;--green:#0A8A4A;--green2:#16C46B;--bg:#F2F4F3;--text:#17231b;--muted:#718078;--border:#E7ECE9;--white:#fff;--shadow:0 8px 24px rgba(12,35,23,.07);}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+.topbar{height:66px;background:var(--dark);color:#fff;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:0 3px 14px #0002}
+.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:-.5px}
+.brand img{width:35px;height:35px;object-fit:contain;border-radius:9px}
+.menu-btn{width:42px;height:42px;border:0;border-radius:12px;background:#ffffff12;color:#fff;display:grid;place-items:center}
+.menu-btn svg{width:23px;height:23px}
+.menu-panel{position:absolute;right:12px;top:59px;width:220px;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:15px;padding:8px;box-shadow:var(--shadow);display:none}
+.menu-panel.show{display:block!important;z-index:100;animation:drop .18s ease}
+.menu-panel a,.menu-panel button{width:100%;display:block;padding:12px;border:0;background:none;text-align:left;border-radius:9px;font-size:13px;font-weight:600}
+.menu-panel a:hover,.menu-panel button:hover{background:#f1f6f3}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.page{width:100%;max-width:430px;margin:auto;padding:14px 13px 155px}
+.ad-slot{min-height:0;display:none;margin-bottom:12px}
+.ad-slot.visible{display:block}
+.ad-placeholder{height:54px;border:1px dashed #b8c9bf;border-radius:12px;background:#ffffff9c;display:flex;align-items:center;justify-content:center;color:#84948b;font-size:11px;font-weight:600}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:21px 18px 18px;color:#fff;background:linear-gradient(135deg,#0B1F17 0%,#10482D 60%,#08743e 100%);box-shadow:0 12px 28px #0b1f1726;animation:heroIn .4s ease both}
+.hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff0b;right:-75px;top:-90px}
+.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff09;right:50px;bottom:-85px}
+@keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.live{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;background:#ffffff19;border:1px solid #ffffff25;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.7px}
+.live-dot{width:7px;height:7px;background:#4df49b;border-radius:50%;box-shadow:0 0 0 4px #4df49b22}
+.hero h1{position:relative;z-index:1;font-size:26px;line-height:1.17;letter-spacing:-1px;margin:14px 0 6px;font-weight:900}
+.hero-sub{position:relative;z-index:1;color:#d3e9dc;font-size:13px;font-weight:600}
+.hero-note{position:relative;z-index:1;color:#b7d4c2;font-size:10px;margin-top:6px}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.stat{background:#ffffff12;border:1px solid #ffffff17;border-radius:13px;padding:11px 8px;min-width:0}
+.stat small{display:block;color:#c2d9cb;font-size:9px;font-weight:700;margin-bottom:6px}
+.stat strong{display:block;font-size:16px;font-weight:900;white-space:nowrap}
+.stat .countdown{font-size:12px;letter-spacing:.2px}
+.section{margin-top:19px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.section-head h2{font-size:15px;font-weight:800;margin:0;letter-spacing:-.3px}
+.section-head span{font-size:10px;color:var(--muted);font-weight:600}
+.sponsor-wrap{position:relative;overflow:hidden;border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.sponsor-track{display:flex;transition:transform .4s ease-out;touch-action:pan-y}
+.sponsor-slide{flex:0 0 100%;min-width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#eaf1ed}
+.sponsor-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.sponsor-slide>a{display:block;width:100%;height:100%}
+.sponsor-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(145deg,#e7f5eb,#f8fbf9)}
+.sponsor-placeholder-inner{max-width:280px}
+.sponsor-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:19px;background:#d3eddd;color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:900}
+.sponsor-placeholder h3{font-size:22px;letter-spacing:-.8px;margin:0 0 9px;color:#153d28}
+.sponsor-placeholder p{font-size:12px;line-height:1.6;color:#64756a;margin:0 0 17px}
+.sponsor-placeholder a{display:inline-flex;background:var(--green);color:#fff;border-radius:12px;padding:12px 17px;font-size:12px;font-weight:800;margin:4px}
+.sponsor-placeholder .sponsor-alt{display:block;margin-top:10px;font-size:11px;color:#64756a}
+.dots{display:flex;justify-content:center;align-items:center;gap:7px;padding:12px}
+.dot{height:8px;width:8px;border:0;border-radius:20px;background:#cbd5ce;padding:0;transition:all .25s}
+.dot.active{width:19px;background:var(--green)}
+.match-card{background:#fff;border:1px solid #edf0ee;border-radius:19px;padding:15px;margin-bottom:11px;box-shadow:0 4px 15px #0b1f1708;animation:cardIn .35s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.match-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.match-label{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.35px}
+.match-time{font-size:10px;color:var(--muted);font-weight:600;text-align:right}
+.teams{display:grid;grid-template-columns:1fr 42px 1fr;align-items:center;text-align:center;gap:5px}
+.team{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.team-logo{width:49px;height:49px;border-radius:50%;background:#f0f4f1;border:1px solid #e8eeea;display:grid;place-items:center;overflow:hidden;color:var(--green);font-weight:900;font-size:13px}
+.team-logo img{width:100%;height:100%;object-fit:contain;padding:5px}
+.team-name{font-size:12px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.vs{font-size:11px;font-weight:900;color:#9aa69e}
+.pick-label{font-size:10px;color:var(--muted);font-weight:700;margin:17px 0 9px}
+.pick-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick-btn{height:42px;border:1px solid #e6ece8;background:#f7f9f8;color:#526158;border-radius:11px;font-size:11px;font-weight:800;transition:.18s}
+.pick-btn:active{transform:scale(.96)}
+.pick-btn.selected{background:linear-gradient(135deg,#0a8a4a,#16c46b);color:#fff;border-color:transparent;box-shadow:0 5px 12px #0a8a4a30}
+.pick-btn:disabled{cursor:default;opacity:1}
+.result-line{margin-top:12px;padding:10px;border-radius:10px;background:#f1f8f3;font-size:11px;font-weight:700;color:#285b3b;line-height:1.7}
+.result-line .correct{color:#078a49}
+.result-line .wrong{color:#d34b4b}
+.progress-card{background:#fff;border-radius:17px;padding:15px;box-shadow:var(--shadow);margin-top:16px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;font-weight:800}
+.progress-top span:last-child{color:var(--green)}
+.progress-track{height:8px;background:#e9efeb;border-radius:20px;margin-top:11px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0a8a4a,#16c46b);border-radius:20px;transition:width .3s}
+.potential{font-size:11px;color:#627268;margin-top:11px;font-weight:600}
+.sticky{position:fixed;z-index:40;bottom:70px;left:50%;transform:translateX(-50%);width:min(100%,430px);padding:11px 13px;background:#0B1F17;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -5px 20px #0002;min-height:72px}
+.sticky-info{min-width:0}
+.sticky-info strong{font-size:12px;display:block;font-weight:800}
+.sticky-info small{font-size:10px;color:#a9c6b4;display:block;margin-top:4px}
+.primary-btn{border:0;border-radius:13px;background:linear-gradient(135deg,#0A8A4A,#16C46B);color:#fff;height:48px;padding:0 19px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 8px 20px #0a8a4a45;transition:.2s}
+.primary-btn:active{transform:scale(.97)}
+.primary-btn:disabled{background:#64736a;opacity:.45;box-shadow:none;cursor:not-allowed}
+.primary-btn .arrow{display:inline-block;margin-left:7px;transition:transform .2s}
+.primary-btn:hover .arrow{transform:translateX(3px)}
+.bottom-nav{position:fixed;z-index:45;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);height:70px;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid #e8eeea;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 4px max(7px,env(safe-area-inset-bottom))}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#819087;font-size:9px;font-weight:700}
+.nav-item svg{width:20px;height:20px}
+.nav-item.active{color:var(--green)}
+.overlay{position:fixed;inset:0;background:#07150ed9;z-index:100;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.overlay.show{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{width:min(100%,430px);max-height:88vh;overflow:auto;background:#fff;border-radius:23px;padding:21px 18px 25px;animation:modalIn .3s ease}
+@keyframes modalIn{from{transform:translateY(35px);opacity:.7}to{transform:translateY(0);opacity:1}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.modal-head h2{font-size:18px;margin:0;font-weight:900}
+.close-btn{width:34px;height:34px;border:0;background:#f0f4f1;border-radius:50%;font-size:19px;color:#536158}
+.modal p{font-size:12px;line-height:1.6;color:#718078}
+.form-label{font-size:11px;font-weight:800;display:block;margin:17px 0 8px}
+.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.network-btn{height:42px;border:1px solid var(--border);border-radius:11px;background:#f7f9f8;color:#64736a;font-size:11px;font-weight:800}
+.network-btn.selected{border-color:var(--green);background:#eaf7ef;color:var(--green)}
+.phone-input{height:49px;border:1px solid #dfe7e1;border-radius:12px;width:100%;padding:0 13px;font-size:15px;font-weight:700;outline:none}
+.phone-input:focus{border-color:var(--green);box-shadow:0 0 0 3px #0a8a4a12}
+.summary{background:#f1f7f3;border-radius:13px;padding:13px;margin-top:17px;font-size:12px;line-height:1.9}
+.summary strong{color:#174b2e}
+.modal-action{width:100%;margin-top:17px;height:50px}
+.notice{padding:12px 13px;border-radius:12px;font-size:12px;line-height:1.5;font-weight:600;margin:12px 0;display:none}
+.notice.show{display:block}
+.notice.error{background:#fff0ef;color:#a83e35}
+.notice.success{background:#eaf8ef;color:#17663a}
+.status-card{background:#fff;border-radius:17px;padding:16px;margin-top:15px;box-shadow:var(--shadow)}
+.status-pill{display:inline-block;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:800;background:#fff4d9;color:#98640c}
+.status-pill.paid{background:#e6f7ed;color:#087c3e}
+.status-pill.rejected{background:#fff0ef;color:#bd4138}
+.empty{background:#fff;border-radius:18px;padding:28px 18px;text-align:center;box-shadow:var(--shadow)}
+.empty-icon{font-size:30px;margin-bottom:10px}
+.empty h3{font-size:16px;margin:0 0 7px}
+.empty p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.skeleton{background:linear-gradient(90deg,#e8eeea 25%,#f5f7f5 40%,#e8eeea 65%);background-size:400% 100%;animation:shimmer 1.3s infinite;border-radius:15px}
+@keyframes shimmer{to{background-position:-100% 0}}
+.skeleton-hero{height:205px;margin-bottom:17px}
+.skeleton-card{height:185px;margin-bottom:12px}
+.loader{width:16px;height:16px;border:2px solid #ffffff70;border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:middle;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;z-index:150;left:50%;bottom:155px;transform:translate(-50%,15px);background:#152a1e;color:#fff;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;z-index:120;top:-15px;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:fall 1s ease-in forwards}
+@keyframes fall{to{transform:translateY(100vh) rotate(650deg);opacity:0}}
+.claim-pulse{animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #16c46b18,0 8px 20px #0a8a4a45}}
+@media(min-width:600px){body{padding-bottom:0}.page{padding-top:20px}.topbar{padding-left:max(16px,calc((100% - 430px)/2));padding-right:max(16px,calc((100% - 430px)/2))}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="dashboard.html"><img src="iyallogo.png" alt="Iyal Surveys" onerror="this.style.display='none'"><span>Iyal Surveys</span></a>
+ <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div class="menu-panel" id="menuPanel"><a href="dashboard.html">Dashboard</a><a href="creator.html">Creator Studio</a><a href="leaderboard.html">Leaderboard</a><a href="referrals.html">Referrals</a><a href="withdraw.html">Cash Out</a><a href="profile.html">Profile</a><a href="settings.html">Settings</a><button id="logoutBtn">Log out</button></div>
+</header>
+<main class="page">
+ <div id="topAd" class="ad-slot"><div class="ad-placeholder">Advertisement</div></div>
+ <div id="loading"><div class="skeleton skeleton-hero"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
+ <div id="app" hidden>
+  <section class="hero"><div class="live"><span class="live-dot"></span> FREE WEEKLY GAME</div><h1>Predict &amp; Win Airtime</h1><div class="hero-sub">Win up to ₦200 Airtime</div><div class="hero-note">Free to play • No staking</div><div class="stats"><div class="stat"><small>MAX WIN</small><strong>₦200</strong></div><div class="stat"><small>MATCHES</small><strong>5</strong></div><div class="stat"><small>ENDS IN</small><strong class="countdown" id="countdown">--:--:--</strong></div></div></section>
+  <section class="section"><div class="section-head"><h2>Our Sponsors</h2><span>Powered by our partners</span></div><div class="sponsor-wrap"><div class="sponsor-track" id="sponsorTrack"></div><div class="dots" id="sponsorDots"></div></div></section>
+  <section class="section"><div class="section-head"><h2>This Week's Matches</h2><span id="weekLabel">5 matches</span></div><div id="matches"></div></section>
+  <div id="middleAd" class="ad-slot"><div class="ad-placeholder">Advertisement</div></div>
+  <div class="progress-card" id="progressCard"><div class="progress-top"><span id="progressText">0 of 5 picked</span><span id="progressPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="potential" id="potentialText">Pick all 5 matches to submit your predictions.</div></div>
+  <div id="entryStatus"></div>
+  <div id="resultArea"></div>
+ </div>
+ <div id="pageError" class="empty" hidden><div class="empty-icon">⚽</div><h3 id="errorTitle">Unable to load predictions</h3><p id="errorMessage">Please check your connection and try again.</p><button class="primary-btn" style="margin-top:16px" id="retryBtn">Try Again</button></div>
+</main>
+<div class="sticky" id="stickyBar" hidden><div class="sticky-info"><strong id="stickyTitle">0 predictions selected</strong><small id="stickySub">Choose your 5 match outcomes</small></div><button class="primary-btn" id="mainAction" disabled>Submit <span class="arrow">→</span></button></div>
+<nav class="bottom-nav">
+ <a class="nav-item active" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+ <a class="nav-item" href="withdraw.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Cash Out</a>
+ <a class="nav-item" href="referrals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6"/></svg>Referrals</a>
+ <a class="nav-item" href="#" id="navLogout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Logout</a>
+</nav>
+<div class="overlay" id="claimOverlay">
+ <div class="modal">
+  <div class="modal-head"><h2>Claim Your Airtime</h2><button class="close-btn" id="closeClaim" aria-label="Close">×</button></div>
+  <p>Account: <strong id="claimAccount">—</strong></p>
+  <p>Enter the phone number where you want to receive your airtime. Please check the details carefully.</p>
+  <div class="notice" id="claimNotice"></div>
+  <label class="form-label">Select your network</label>
+  <div class="networks"><button class="network-btn" data-network="MTN">MTN</button><button class="network-btn" data-network="Glo">Glo</button><button class="network-btn" data-network="Airtel">Airtel</button><button class="network-btn" data-network="9mobile">9mobile</button></div>
+  <label class="form-label" for="claimPhone">Phone number</label>
+  <input class="phone-input" id="claimPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="08012345678">
+  <div class="summary" id="claimSummary">Reward: <strong id="claimReward">₦100</strong><br>Network: <strong id="claimNetwork">Not selected</strong><br>Phone: <strong id="claimPhonePreview">Not entered</strong></div>
+  <button class="primary-btn modal-action" id="confirmClaim">Confirm Claim <span class="arrow">→</span></button>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const SUPABASE_URL='https://xkshzlfducmnglxfnxzk.supabase.co';
+const SUPABASE_KEY='sb_publishable_Z6fCexCd_v13ARt6147e_Q_T9NtE-Hg';
+const PREDICT_ENDPOINT=SUPABASE_URL+'/functions/v1/predict-client';
+const SUPPORT_EMAIL='support@iyalsurveys.online';
+const SUPPORT_WHATSAPP='https://wa.me/2349045776340?text=Hi%20Iyal%20Surveys%2C%20I%20want%20to%20sponsor%20Predict%20%26%20Win';
+const API_TIMEOUT=15000;
+const LOADING_LIMIT=4000;
+const $=id=>document.getElementById(id);
+let supabase=null;
+let session=null,user=null,week=null,matches=[],entry=null,result=null,claim=null;
+let picks=[],editing=false,selectedNetwork='',claimRewardAmount=0;
+let carouselIndex=0,carouselTimer=null,countdownTimer=null,loadingTimer=null,toastTimer=null;
+let busy=false,initRunning=false,loadingFinished=false;
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function dateValue(v){if(!v)return null;const d=new Date(v);return isNaN(d.getTime())?null:d;}
+function formatDate(v){const d=dateValue(v);return d?d.toLocaleString('en-NG',{weekday:'short',hour:'numeric',minute:'2-digit'}):'';}
+function accountName(){if(!user)return '—';const m=user.user_metadata||{};return m.full_name||m.name||m.username||(user.email?user.email.split('@')[0]:'Account');}
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').classList.remove('show');},2600);}
+function notice(id,message,type='error'){const el=$(id);el.textContent=message;el.className='notice show '+type;}
+function clearNotice(id){$(id).className='notice'}
+function setButtonLoading(button,on,label){button.disabled=on;if(on)button.innerHTML='<span class="loader"></span>'+esc(label);}
+function friendlyError(message){
+ const m=String(message||'').toLowerCase();
+ if(m.includes('session_expired')||m.includes('jwt')||m.includes('expired token')||m.includes('invalid token'))return 'Your session has expired. Please sign in again.';
+ if(m.includes('already')&&m.includes('submit'))return 'You have already submitted predictions for this week.';
+ if(m.includes('deadline')||m.includes('edit closed'))return 'The editing deadline has passed.';
+ if(m.includes('no edits')||m.includes('edit limit'))return 'You have used your 2 edits for this week.';
+ if(m.includes('week')&&m.includes('open'))return 'This prediction week is no longer open.';
+ if(m.includes('not eligible')||m.includes('reward'))return 'Your entry is not eligible for an airtime claim.';
+ if(m.includes('duplicate')||m.includes('already been used'))return 'This phone number has already been used for a claim this week.';
+ if(m.includes('invalid phone')||m.includes('phone format'))return 'Please enter a valid 11-digit Nigerian phone number.';
+ if(m.includes('timeout')||m.includes('aborted'))return 'The request took too long. Check your connection and try again.';
+ if(m.includes('failed to fetch')||m.includes('network'))return 'Network connection problem. Please check your internet and retry.';
+ return 'Something went wrong. Please try again.';
+}
+function isSessionError(message,status){const m=String(message||'').toLowerCase();return status===401||m.includes('session_expired')||m.includes('jwt expired')||m.includes('invalid jwt')||m.includes('invalid token')||m.includes('expired token');}
+function redirectToLogin(){location.href='login.html';}
+async function api(action,payload={}){
+ if(!supabase)throw new Error('SUPABASE_UNAVAILABLE');
+ const {data:sessionData, error:sessionError} = await supabase.auth.getSession();
+ if(sessionError)throw sessionError;
+ const token=sessionData?.session?.access_token;
+ if(!token)throw new Error('SESSION_EXPIRED');
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),API_TIMEOUT);
+ let response,json={};
+ try{response=await fetch(PREDICT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'apikey':SUPABASE_KEY},body:JSON.stringify({action,...payload}),signal:controller.signal});try{json=await response.json()}catch(e){json={};}}catch(e){if(e.name==='AbortError')throw new Error('REQUEST_TIMEOUT');throw e;}finally{clearTimeout(timeout);}
+ const errorMessage=json.error||json.message||'Request failed';
+ if(isSessionError(errorMessage,response.status)){await supabase.auth.signOut().catch(()=>{});throw new Error('SESSION_EXPIRED');}
+ if(!response.ok||json.error||json.success===false){throw new Error(errorMessage);}
+ return json.data??json;
+}
+function showLoading(show){$('loading').hidden=!show;$('app').hidden=show;$('pageError').hidden=true;$('stickyBar').hidden=true;}
+function showError(title,message){$('loading').hidden=true;$('app').hidden=true;$('stickyBar').hidden=true;$('pageError').hidden=false;$('errorTitle').textContent=title;$('errorMessage').textContent=message;}
+function finishLoading(){loadingFinished=true;clearTimeout(loadingTimer);}
+function startLoadingGuard(){loadingFinished=false;clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{if(!loadingFinished){showError('Taking longer than expected','The page is still waiting for a response. Please check your connection and try again.');$('retryBtn').textContent='Try Again';}},LOADING_LIMIT);}
+async function logout(){
+ try{
+  if(supabase){
+   await supabase.auth.signOut();
+  }
+ }catch(error){
+  console.error('Logout error:',error);
+ }
+ location.replace('login.html');
+}
+function setupNavigation(){
+ const menuBtn=$('menuBtn');
+ const menuPanel=$('menuPanel');
+ if(!menuBtn||!menuPanel){
+  console.error('Navigation elements not found');
+  return;
+ }
+ menuBtn.addEventListener('click',function(e){
+  e.preventDefault();
+  e.stopPropagation();
+  const isOpen=menuPanel.classList.toggle('show');
+  menuBtn.setAttribute('aria-expanded',String(isOpen));
+ });
+ document.addEventListener('click',function(e){
+  if(!menuBtn.contains(e.target)&&!menuPanel.contains(e.target)){
+   menuPanel.classList.remove('show');
+   menuBtn.setAttribute('aria-expanded','false');
+  }
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+   menuPanel.classList.remove('show');
+   menuBtn.setAttribute('aria-expanded','false');
+  }
+ });
+ $('logoutBtn').addEventListener('click',logout);
+ $('navLogout').addEventListener('click',function(e){
+  e.preventDefault();
+  logout();
+ });
+ $('retryBtn').addEventListener('click',function(){
+  location.reload();
+ });
+}
+setupNavigation();
+function extractWeek(data){return data?.week||data?.active_week||data?.current_week||data?.weeks?.[0]||null;}
+function extractMatches(w){let list=w?.matches;if(typeof list==='string'){try{list=JSON.parse(list)}catch(e){list=[]}}return Array.isArray(list)?list:[];}
+function isResultsPublished(w){return w?.status==='results_out';}
+function isWeekOpen(w){return w?.status==='open';}
+function isBefore(v){const d=dateValue(v);return !!d&&Date.now()<d.getTime();}
+function canEdit(){if(!entry||!week)return false;return !!dateValue(week.edit_deadline)&&!!dateValue(week.first_match_time)&&isWeekOpen(week)&&!week.manual_edit_lock&&Number(entry.edit_count||0)<2&&isBefore(week.edit_deadline)&&isBefore(week.first_match_time);}
+function countdownTarget(){return week?.first_match_time||week?.end_date;}
+function updateCountdown(){const target=dateValue(countdownTarget());if(!target){$('countdown').textContent='--:--:--';return;}let seconds=Math.max(0,Math.floor((target-Date.now())/1000));const h=Math.floor(seconds/3600);const m=Math.floor(seconds%3600/60);const s=seconds%60;$('countdown').textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':');}
+function startCountdown(){clearInterval(countdownTimer);updateCountdown();countdownTimer=setInterval(updateCountdown,1000);}
+function safeExternalURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch(e){return null;}}
+function sponsorPlaceholderHTML(){
+ return `<div class="sponsor-placeholder"><div class="sponsor-placeholder-inner"><div class="sponsor-icon">＋</div><h3>Your Ad Here</h3><p>Reach 500+ students weekly. Contact us to place your ad here.</p><a href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener">Chat on WhatsApp</a><a href="mailto:${SUPPORT_EMAIL}?subject=Sponsor%20Predict%20%26%20Win" style="background:#fff;color:#0A8A4A;border:1px solid #0A8A4A">Email Us</a><span class="sponsor-alt">WhatsApp: 09045776340 • Email: support@iyalsurveys.online</span></div></div>`;
+}
+function renderSponsors(){
+ let ads=Array.isArray(week?.sponsor_ads)?week.sponsor_ads:[];
+ ads=ads.filter(a=>a&&safeExternalURL(a.imageUrl));
+ ads=ads.slice(0,5);
+ if(ads.length<5)ads.push({placeholder:true});
+ const track=$('sponsorTrack');const dots=$('sponsorDots');
+ track.innerHTML=ads.map((ad,i)=>{
+  if(ad.placeholder){return `<div class="sponsor-slide">${sponsorPlaceholderHTML()}</div>`;}
+  const image=esc(safeExternalURL(ad.imageUrl));const url=safeExternalURL(ad.url||ad.link);
+  return `<div class="sponsor-slide">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ad.title||'Sponsor')}">`:''}<img src="${image}" alt="${esc(ad.title||'Sponsor')}" loading="${i?'lazy':'eager'}" onerror="this.closest('.sponsor-slide').innerHTML = window.__sponsorFallback || ''">${url?'</a>':''}</div>`;
+ }).join('');
+ window.__sponsorFallback = sponsorPlaceholderHTML();
+ dots.innerHTML=ads.map((_,i)=>`<button class="dot ${i===0?'active':''}" aria-label="Slide ${i+1}" data-index="${i}"></button>`).join('');
+ dots.querySelectorAll('button').forEach(b=>{b.onclick=()=>goSlide(Number(b.dataset.index));});
+ carouselIndex=0;goSlide(0);startCarousel();
+}
+function goSlide(i){const count=$('sponsorTrack').children.length;if(!count)return;carouselIndex=(i+count)%count;$('sponsorTrack').style.transform=`translateX(-${carouselIndex*100}%)`;$('sponsorDots').querySelectorAll('.dot').forEach((d,n)=>{d.classList.toggle('active',n===carouselIndex);});}
+function startCarousel(){clearInterval(carouselTimer);if($('sponsorTrack').children.length>1){carouselTimer=setInterval(()=>goSlide(carouselIndex+1),5000);}}
+const sponsorTrack=$('sponsorTrack');let touchStart=0,touchDelta=0;
+sponsorTrack.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX;touchDelta=0;clearInterval(carouselTimer);},{passive:true});
+sponsorTrack.addEventListener('touchmove',e=>{touchDelta=e.touches[0].clientX-touchStart;},{passive:true});
+sponsorTrack.addEventListener('touchend',()=>{if(Math.abs(touchDelta)>45){goSlide(carouselIndex+(touchDelta<0?1:-1));}startCarousel();});
+function initials(name){return String(name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();}
+function logoHTML(url,name){const safe=safeExternalURL(url);return `<div class="team-logo">${safe?`<img src="${esc(safe)}" alt="" data-fallback="${esc(initials(name))}">`:esc(initials(name))}</div>`;}
+function matchResultValue(m){const r=m?.result;if(typeof r==='string')return r;if(r&&typeof r==='object')return r.outcome||r.result||r.winner||'';return '';}
+function resultLabel(v){const map={Home:'Home Win',Draw:'Draw',Away:'Away Win'};return map[v]||v||'Not published';}
+function renderMatches(){
+ $('matches').innerHTML=matches.map((m,i)=>{
+  const home=m.homeName||m.home||'Home Team';const away=m.awayName||m.away||'Away Team';
+  let homeLogo=m.homeLogoUrl, awayLogo=m.awayLogoUrl;
+  if(homeLogo && homeLogo===awayLogo){awayLogo='';}
+  const chosen=picks[i]||'';const published=isResultsPublished(week);const actual=matchResultValue(m);
+  const locked=published||!isWeekOpen(week)||!isBefore(week.first_match_time)||(!editing&&!!entry);
+  const options=['Home','Draw','Away'];
+  const buttons=options.map(v=>`<button class="pick-btn ${chosen===v?'selected':''}" data-match="${i}" data-pick="${v}" ${locked?'disabled':''}>${v}</button>`).join('');
+  let resultHTML='';
+  if(published&&actual){const correct=chosen===actual;resultHTML=`<div class="result-line">Your pick: ${esc(resultLabel(chosen))} &nbsp;·&nbsp; Result: ${esc(resultLabel(actual))} <span class="${correct?'correct':'wrong'}">${correct?'✓ Correct':'✕ Wrong'}</span></div>`;}
+  return `<article class="match-card" style="animation-delay:${i*.07}s"><div class="match-top"><span class="match-label">MATCH ${i+1} · ${esc(m.league||'Football')}</span><span class="match-time">${esc(m.timeLabel||m.kickoffTime||'Fixture')}</span></div><div class="teams"><div class="team">${logoHTML(homeLogo,home)}<div class="team-name">${esc(home)}</div></div><div class="vs">VS</div><div class="team">${logoHTML(awayLogo,away)}<div class="team-name">${esc(away)}</div></div></div><div class="pick-label">${published?'YOUR PREDICTION':'Choose the match outcome'}</div><div class="pick-row">${buttons}</div>${resultHTML}</article>`;
+ }).join('');
+ $('matches').querySelectorAll('.team-logo img').forEach(img=>{img.addEventListener('error',()=>{const fallback=img.dataset.fallback||'?';img.parentElement.textContent=fallback;},{once:true});});
+ $('matches').querySelectorAll('.pick-btn').forEach(btn=>{btn.addEventListener('click',()=>{if(busy||(!editing&&entry)||isResultsPublished(week)||!isWeekOpen(week)||!isBefore(week.first_match_time))return;const i=Number(btn.dataset.match);picks[i]=btn.dataset.pick;renderMatches();updateProgress();});});
+ updateProgress();
+}
+function updateProgress(){
+ const count=picks.filter(Boolean).length;
+ $('progressText').textContent=`${count} of 5 picked`;$('progressPercent').textContent=Math.round(count/5*100)+'%';$('progressFill').style.width=(count/5*100)+'%';
+ $('stickyTitle').textContent=`${count} prediction${count===1?'':'s'} selected`;$('stickySub').textContent=count===5?'Ready to submit your predictions':'Choose your 5 match outcomes';$('mainAction').disabled=count!==5||busy;
+ $('potentialText').textContent=count===5?'Your predictions are ready. You need at least 3 correct to win airtime.':`Pick ${5-count} more match${5-count===1?'':'es'} to complete your predictions.`;
+}
+function renderEntryStatus(){
+ const box=$('entryStatus');if(!entry){box.innerHTML='';return;}
+ const used=Number(entry.edit_count||0);
+ const remaining=Math.max(0,2-used);
+ let html=`<div class="status-card"><strong style="font-size:13px">Your prediction is saved ✓</strong><p style="font-size:11px;color:#718078;margin:7px 0 12px">You have used ${used} of 2 edits. You fit edit ${remaining} time${remaining===1?'':'s'}.</p>`;
+ if(canEdit()){html+=`<p style="font-size:11px;color:#617168">Edit deadline: <strong>${esc(formatDate(week.edit_deadline))}</strong></p><button class="primary-btn" id="editBtn" style="width:100%;margin-top:9px">Edit Prediction (${remaining} left) →</button>`;}
+ else if(remaining===0){html+=`<p style="font-size:11px;color:#718078">You don use your 2 edits for this week. Your predictions are locked.</p>`;}
+ else if(!dateValue(week.edit_deadline)||!dateValue(week.first_match_time)){html+=`<p style="font-size:11px;color:#b84b43">Editing is unavailable because the match schedule is incomplete.</p>`;}
+ else if(!isBefore(week.edit_deadline)){html+=`<p style="font-size:11px;color:#718078">Editing is closed. Matches start soon.</p>`;}
+ else{html+=`<p style="font-size:11px;color:#718078">Your predictions are currently locked.</p>`;}
+ html+='</div>';box.innerHTML=html;
+ const editBtn=$('editBtn');
+ if(editBtn){editBtn.onclick=()=>{
+  if(!canEdit()){toast('Editing is not available now.');return;}
+  editing=true;picks=Array.isArray(entry.picks)?entry.picks.slice(0,5):[];renderMatches();
+  $('entryStatus').innerHTML=`<div class="status-card"><strong style="font-size:13px">Editing your predictions</strong><p style="font-size:11px;color:#718078">Make your changes and save them before the deadline.</p></div>`;
+  $('mainAction').textContent='Save Changes →';$('stickySub').textContent=`${remaining} edit${remaining===1?'':'s'} remaining after this`;$('mainAction').disabled=picks.filter(Boolean).length!==5;$('stickyBar').hidden=false;window.scrollTo({top:$('matches').offsetTop-80,behavior:'smooth'});
+ };}
+}
+function renderResult(){
+ if(!result||!isResultsPublished(week))return;
+ const correct=Number(result.correct_count??0);const reward=Number(result.reward??0);const won=reward>0;
+ const title=correct===5?'Perfect score! 🎉':won?'Well done! 🎉':'Try again next week';
+ const message=correct===5?'You got all 5 predictions correct.':won?'You got '+correct+' out of 5 predictions correct.':'You got '+correct+' out of 5. Keep playing next week!';
+ let claimButton='';
+ if(won&&!claim){claimButton=`<button class="primary-btn claim-pulse" id="claimBtn" style="width:100%;margin-top:14px">Claim ₦${reward} Airtime →</button>`;}
+ else if(won&&claim){const status=String(claim.status||'pending').toLowerCase();claimButton=`<div style="margin-top:14px"><span class="status-pill ${status}">${esc(status.toUpperCase())}</span><p style="font-size:11px;color:#718078">Claim phone: ${esc(claim.masked_phone||'')}</p>${status==='rejected'?`<p style="font-size:11px;color:#b84b43">${esc(claim.reject_reason||'Your claim was rejected. Please submit corrected details.')}</p><button class="primary-btn" id="claimBtn" style="width:100%;margin-top:8px">Resubmit Claim →</button>`:''}</div>`;}
+ $('resultArea').innerHTML=`<div class="status-card" style="animation:cardIn .4s ease"><div style="font-size:10px;font-weight:800;color:var(--green);letter-spacing:.5px">WEEKLY RESULTS</div><h2 style="font-size:20px;margin:9px 0 5px">${title}</h2><p style="font-size:12px;color:#718078">${message}</p><div style="display:flex;justify-content:space-between;align-items:center;background:#f1f7f3;border-radius:13px;padding:13px;margin-top:13px"><div><small style="display:block;color:#718078;font-size:10px">YOUR SCORE</small><strong style="font-size:20px">${correct}/5</strong></div><div style="text-align:right"><small style="display:block;color:#718078;font-size:10px">YOUR REWARD</small><strong style="font-size:20px;color:var(--green)">₦${reward}</strong></div></div>${claimButton}</div>`;
+ const btn=$('claimBtn');if(btn)btn.onclick=openClaim;
+ if(won&&!sessionStorage.getItem('predict_confetti_'+week.id)){sessionStorage.setItem('predict_confetti_'+week.id,'1');confetti();}
+}
+function confetti(){for(let i=0;i<10;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.animationDelay=Math.random()*.35+'s';el.style.background=['#16c46b','#f3c84b','#58a9ef','#ff8b6b'][i%4];document.body.appendChild(el);setTimeout(()=>el.remove(),1500);}}
+function openClaim(){
+ if(!result||Number(result.reward)<100)return;
+ claimRewardAmount=Number(result.reward);
+ $('claimReward').textContent='₦'+claimRewardAmount;
+ $('claimAccount').textContent=accountName();
+ $('claimPhone').value='';selectedNetwork='';
+ $('claimPhonePreview').textContent='Not entered';$('claimNetwork').textContent='Not selected';
+ document.querySelectorAll('.network-btn').forEach(b=>b.classList.remove('selected'));
+ clearNotice('claimNotice');$('claimOverlay').classList.add('show');
+}
+function closeClaim(){$('claimOverlay').classList.remove('show');}
+$('closeClaim').onclick=closeClaim;
+$('claimOverlay').addEventListener('click',e=>{if(e.target===$('claimOverlay'))closeClaim();});
+document.querySelectorAll('.network-btn').forEach(btn=>{btn.onclick=()=>{selectedNetwork=btn.dataset.network;document.querySelectorAll('.network-btn').forEach(b=>{b.classList.toggle('selected',b===btn);});$('claimNetwork').textContent=selectedNetwork;};});
+$('claimPhone').addEventListener('input',()=>{$('claimPhone').value=$('claimPhone').value.replace(/\D/g,'').slice(0,11);$('claimPhonePreview').textContent=$('claimPhone').value||'Not entered';});
+$('confirmClaim').onclick=async()=>{
+ if(busy)return;const phone=$('claimPhone').value.trim();
+ if(!selectedNetwork){notice('claimNotice','Please select your mobile network.');return;}
+ if(!/^0[789]\d{9}$/.test(phone)){notice('claimNotice','Enter a valid 11-digit Nigerian phone number starting with 0.');return;}
+ busy=true;const btn=$('confirmClaim');setButtonLoading(btn,true,'Submitting claim...');
+ try{
+  const data=await api('claim_reward',{week_id:week.id,network:selectedNetwork,phone});
+  claim=data.claim||data;if(!claim.status)claim.status='pending';closeClaim();renderResult();toast('Your airtime claim has been received!');
+ }catch(e){if(isSessionError(e.message)){redirectToLogin();return;}notice('claimNotice',friendlyError(e.message));}
+ finally{busy=false;btn.disabled=false;btn.innerHTML='Confirm Claim <span class="arrow">→</span>';}
+};
+async function performSubmit(){
+ if(busy)return;
+ if(picks.length!==5||picks.some(p=>!['Home','Draw','Away'].includes(p))){toast('Please make all 5 predictions first.');return;}
+ if(editing&&!canEdit()){toast('The editing deadline has passed or editing is locked.');return;}
+ busy=true;const btn=$('mainAction');const wasEditing=editing;const prevEditCount=Number(entry?.edit_count||0);const old=wasEditing?'Save Changes →':'Submit →';setButtonLoading(btn,true,wasEditing?'Saving...':'Submitting...');
+ let submitError=null;
+ try{if(wasEditing){await api('edit_prediction',{week_id:week.id,picks});}else{await api('submit_prediction',{week_id:week.id,picks});}}catch(e){submitError=e;}
+ if(submitError){busy=false;if(isSessionError(submitError.message)){redirectToLogin();return;}toast(friendlyError(submitError.message));btn.disabled=false;btn.textContent=old;return;}
+ editing=false;
+ entry={...(entry||{}),id:entry?.id||'saved-pending-refresh',picks:picks.slice(),edit_count:wasEditing?prevEditCount+1:0};
+ renderMatches();renderEntryStatus();
+ $('stickyBar').hidden=false;$('mainAction').textContent='View Saved ✓';$('mainAction').disabled=true;busy=false;
+ toast(wasEditing?'Your changes have been saved!':'Your predictions have been submitted!');
+ try{await loadWeekData();}catch(e){if(isSessionError(e.message)){redirectToLogin();return;}toast('Saved successfully. Refresh the page to update your details.');}
+}
+$('mainAction').onclick=performSubmit;
+function normalizeEntryPicks(value){let p=value;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=[]}}if(!Array.isArray(p))return [];return p.slice(0,5).map(v=>['Home','Draw','Away'].includes(v)?v:'');}
+function unwrapEntry(data){if(!data)return null;const v=data.entry||data.data?.entry||data;return v&&v.id?v:null;}
+function unwrapResult(data){if(!data)return null;const v=data.result||data.data?.result||data;return v&&v.correct_count!==undefined?v:null;}
+function unwrapClaim(data){if(!data)return null;const v=data.claim||data.data?.claim||data;return v&&v.id?v:null;}
+async function loadWeekData(){
+ const publicData=await api('get_public_data');
+ week=extractWeek(publicData);
+ if(!week){showError('No prediction available','There is no active prediction week right now. Please check again later.');$('retryBtn').textContent='Refresh';finishLoading();return;}
+ matches=extractMatches(week);
+ if(matches.length!==5){showError('Predictions unavailable','This week’s fixtures are not ready yet. Please try again later.');finishLoading();return;}
+ const entryData=await api('get_my_entry',{week_id:week.id});
+ let resultData=null,claimData=null;
+ if(isResultsPublished(week)){[resultData,claimData]=await Promise.all([api('get_my_result',{week_id:week.id}),api('get_my_claim',{week_id:week.id})]);}
+ entry=unwrapEntry(entryData);
+ result=unwrapResult(resultData);
+ claim=unwrapClaim(claimData);
+ if(entry){entry.picks=normalizeEntryPicks(entry.picks);}
+ if(entry){picks=normalizeEntryPicks(entry.picks);}
+ else if(result&&Array.isArray(result.picks)){picks=normalizeEntryPicks(result.picks);}
+ else{picks=Array(5).fill('');}
+ editing=false;
+ renderSponsors();renderMatches();renderEntryStatus();renderResult();startCountdown();
+ const hasResults=isResultsPublished(week);
+ const canSubmit=isWeekOpen(week)&&!entry&&isBefore(week.first_match_time);
+ $('stickyBar').hidden=hasResults||(!canSubmit&&!entry);
+ if(entry&&!hasResults){$('stickyBar').hidden=false;$('mainAction').textContent='View Saved ✓';$('mainAction').disabled=true;}
+ else if(canSubmit){$('stickyBar').hidden=false;$('mainAction').textContent='Submit →';$('mainAction').disabled=true;}
+ else{$('stickyBar').hidden=true;}
+ const bannerEnabled=!!week.ad_settings?.bannerEnabled;
+ $('topAd').classList.toggle('visible',bannerEnabled);
+ $('middleAd').classList.toggle('visible',bannerEnabled);
+ $('app').hidden=false;$('loading').hidden=true;$('pageError').hidden=true;finishLoading();
+}
+async function init(){
+ if(initRunning)return;initRunning=true;
+ if(!supabase){showError('Connection unavailable','The Supabase library could not load. Check your connection and refresh the page.');initRunning=false;return;}
+ showLoading(true);startLoadingGuard();
+ try{
+  const {data,error}=await supabase.auth.getSession();
+  if(error)throw error;
+  session=data?.session;
+  if(!session){finishLoading();redirectToLogin();return;}
+  user=session.user;
+  await loadWeekData();
+ }catch(e){console.error('Predict page load error:',e);finishLoading();if(isSessionError(e.message)){redirectToLogin();return;}showError('Unable to load predictions',friendlyError(e.message));}
+ finally{initRunning=false;}
+}
+if(!window.supabase||typeof window.supabase.createClient!=='function'){
+ showError('Connection unavailable','The Supabase library could not load. Check your connection and refresh the page.');
+}else{
+ try{supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);init();}
+ catch(e){console.error('Supabase initialization error:',e);showError('Connection unavailable','We could not initialize the connection. Please refresh the page.');}
+}
+</script>
+</body>
+</html>
