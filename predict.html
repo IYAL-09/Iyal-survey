@@ -51,11 +51,12 @@ a{color:inherit;text-decoration:none}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
 .section-head h2{font-size:15px;font-weight:800;margin:0;letter-spacing:-.3px}
 .section-head span{font-size:10px;color:var(--muted);font-weight:600}
-.sponsor-wrap{position:relative;overflow:hidden;border-radius:20px;background:#fff;box-shadow:var(--shadow)}
-.sponsor-track{display:flex;transition:transform .4s ease-out;touch-action:pan-y}
-.sponsor-slide{flex:0 0 100%;min-width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-.sponsor-slide img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
-.sponsor-slide>a{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
+.sponsor-wrap{position:relative;overflow:hidden;border-radius:20px;background:#fff;box-shadow:var(--shadow);touch-action:pan-y}
+.sponsor-track{display:flex;transition:transform .4s ease-out;touch-action:pan-y;will-change:transform}
+.sponsor-track.dragging{transition:none}
+.sponsor-slide{flex:0 0 100%;min-width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#eaf1ed}
+.sponsor-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.sponsor-slide>a{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
 .sponsor-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(145deg,#e7f5eb,#f8fbf9)}
 .sponsor-placeholder-inner{max-width:280px}
 .sponsor-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:19px;background:#d3eddd;color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:900}
@@ -161,7 +162,7 @@ a{color:inherit;text-decoration:none}
  <div id="loading"><div class="skeleton skeleton-hero"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
  <div id="app" hidden>
   <section class="hero"><div class="live"><span class="live-dot"></span> FREE WEEKLY GAME</div><h1>Predict &amp; Win Airtime</h1><div class="hero-sub">Win up to ₦200 Airtime</div><div class="hero-note">Free to play • No staking</div><div class="stats"><div class="stat"><small>MAX WIN</small><strong>₦200</strong></div><div class="stat"><small>MATCHES</small><strong>5</strong></div><div class="stat"><small>ENDS IN</small><strong class="countdown" id="countdown">--:--:--</strong></div></div></section>
-  <section class="section"><div class="section-head"><h2>Our Sponsors</h2><span>Powered by our partners</span></div><div class="sponsor-wrap"><div class="sponsor-track" id="sponsorTrack"></div><div class="dots" id="sponsorDots"></div></div></section>
+  <section class="section"><div class="section-head"><h2>Our Sponsors</h2><span>Powered by our partners</span></div><div class="sponsor-wrap" id="sponsorWrap"><div class="sponsor-track" id="sponsorTrack"></div><div class="dots" id="sponsorDots"></div></div></section>
   <section class="section"><div class="section-head"><h2>This Week's Matches</h2><span id="weekLabel">5 matches</span></div><div id="matches"></div></section>
   <div id="middleAd" class="ad-slot"><div class="ad-placeholder">Advertisement</div></div>
   <div class="progress-card" id="progressCard"><div class="progress-top"><span id="progressText">0 of 5 picked</span><span id="progressPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="potential" id="potentialText">Pick all 5 matches to submit your predictions.</div></div>
@@ -317,7 +318,7 @@ function renderSponsors(){
  track.innerHTML=ads.map((ad,i)=>{
   if(ad.placeholder){return `<div class="sponsor-slide">${sponsorPlaceholderHTML()}</div>`;}
   const image=esc(safeExternalURL(ad.imageUrl));const url=safeExternalURL(ad.url||ad.link);
-  return `<div class="sponsor-slide">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ad.title||'Sponsor')}">`:''}<img src="${image}" alt="${esc(ad.title||'Sponsor')}" loading="${i?'lazy':'eager'}" onerror="this.closest('.sponsor-slide').innerHTML = window.__sponsorFallback || ''">${url?'</a>':''}</div>`;
+  return `<div class="sponsor-slide">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ad.title||'Sponsor')}">`:''}<img src="${image}" alt="${esc(ad.title||'Sponsor')}" loading="${i?'lazy':'eager'}" draggable="false" onerror="this.closest('.sponsor-slide').innerHTML = window.__sponsorFallback || ''">${url?'</a>':''}</div>`;
  }).join('');
  window.__sponsorFallback = sponsorPlaceholderHTML();
  dots.innerHTML=ads.map((_,i)=>`<button class="dot ${i===0?'active':''}" aria-label="Slide ${i+1}" data-index="${i}"></button>`).join('');
@@ -327,11 +328,12 @@ function renderSponsors(){
 function goSlide(i){const count=$('sponsorTrack').children.length;if(!count)return;carouselIndex=(i+count)%count;$('sponsorTrack').style.transform=`translateX(-${carouselIndex*100}%)`;$('sponsorDots').querySelectorAll('.dot').forEach((d,n)=>{d.classList.toggle('active',n===carouselIndex);});}
 let userHolding=false, resumeTimer=null;
 function startCarousel(){clearInterval(carouselTimer);if($('sponsorTrack').children.length>1 && !userHolding){carouselTimer=setInterval(()=>goSlide(carouselIndex+1),5000);}}
-function pauseForReading(){userHolding=true;clearInterval(carouselTimer);clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{userHolding=false;startCarousel();},20000);}
-const sponsorTrack=$('sponsorTrack');let touchStart=0,touchDelta=0;
-sponsorTrack.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX;touchDelta=0;pauseForReading();},{passive:true});
-sponsorTrack.addEventListener('touchmove',e=>{touchDelta=e.touches[0].clientX-touchStart;},{passive:true});
-sponsorTrack.addEventListener('touchend',()=>{if(Math.abs(touchDelta)>40){goSlide(carouselIndex+(touchDelta<0?1:-1));}pauseForReading();});
+function pauseForReading(){userHolding=true;clearInterval(carouselTimer);clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{userHolding=false;startCarousel();},30000);}
+const sponsorWrap=$('sponsorWrap');const sponsorTrack=$('sponsorTrack');let touchStart=0,touchDelta=0,isDragging=false,dragMoved=false;
+sponsorWrap.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX;touchDelta=0;isDragging=true;dragMoved=false;pauseForReading();sponsorTrack.classList.add('dragging');},{passive:true});
+sponsorWrap.addEventListener('touchmove',e=>{if(!isDragging)return;touchDelta=e.touches[0].clientX-touchStart;if(Math.abs(touchDelta)>10)dragMoved=true;const base=-carouselIndex*sponsorTrack.clientWidth;sponsorTrack.style.transform=`translateX(${base+touchDelta}px)`;},{passive:true});
+sponsorWrap.addEventListener('touchend',()=>{isDragging=false;sponsorTrack.classList.remove('dragging');if(Math.abs(touchDelta)>50){goSlide(carouselIndex+(touchDelta<0?1:-1));}else{goSlide(carouselIndex);}touchDelta=0;pauseForReading();});
+sponsorWrap.addEventListener('click',e=>{if(dragMoved){e.preventDefault();e.stopPropagation();dragMoved=false;}},true);
 function initials(name){return String(name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();}
 function logoHTML(url,name){const safe=safeExternalURL(url);return `<div class="team-logo">${safe?`<img src="${esc(safe)}" alt="" data-fallback="${esc(initials(name))}">`:esc(initials(name))}</div>`;}
 function matchResultValue(m){const r=m?.result;if(typeof r==='string')return r;if(r&&typeof r==='object')return r.outcome||r.result||r.winner||'';return '';}
