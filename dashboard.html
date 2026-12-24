@@ -103,7 +103,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @keyframes iyalBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.15)}}
  .iyal-push-overlay{position:fixed;inset:0;background:rgba(3,8,5,.72);backdrop-filter:blur(6px);z-index:9999;display:none;align-items:flex-end;justify-content:center;padding:16px}
 .iyal-push-overlay.show{display:flex}
-.iyal-push-card{width:100%;max-width:380px;background:#0c1b12;border:1px solid rgba(74,222,128,.22);border-radius:22px;padding:24px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.iyal-push-card{position:relative;width:100%;max-width:380px;background:#0c1b12;border:1px solid rgba(74,222,128,.22);border-radius:22px;padding:24px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.5)}
 .iyal-push-icon{width:52px;height:52px;border-radius:16px;background:rgba(34,197,94,.14);border:1px solid rgba(74,222,128,.25);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#4ade80;font-size:1.25rem}
 .iyal-push-card h3{font-size:1.08rem;font-weight:750;color:#f0fdf4;margin-bottom:8px}
 .iyal-push-card p{font-size:.88rem;line-height:1.6;color:#a7c5b1;margin-bottom:20px}
@@ -202,12 +202,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 
 <div id="iyalPushOverlay" class="iyal-push-overlay">
   <div class="iyal-push-card">
+    <button id="iyalPushClose" style="position:absolute;top:14px;right:14px;background:none;border:none;color:#799583;font-size:1.1rem;cursor:pointer;">✕</button>
     <div class="iyal-push-icon"><i class="fa-solid fa-bell"></i></div>
     <h3>Stay updated</h3>
     <p>Turn on reminders so you know when new surveys may be available. You can turn it off anytime.</p>
     <div class="iyal-push-actions">
       <button class="iyal-push-allow" id="iyalPushAllow">Allow notifications</button>
-      <button class="iyal-push-later" id="iyalPushLater">Not now</button>
+      <button class="iyal-push-later" id="iyalPushLater">Remind me in 3 days</button>
     </div>
     <div class="iyal-push-note">We only send survey reminders. No spam.</div>
   </div>
@@ -328,23 +329,46 @@ OneSignalDeferred.push(async function(OneSignal) {
     serviceWorkerParam: { scope: "/" },
     promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: false }] } }
   });
+
   const overlay = document.getElementById('iyalPushOverlay');
   const allowBtn = document.getElementById('iyalPushAllow');
   const laterBtn = document.getElementById('iyalPushLater');
+  const closeBtn = document.getElementById('iyalPushClose');
+
   const permission = await OneSignal.Notifications.permission;
   if (permission) return;
+
+  const hasSeenOneSignal = localStorage.getItem('iyal_onesignal_shown');
   const dismissedAt = localStorage.getItem('iyal_push_dismissed_at');
-  if (dismissedAt && Date.now() - Number(dismissedAt) < 3*24*60*60*1000) return;
-  setTimeout(() => { overlay.classList.add('show'); }, 4000);
-  allowBtn.addEventListener('click', async () => {
-    await OneSignal.Slidedown.promptPush();
-    overlay.classList.remove('show');
-  });
-  laterBtn.addEventListener('click', () => {
+  const THREE_DAYS = 3 * 24 * 60 * 60 * 1000;
+
+  // FIRST TIME: Only OneSignal own
+  if (!hasSeenOneSignal) {
+    setTimeout(async () => {
+      localStorage.setItem('iyal_onesignal_shown', '1');
+      await OneSignal.Slidedown.promptPush();
+    }, 4000);
+    return;
+  }
+
+  // AFTER FIRST TIME: Your own every 3 days
+  if (dismissedAt && Date.now() - Number(dismissedAt) < THREE_DAYS) return;
+
+  function hideFor3Days(){
     localStorage.setItem('iyal_push_dismissed_at', Date.now().toString());
     overlay.classList.remove('show');
+  }
+
+  setTimeout(() => { overlay.classList.add('show'); }, 4000);
+
+  allowBtn.addEventListener('click', async () => {
+    overlay.classList.remove('show');
+    await OneSignal.Slidedown.promptPush();
   });
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
+
+  laterBtn.addEventListener('click', hideFor3Days);
+  closeBtn.addEventListener('click', hideFor3Days);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) hideFor3Days(); });
 });
 </script>
  
