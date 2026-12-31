@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iyal Surveys — Survey Result</title>
+<link rel="icon" type="image/png" href="iyallogo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{background:#F6F8F6;min-height:100vh;display:flex;flex-direction:column;color:#111827}
+.topbar{max-width:1100px;width:100%;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:10px}
+.topbar img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.topbar b{font-size:1.05rem;letter-spacing:-.3px}
+.topbar span{margin-left:auto;font-size:.82rem;color:#6B7280;font-weight:600;background:#fff;border:1px solid #E5E7EB;padding:7px 11px;border-radius:999px}
+.wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 16px 40px}
+.card{width:100%;max-width:520px;background:#fff;border:1px solid #E9ECEB;border-radius:24px;padding:36px 28px 28px;text-align:center;box-shadow:0 20px 50px rgba(6,17,11,.08);animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.icon{width:84px;height:84px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative}
+.icon.complete{background:#DCFCE7;color:#16A34A;box-shadow:0 0 0 10px #F0FDF4,0 0 0 20px #F6FEF8}
+.icon.terminate{background:#FEF3C7;color:#D97706;box-shadow:0 0 0 10px #FFFBEB}
+.icon.quota{background:#DBEAFE;color:#2563EB;box-shadow:0 0 0 10px #EFF6FF}
+.icon.security{background:#FEE2E2;color:#DC2626;box-shadow:0 0 0 10px #FEF2F2}
+.icon i{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.check-svg{width:44px;height:44px}
+.check-svg circle{stroke:#16A34A;stroke-width:2.5;fill:none;stroke-dasharray:166;stroke-dashoffset:166;animation:dash .6s ease forwards}
+.check-svg path{stroke:#16A34A;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:dash .4s .5s ease forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:7px 11px;border-radius:999px;margin-bottom:14px}
+.pill.complete{background:#DCFCE7;color:#15803D}
+.pill.terminate{background:#FEF3C7;color:#92400E}
+.pill.quota{background:#DBEAFE;color:#1D4ED8}
+.pill.security{background:#FEE2E2;color:#991B1B}
+h1{font-size:1.65rem;letter-spacing:-.6px;line-height:1.25;margin-bottom:10px}
+p{color:#6B7280;font-size:.95rem;line-height:1.65}
+.info{background:#F6F8F6;border:1px solid #EEF1EF;border-radius:14px;padding:14px 16px;margin:20px 0;text-align:left;display:flex;gap:11px;align-items:flex-start}
+.info i{color:#16A34A;margin-top:3px}
+.info small{color:#6B7280;line-height:1.6;font-size:.85rem;display:block}
+.info small b{color:#111827}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;border:0;font-weight:750;font-size:.95rem;cursor:pointer;text-decoration:none}
+.btn-green{background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;box-shadow:0 10px 22px rgba(34,197,94,.22)}
+.btn-green:hover{filter:brightness(1.06)}
+.btn-ghost{background:#fff;color:#111827;border:1px solid #E5E7EB;margin-top:10px}
+.note{margin-top:16px;font-size:.78rem;color:#9CA3AF}
+.footer{text-align:center;padding:0 16px 22px;color:#9CA3AF;font-size:.78rem}
+@media(max-width:480px){.card{padding:30px 20px 24px}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="topbar"><img src="iyallogo.png" alt="Iyal Surveys"><b>Iyal Surveys</b><span>Survey Result</span></div>
+
+<div class="wrap">
+<div class="card">
+  <div id="icon" class="icon complete"></div>
+  <div id="pill" class="pill complete">Completed</div>
+  <h1 id="title">Congratulations! 🎉</h1>
+  <p id="msg">You completed this survey successfully. Thank you for sharing your honest answers.</p>
+
+  <div class="info">
+    <i class="fa-solid fa-circle-info"></i>
+    <small><b>What happens next?</b><br><span id="next">Your completion is pending verification by our partner. Once verified, your reward will reflect in your dashboard. No action is needed from you.</span></small>
+  </div>
+
+  <a href="dashboard.html" class="btn btn-green">Go to Dashboard →</a>
+  <a href="marketplace.html" class="btn btn-ghost" id="secondaryBtn">Take Another Survey</a>
+  <div class="note">Need help? <a href="support.html" style="color:#16A34A;font-weight:700;text-decoration:none">Contact Support</a></div>
+</div>
+</div>
+
+<div class="footer">© Iyal Surveys • Your answers help brands understand Nigeria better.</div>
+
+<script>
+const p = new URLSearchParams(location.search);
+const status = (p.get('status') || 'complete').toLowerCase();
+const icon = document.getElementById('icon');
+const pill = document.getElementById('pill');
+const title = document.getElementById('title');
+const msg = document.getElementById('msg');
+const next = document.getElementById('next');
+const secondary = document.getElementById('secondaryBtn');
+
+const checkSvg = `<svg class="check-svg" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>`;
+
+if(status === 'complete'){
+  icon.className = 'icon complete'; icon.innerHTML = checkSvg;
+  pill.className = 'pill complete'; pill.textContent = 'Completed';
+  title.textContent = 'Congratulations! 🎉';
+  msg.textContent = 'You completed this survey successfully. Thank you for sharing your honest answers.';
+  next.textContent = 'Your completion is pending verification by our partner. Once verified, your reward will reflect in your dashboard. No action is needed from you.';
+  secondary.textContent = 'Take Another Survey';
+}
+else if(status === 'terminate'){
+  icon.className = 'icon terminate'; icon.innerHTML = '<i class="fa-solid fa-user-xmark"></i>';
+  pill.className = 'pill terminate'; pill.textContent = 'Did not qualify';
+  title.textContent = 'Thanks for trying';
+  msg.textContent = 'Based on your answers, you did not qualify for this particular survey. That is completely normal — not every survey fits everyone.';
+  next.textContent = 'Your account is not affected. Try another survey, a new one that matches you may be available.';
+  secondary.textContent = 'Find Another Survey';
+}
+else if(status === 'quotafull'){
+  icon.className = 'icon quota'; icon.innerHTML = '<i class="fa-solid fa-users"></i>';
+  pill.className = 'pill quota'; pill.textContent = 'Quota full';
+  title.textContent = 'This survey is full';
+  msg.textContent = 'This survey has already reached the number of responses needed. Thank you for your time and interest.';
+  next.textContent = 'No reward was lost. New surveys open regularly — check your dashboard for the next one.';
+  secondary.textContent = 'See Other Surveys';
+}
+else if(status === 'security' || status === 'quality_terminate'){
+  icon.className = 'icon security'; icon.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
+  pill.className = 'pill security'; pill.textContent = 'Security check';
+  title.textContent = 'Participation ended';
+  msg.textContent = 'This participation was ended by a security or quality check.';
+  next.textContent = 'If you believe this was a mistake, please contact support. Please complete surveys honestly and on one account only.';
+  secondary.textContent = 'Back to Dashboard';
+  secondary.href = 'dashboard.html';
+}
+else{
+  icon.className = 'icon terminate'; icon.innerHTML = '<i class="fa-solid fa-circle-question"></i>';
+  pill.className = 'pill terminate'; pill.textContent = 'Unknown result';
+  title.textContent = 'Return link incomplete';
+  msg.textContent = 'We could not read the result of this survey. Please return to your dashboard and try again.';
+  next.textContent = 'If this continues, contact support.';
+}
+</script>
+</body>
+</html>
