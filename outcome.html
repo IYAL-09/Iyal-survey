@@ -59,7 +59,7 @@ p{color:#6B7280;font-size:.95rem;line-height:1.65}
 
   <div class="info">
     <i class="fa-solid fa-circle-info"></i>
-    <small><b>What happens next?</b><br><span id="next">Your completion is pending verification by our partner. Once verified, your reward will reflect in your dashboard. No action is needed from you.</span></small>
+    <small><b id="infoTitle">Reward update</b><br><span id="next">We have recorded your completion. Your reward will appear in your dashboard shortly.</span></small>
   </div>
 
   <a href="dashboard.html" class="btn btn-green">Go to Dashboard →</a>
@@ -78,6 +78,7 @@ const pill = document.getElementById('pill');
 const title = document.getElementById('title');
 const msg = document.getElementById('msg');
 const next = document.getElementById('next');
+const infoTitle = document.getElementById('infoTitle');
 const secondary = document.getElementById('secondaryBtn');
 
 const checkSvg = `<svg class="check-svg" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>`;
@@ -87,30 +88,37 @@ if(status === 'complete'){
   pill.className = 'pill complete'; pill.textContent = 'Completed';
   title.textContent = 'Congratulations! 🎉';
   msg.textContent = 'You completed this survey successfully. Thank you for sharing your honest answers.';
-  next.textContent = 'Your completion is pending verification by our partner. Once verified, your reward will reflect in your dashboard. No action is needed from you.';
+  infoTitle.textContent = 'Reward update';
+  next.textContent = 'We have recorded your completion. Your reward will appear in your dashboard shortly.';
   secondary.textContent = 'Take Another Survey';
+  secondary.href = 'marketplace.html';
 }
 else if(status === 'terminate'){
   icon.className = 'icon terminate'; icon.innerHTML = '<i class="fa-solid fa-user-xmark"></i>';
   pill.className = 'pill terminate'; pill.textContent = 'Did not qualify';
   title.textContent = 'Thanks for trying';
   msg.textContent = 'Based on your answers, you did not qualify for this particular survey. That is completely normal — not every survey fits everyone.';
+  infoTitle.textContent = 'What happens next?';
   next.textContent = 'Your account is not affected. Try another survey, a new one that matches you may be available.';
   secondary.textContent = 'Find Another Survey';
+  secondary.href = 'marketplace.html';
 }
 else if(status === 'quotafull'){
   icon.className = 'icon quota'; icon.innerHTML = '<i class="fa-solid fa-users"></i>';
   pill.className = 'pill quota'; pill.textContent = 'Quota full';
   title.textContent = 'This survey is full';
   msg.textContent = 'This survey has already reached the number of responses needed. Thank you for your time and interest.';
+  infoTitle.textContent = 'What happens next?';
   next.textContent = 'No reward was lost. New surveys open regularly — check your dashboard for the next one.';
   secondary.textContent = 'See Other Surveys';
+  secondary.href = 'marketplace.html';
 }
 else if(status === 'security' || status === 'quality_terminate'){
   icon.className = 'icon security'; icon.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
   pill.className = 'pill security'; pill.textContent = 'Security check';
   title.textContent = 'Participation ended';
   msg.textContent = 'This participation was ended by a security or quality check.';
+  infoTitle.textContent = 'What happens next?';
   next.textContent = 'If you believe this was a mistake, please contact support. Please complete surveys honestly and on one account only.';
   secondary.textContent = 'Back to Dashboard';
   secondary.href = 'dashboard.html';
@@ -120,7 +128,10 @@ else{
   pill.className = 'pill terminate'; pill.textContent = 'Unknown result';
   title.textContent = 'Return link incomplete';
   msg.textContent = 'We could not read the result of this survey. Please return to your dashboard and try again.';
+  infoTitle.textContent = 'What happens next?';
   next.textContent = 'If this continues, contact support.';
+  secondary.textContent = 'Back to Dashboard';
+  secondary.href = 'dashboard.html';
 }
 </script>
 </body>
